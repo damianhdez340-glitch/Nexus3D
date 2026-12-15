@@ -1409,6 +1409,8 @@ super.destroy();
 /* === FIN PARTE 2 DE 4 — PEGA LA PARTE 3 JUSTO DEBAJO === */
 /* === INICIO PARTE 3 DE 4 === */
 /* 7. NEXUS ROYALE 3D — ESTILO FORTNITE BATTLE ROYALE */
+/* === INICIO PARTE 3 DE 4 === */
+/* 7. NEXUS ROYALE 3D — ESTILO FORTNITE BATTLE ROYALE */
 const BR_W={
 'Rifle de Asalto':{cd:.16,dmg:25,spd:66,p:1,sp:.03,c:0xfacc15,l:1.15,rar:'#a855f7',ico:'🔫',rName:'Épico'},
 'Escopeta Corredera':{cd:.52,dmg:22,spd:54,p:5,sp:.16,c:0xf97316,l:.62,rar:'#3b82f6',ico:'💥',rName:'Rara'},
@@ -1443,8 +1445,8 @@ _injectCSS(){
 if(document.getElementById('brFortniteCss'))return;
 const s=document.createElement('style');s.id='brFortniteCss';
 s.textContent=`
-.fn-mm{position:absolute;top:58px;right:12px;z-index:28;width:128px;height:128px;border-radius:10px;border:2px solid rgba(255,255,255,.38);background:rgba(15,23,42,.82);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.6);display:none;pointer-events:none}
-.fn-mm.vis{display:block}
+.game-stage canvas.fn-mm{position:absolute!important;top:12px!important;right:12px!important;z-index:28!important;width:128px!important;height:128px!important;border-radius:11px;border:2px solid rgba(255,255,255,.45);background:rgba(15,23,42,.88);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.65);display:none;pointer-events:none}
+.game-stage canvas.fn-mm.vis{display:block!important}
 .fn-bars{position:absolute;bottom:146px;left:16px;z-index:28;display:none;flex-direction:column;gap:4px;width:176px;pointer-events:none}
 .fn-bars.vis{display:flex}
 .fn-bar{height:16px;border-radius:4px;background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.22);position:relative;overflow:hidden}
@@ -1459,7 +1461,7 @@ s.textContent=`
 .fn-slot-num{position:absolute;top:1px;left:4px;font-size:.55rem;font-weight:900;color:#cbd5e1}
 .fn-bus-msg{position:absolute;top:24%;left:50%;transform:translateX(-50%);z-index:35;padding:9px 18px;border-radius:12px;background:rgba(14,165,233,.9);border:2px solid #facc15;color:#fff;font-weight:900;font-size:.95rem;text-align:center;display:none;box-shadow:0 12px 30px rgba(0,0,0,.6)}
 .fn-bus-msg.vis{display:block}
-@media(max-width:720px){.fn-mm{width:96px;height:96px;top:56px;right:8px}.fn-bars{bottom:128px;left:10px;width:136px}.fn-hotbar{bottom:108px}.fn-slot{width:38px;height:38px;font-size:.95rem}}
+@media(max-width:720px){.game-stage canvas.fn-mm{width:96px!important;height:96px!important;top:10px!important;right:8px!important}.fn-bars{bottom:128px;left:10px;width:136px}.fn-hotbar{bottom:108px}.fn-slot{width:38px;height:38px;font-size:.95rem}}
 `;
 document.head.appendChild(s);
 }
@@ -1474,7 +1476,7 @@ if(dr<7.2&&Math.abs(z)<106&&e<108){const u=MU.clamp((dr-2.8)/4.4,0,1);r=MU.lerp(
 return r;
 }
 _bindV(){
-this.mmEl=document.createElement('canvas');this.mmEl.className='fn-mm';this.mmEl.width=128;this.mmEl.height=128;this.stageEl.appendChild(this.mmEl);
+this.mmEl=document.createElement('canvas');this.mmEl.className='fn-mm';this.mmEl.width=256;this.mmEl.height=256;this.stageEl.appendChild(this.mmEl);
 this.mmCtx=this.mmEl.getContext('2d');
 this.barsEl=document.createElement('div');this.barsEl.className='fn-bars';
 this.barsEl.innerHTML=`<div class="fn-bar"><div class="fn-bar-fill" id="fnShF" style="width:50%;background:linear-gradient(90deg,#0284c7,#38bdf8)"></div><div class="fn-bar-txt"><span>🛡️ Escudo</span><span id="fnShT">50</span></div></div><div class="fn-bar"><div class="fn-bar-fill" id="fnHpF" style="width:100%;background:linear-gradient(90deg,#16a34a,#4ade80)"></div><div class="fn-bar-txt"><span>❤️ Vida</span><span id="fnHpT">100</span></div></div>`;
@@ -1651,7 +1653,7 @@ if(this.mode==='solo'||this.fillBots){
 const r=this._rng(777),bc=this.mode==='solo'?15:Math.max(0,15-this.peers.size),pts=[[-58,-54],[62,-48],[-56,56],[60,56],[-26,0],[12,18],[-18,-28],[12,-28],[-40,-34],[42,-34],[-40,34],[42,34],[-75,0],[75,0],[0,-75]];
 for(let i=0;i<bc;i++){const sp=pts[i%pts.length],bx=sp[0]+(r()-.5)*8,bz=sp[1]+(r()-.5)*8,m=this._char((i+1)%BR_SKINS.length);m.position.set(bx,this._h(bx,bz),bz);this._updateEquippedVisual(m,'pickaxe');this.scene.add(m);this.bots.push({id:'B_'+i,mesh:m,x:bx,z:bz,y:m.position.y,hp:100,weapon:null,st:1+r()*1.5,mt:0,dx:0,dz:0,walk:r()*6,tc:null,vd:true});}
 }
-this._hud();
+this._drawMinimap();this._hud();
 }
 _toast(m,d=3.2){this.toast=m;this.toastT=d;}
 _char(skIdx=0){
@@ -1906,17 +1908,21 @@ if(this.swingT>0&&m===this.playerMesh){u.aR.rotation.x=-1.4+Math.sin(this.swingT
 }
 _drawMinimap(){
 const ctx=this.mmCtx;if(!ctx)return;
-const S=128,toM=v=>(v+118)/236*S;
-ctx.fillStyle='#0284c7';ctx.fillRect(0,0,S,S);
-ctx.fillStyle='#22c55e';ctx.fillRect(toM(-108),toM(-108),S*.91,S*.91);
-ctx.fillStyle='#eab308';ctx.fillRect(toM(-75),toM(-75),28,28);
-ctx.fillStyle='#f97316';ctx.fillRect(toM(35),toM(-85),42,40);
-ctx.strokeStyle='#38bdf8';ctx.lineWidth=4;ctx.beginPath();
-for(let z=-106;z<=106;z+=12){const x=this._rivX(z);if(z===-106)ctx.moveTo(toM(x),toM(z));else ctx.lineTo(toM(x),toM(z));}ctx.stroke();
-ctx.fillStyle='#cbd5e1';ctx.fillRect(toM(-24),toM(-24),26,26);
-ctx.strokeStyle='#a855f7';ctx.lineWidth=2;ctx.beginPath();ctx.arc(toM(this.stormT.x),toM(this.stormT.y),this.stormR/236*S,0,Math.PI*2);ctx.stroke();
+const S=256,toM=v=>(v+118)/236*S,rr=(x,y,w,h,r)=>{if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}else ctx.fillRect(x,y,w,h);};
+ctx.fillStyle='#0369a1';ctx.fillRect(0,0,S,S);
+ctx.fillStyle='#22c55e';rr(toM(-106),toM(-106),S*.898,S*.898,20);
+ctx.fillStyle='#84cc16';rr(toM(-82),toM(-82),58,56,10);
+ctx.fillStyle='#eab308';ctx.fillRect(toM(-64),toM(-61),14,16);
+ctx.fillStyle='#ea580c';rr(toM(34),toM(-86),82,76,14);
+ctx.strokeStyle='#38bdf8';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();
+for(let z=-106;z<=106;z+=10){const x=this._rivX(z);if(z===-106)ctx.moveTo(toM(x),toM(z));else ctx.lineTo(toM(x),toM(z));}ctx.stroke();
+ctx.fillStyle='#475569';ctx.fillRect(toM(-4),toM(-86),8,172);ctx.fillRect(toM(-86),toM(-4),172,8);
+ctx.fillStyle='#94a3b8';ctx.fillRect(toM(-26),toM(-26),54,54);
+ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='bold 14px sans-serif';ctx.textAlign='center';
+ctx.fillText('PISOS',toM(0),toM(-29));ctx.fillText('FINCA',toM(-56),toM(-71));ctx.fillText('OTOÑO',toM(68),toM(-72));
+ctx.strokeStyle='#a855f7';ctx.lineWidth=4;ctx.beginPath();ctx.arc(toM(this.stormT.x),toM(this.stormT.y),this.stormR/236*S,0,Math.PI*2);ctx.stroke();
 const px=toM(this.pPos.x),pz=toM(this.pPos.z);
-ctx.save();ctx.translate(px,pz);ctx.rotate(-this.yaw);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(4,4);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore();
+ctx.save();ctx.translate(px,pz);ctx.rotate(-this.yaw);ctx.fillStyle='#fff';ctx.strokeStyle='#0f172a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(7,8);ctx.lineTo(0,5);ctx.lineTo(-7,8);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
 }
 _hud(){
 if(this.inLobby){this.hudPrimary.innerHTML=`<span style="color:#facc15">LOBBY FORTNITE 3D</span>`;this.hudSecondary.textContent='Elige Skin y Modo Solo o Sala Online';return;}
@@ -2119,7 +2125,6 @@ for(let i=this.pts.length-1;i>=0;i--){const pt=this.pts[i];pt.x+=pt.vx*dt;pt.y+=
 _loop(){let last=performance.now();const f=now=>{if(this.destroyed)return;this.animId=requestAnimationFrame(f);const dt=Math.min((now-last)/1000,.05);last=now;this.tt+=dt;if(this.ep>0)this.ep=Math.max(0,this.ep-dt*4);const inp=controls.getState();if(inp.justPressed.accel)this._skin();if(!this.over){const ld=this.tq.length?this.tq[this.tq.length-1]:this.dir;let nd=null;if(Math.abs(inp.x)>Math.abs(inp.y)&&Math.abs(inp.x)>.42)nd={x:Math.sign(inp.x),y:0};else if(Math.abs(inp.y)>Math.abs(inp.x)&&Math.abs(inp.y)>.42)nd={x:0,y:-Math.sign(inp.y)};if(nd&&(nd.x!==ld.x||nd.y!==ld.y)&&(nd.x!==-ld.x||nd.y!==-ld.y)&&this.tq.length<2)this.tq.push(nd);const dur=(inp.jump||inp.action)?.068:Math.max(.085,.135-this.sc*.0012);this.mp+=dt/dur;while(this.mp>=1&&!this.over){this.mp-=1;this._step();}}this._draw(now,dt);};this.animId=requestAnimationFrame(f);}
 destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);this.bannerEl.classList.remove('visible');if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);}
 }
-/* === FIN PARTE 3 DE 4 — PEGA LA PARTE 4 JUSTO DEBAJO === */
 /* === FIN PARTE 3 DE 4 — PEGA LA PARTE 4 JUSTO DEBAJO === */
  /* === INICIO PARTE 4 DE 4 === */
 /* 9. CHESS ARENA 2D */
