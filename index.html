@@ -1899,13 +1899,36 @@ destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.an
 /* === FIN PARTE 3 DE 4 — PEGA LA PARTE 4 JUSTO DEBAJO === */
  /* === INICIO PARTE 4 DE 4 === */
 /* 9. CHESS ARENA 2D */
+/* === INICIO PARTE 4 DE 4 === */
+/* 9. CHESS ARENA 2D — ESTILO CHESS.COM PRO CON DASHBOARD */
 const CHESS_BOTS=[
-{id:'martin',name:'Martín',elo:400,level:1,desc:'Principiante alegre. A veces regala piezas.',quote:'¡Hola! ¿Cómo se movía el caballo?',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2d4a3e"/><path d="M16 80 Q40 54 64 80" fill="#10b981"/><circle cx="40" cy="38" r="18" fill="#fbd38d"/><path d="M22 30 Q40 12 58 30 Z" fill="#2563eb"/><rect x="44" y="25" width="22" height="5" rx="2" fill="#1d4ed8"/><circle cx="33" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="47" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M34 48 Q40 53 46 48" fill="none" stroke="#7c2d12" stroke-width="2"/></svg>`},
-{id:'sofia',name:'Sofía',elo:950,level:2,desc:'Jugadora de club. Busca capturas rápidas.',quote:'Buen inicio, pero cuida tus peones.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#31234a"/><path d="M14 80 Q40 54 66 80" fill="#7c3aed"/><circle cx="40" cy="39" r="16" fill="#fed7aa"/><path d="M21 34 A20 20 0 0 1 59 34" fill="none" stroke="#a855f7" stroke-width="5"/><rect x="17" y="33" width="6" height="14" rx="3" fill="#ec4899"/><rect x="57" y="33" width="6" height="14" rx="3" fill="#ec4899"/><circle cx="34" cy="38" r="2.2" fill="#0f172a"/><circle cx="46" cy="38" r="2.2" fill="#0f172a"/></svg>`},
-{id:'vektor',name:'Vektor',elo:1450,level:3,desc:'Táctico cibernético. Calcula 2 jugadas.',quote:'Analizando variantes al 98.4%.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#0f1e2e"/><path d="M14 80 L26 56 H54 L66 80 Z" fill="#0284c7"/><rect x="24" y="20" width="32" height="36" rx="12" fill="#cbd5e1"/><rect x="27" y="31" width="26" height="10" rx="4" fill="#0b0f19"/><rect x="30" y="34" width="20" height="4" rx="2" fill="#00f0ff"/><line x1="40" y1="10" x2="40" y2="20" stroke="#00f0ff" stroke-width="3"/><circle cx="40" cy="9" r="3.5" fill="#00f0ff"/></svg>`},
-{id:'elena',name:'Elena GM',elo:1900,level:4,desc:'Gran Maestra. Domina el centro y finales.',quote:'Cada debilidad será castigada.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2b1e16"/><path d="M14 80 Q40 54 66 80" fill="#1e293b"/><circle cx="40" cy="38" r="15" fill="#fde68a"/><polygon points="30,19 35,10 40,17 45,10 50,19" fill="#facc15"/><circle cx="34" cy="37" r="2" fill="#1e293b"/><circle cx="46" cy="37" r="2" fill="#1e293b"/></svg>`},
-{id:'omega',name:'OMEGA-X',elo:2400,level:5,desc:'Motor neuronal maestro implacable.',quote:'Tu derrota fue calculada hace 4 jugadas.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#140724"/><circle cx="40" cy="40" r="28" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="40" cy="40" r="21" fill="none" stroke="#00f0ff" stroke-width="2"/><polygon points="40,18 58,40 40,62 22,40" fill="#1e1b4b" stroke="#00f0ff" stroke-width="2"/><circle cx="40" cy="40" r="8" fill="#ec4899"/></svg>`}
+{id:'martin',name:'Martín',flag:'🇧🇷',elo:250,level:1,tag:'Principiante',desc:'Alegre y amigable. Comete errores frecuentes para que aprendas.',quote:'¡Hola! Mis hijos me enseñaron a jugar ayer.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2d4a3e"/><path d="M14 80 Q40 52 66 80" fill="#10b981"/><circle cx="40" cy="38" r="18" fill="#fbd38d"/><path d="M22 30 Q40 10 58 30 Z" fill="#2563eb"/><rect x="44" y="25" width="22" height="5" rx="2" fill="#1d4ed8"/><circle cx="33" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="47" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M34 48 Q40 54 46 48" fill="none" stroke="#7c2d12" stroke-width="2.4"/></svg>`},
+{id:'elani',name:'Elani',flag:'🇲🇽',elo:650,level:2,tag:'Casual',desc:'Juega aperturas divertidas y busca capturas sencillas.',quote:'¡Vamos a divertirnos un rato en el tablero!',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#3f2a1d"/><path d="M12 80 Q40 52 68 80" fill="#f59e0b"/><circle cx="40" cy="39" r="16" fill="#fed7aa"/><path d="M22 36 Q24 14 40 14 Q56 14 58 36" fill="#451a03"/><circle cx="34" cy="38" r="2.3" fill="#0f172a"/><circle cx="46" cy="38" r="2.3" fill="#0f172a"/><path d="M35 46 Q40 50 45 46" fill="none" stroke="#9a3412" stroke-width="2"/></svg>`},
+{id:'sofia',name:'Sofía',flag:'🇪🇸',elo:950,level:2,tag:'Club',desc:'Táctica agresiva. No dejes tus peones sin defensa.',quote:'Buen inicio, pero cuida tus diagonales.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#31234a"/><path d="M14 80 Q40 54 66 80" fill="#7c3aed"/><circle cx="40" cy="39" r="16" fill="#fed7aa"/><path d="M21 34 A20 20 0 0 1 59 34" fill="none" stroke="#a855f7" stroke-width="5"/><rect x="17" y="33" width="6" height="14" rx="3" fill="#ec4899"/><rect x="57" y="33" width="6" height="14" rx="3" fill="#ec4899"/><circle cx="34" cy="38" r="2.2" fill="#0f172a"/><circle cx="46" cy="38" r="2.2" fill="#0f172a"/></svg>`},
+{id:'nelson',name:'Nelson',flag:'🇺🇸',elo:1300,level:3,tag:'Agresivo',desc:'Adora atacar rápido con la Dama y presionar f7/f2.',quote:'¿Listo para ver a mi Dama salir en la jugada 2?',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1e293b"/><path d="M14 80 L28 54 H52 L66 80 Z" fill="#dc2626"/><circle cx="40" cy="37" r="16" fill="#fde68a"/><path d="M24 30 L40 16 L56 30 Z" fill="#0f172a"/><circle cx="34" cy="37" r="2.3" fill="#0f172a"/><circle cx="46" cy="37" r="2.3" fill="#0f172a"/><path d="M34 46 L46 44" stroke="#7f1d1d" stroke-width="2.2"/></svg>`},
+{id:'vektor',name:'Vektor',flag:'🤖',elo:1550,level:3,tag:'Cibernético',desc:'Táctico preciso. Calcula combinaciones de 2 a 3 jugadas.',quote:'Analizando variantes al 98.4% de precisión.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#0f1e2e"/><path d="M14 80 L26 56 H54 L66 80 Z" fill="#0284c7"/><rect x="24" y="20" width="32" height="36" rx="12" fill="#cbd5e1"/><rect x="27" y="31" width="26" height="10" rx="4" fill="#0b0f19"/><rect x="30" y="34" width="20" height="4" rx="2" fill="#00f0ff"/><line x1="40" y1="10" x2="40" y2="20" stroke="#00f0ff" stroke-width="3"/><circle cx="40" cy="9" r="3.5" fill="#00f0ff"/></svg>`},
+{id:'antonio',name:'Antonio',flag:'🇮🇹',elo:1850,level:4,tag:'Maestro',desc:'Sólido maestro posicional. Domina el centro y las columnas.',quote:'La paciencia gana más partidas que la prisa.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2c241b"/><path d="M14 80 Q40 52 66 80" fill="#334155"/><circle cx="40" cy="38" r="16" fill="#fed7aa"/><path d="M24 31 Q40 16 56 31" fill="#475569"/><path d="M31 45 Q40 42 49 45" fill="none" stroke="#334155" stroke-width="3.2"/><circle cx="34" cy="37" r="2.1" fill="#0f172a"/><circle cx="46" cy="37" r="2.1" fill="#0f172a"/></svg>`},
+{id:'elena',name:'Elena GM',flag:'🇺🇦',elo:2150,level:4,tag:'Gran Maestra',desc:'Gran Maestra internacional. Castiga cualquier debilidad.',quote:'Cada casilla débil en tu posición será mía.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2b1e16"/><path d="M14 80 Q40 54 66 80" fill="#1e293b"/><circle cx="40" cy="38" r="15" fill="#fde68a"/><polygon points="30,19 35,10 40,17 45,10 50,19" fill="#facc15"/><circle cx="34" cy="37" r="2" fill="#1e293b"/><circle cx="46" cy="37" r="2" fill="#1e293b"/></svg>`},
+{id:'omega',name:'Stock-Omega',flag:'⚡',elo:2500,level:5,tag:'Motor Maestro',desc:'Motor neuronal implacable. Nivel máximo del portal.',quote:'Tu derrota fue calculada hace 4 jugadas.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#140724"/><circle cx="40" cy="40" r="28" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="40" cy="40" r="21" fill="none" stroke="#00f0ff" stroke-width="2"/><polygon points="40,18 58,40 40,62 22,40" fill="#1e1b4b" stroke="#00f0ff" stroke-width="2"/><circle cx="40" cy="40" r="8" fill="#ec4899"/></svg>`}
 ];
+const CHESS_THEMES={
+green:{n:'Verde Chess.com',l:'#eeeed2',d:'#769656',hl:'#f5f682',hd:'#baca44'},
+wood:{n:'Madera Torneo',l:'#f0d9b5',d:'#b58863',hl:'#cdd26a',hd:'#aaa23a'},
+ice:{n:'Azul Hielo',l:'#eae9d2',d:'#4b7399',hl:'#a9d4e8',hd:'#6299b8'},
+neon:{n:'Púrpura Neón',l:'#e2e8f0',d:'#6d28d9',hl:'#67e8f9',hd:'#22d3ee'}
+};
+const CHESS_OPENINGS={
+'e4 e5 Nf3 Nc6 Bb5':'Apertura Española (Ruy López)',
+'e4 e5 Nf3 Nc6 Bc4':'Apertura Italiana',
+'e4 c5':'Defensa Siciliana',
+'e4 e6':'Defensa Francesa',
+'e4 c6':'Defensa Caro-Kann',
+'d4 d5 c4':'Gambito de Dama',
+'d4 Nf6 c4':'Defensa India',
+'e4 e5':'Apertura Abierta (Peón de Rey)',
+'d4 d5':'Apertura Cerrada (Peón de Dama)',
+'c4':'Apertura Inglesa'
+};
 const PLAYER_AVATAR=`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1e293b"/><path d="M14 80 Q40 54 66 80" fill="#0ea5e9"/><circle cx="40" cy="34" r="14" fill="#e2e8f0"/><circle cx="35" cy="33" r="2" fill="#0f172a"/><circle cx="45" cy="33" r="2" fill="#0f172a"/></svg>`;
 function getPieceSVG(c,t){
 const f=c==='w'?'#fff':'#1f2937',s=c==='w'?'#1f2937':'#e2e8f0',d=c==='w'?'#1f2937':'#94a3b8',p={
@@ -1918,29 +1941,444 @@ K:`<g fill="${f}" stroke="${s}" stroke-width="1.7"><path d="M22.5 11.6V6M20 8h5"
 return `<svg viewBox="0 0 45 45">${p[t]}</svg>`;
 }
 class Chess2DGame{
-constructor(st,hp,hs,bn){this.stageEl=st;this.hudPrimary=hp;this.hudSecondary=hs;this.bannerEl=bn;this.destroyed=false;this.animId=null;this.bot=CHESS_BOTS[1];this.cur={r:6,c:4};this.cd=0;this._dom();this._rst();this._loop();}
-_dom(){this.root=document.createElement('div');this.root.className='chess2d-root';this.root.innerHTML=`<div class="chess2d-layout"><div class="chess2d-board-col"><div class="chess-player-bar"><div class="chess-player-info"><div class="chess-avatar-sm" id="c2Av"></div><div><div class="chess-player-name"><span id="c2Nm"></span> <span class="elo-badge" id="c2El"></span></div><div class="chess-bot-quote" id="c2Qt"></div></div></div><div class="chess-captured-row" id="c2CB"></div></div><div class="chess-board-wrap" id="c2B"></div><div class="chess-player-bar"><div class="chess-player-info"><div class="chess-avatar-sm">${PLAYER_AVATAR}</div><div><div class="chess-player-name">Tú (Blancas) <span class="elo-badge" style="background:rgba(0,240,255,.16);color:#00f0ff">JUGADOR</span></div><div class="chess-bot-quote" id="c2TL">Tu turno</div></div></div><div class="chess-captured-row" id="c2CP"></div></div></div><aside class="chess2d-side"><div class="chess-side-title"><span>Elegir Bot Rival</span><span style="font-size:.7rem;color:#81b64c">5 Niveles</span></div><div class="bot-selector-list" id="c2BL"></div><div class="chess-moves-box" id="c2MB"></div><div class="chess-side-actions"><button class="chess-btn-sm" id="c2NG">Nueva Partida</button><button class="chess-btn-sm sec" id="c2OM">Cambiar Bot</button></div></aside></div><div class="bot-modal-backdrop" id="c2Mod"><div class="bot-modal-box"><div class="chess-side-title"><span>Selecciona Nivel de Bot</span></div><div class="bot-selector-list" id="c2MBL"></div><button class="chess-btn-sm sec" id="c2CM">Cerrar</button></div></div>`;this.stageEl.insertBefore(this.root,this.stageEl.firstChild);this.bEl=this.root.querySelector('#c2B');this.mEl=this.root.querySelector('#c2MB');this.mod=this.root.querySelector('#c2Mod');this.root.querySelector('#c2NG').onclick=()=>this._rst();this.root.querySelector('#c2OM').onclick=()=>this.mod.classList.add('open');this.root.querySelector('#c2CM').onclick=()=>this.mod.classList.remove('open');this._botsUI();}
-_botsUI(){const fill=el=>{el.innerHTML=CHESS_BOTS.map(b=>`<button class="bot-card ${b.id===this.bot.id?'active':''}" data-b="${b.id}"><div class="bot-card-avatar">${b.avatar}</div><div style="flex:1;min-width:0"><div class="bot-card-name"><span>${b.name}</span><span class="elo-badge">${b.elo}</span></div><div class="bot-card-desc">${b.desc}</div></div></button>`).join('');el.querySelectorAll('.bot-card').forEach(x=>x.onclick=()=>{this.bot=CHESS_BOTS.find(k=>k.id===x.dataset.b);this.mod.classList.remove('open');this._botsUI();this._rst();});};fill(this.root.querySelector('#c2BL'));fill(this.root.querySelector('#c2MBL'));}
-_rst(){this.bannerEl.classList.remove('visible');this.turn='w';this.over=false;this.ai=false;this.sel=null;this.leg=[];this.lm=null;this.hist=[];this.cw=[];this.cb=[];this.cas={wK:1,wQ:1,bK:1,bQ:1};this.ep=null;const bk=['R','N','B','Q','K','B','N','R'];this.b=Array.from({length:8},()=>Array(8).fill(null));for(let c=0;c<8;c++){this.b[0][c]={t:bk[c],c:'b'};this.b[1][c]={t:'P',c:'b'};this.b[6][c]={t:'P',c:'w'};this.b[7][c]={t:bk[c],c:'w'};}this.root.querySelector('#c2Av').innerHTML=this.bot.avatar;this.root.querySelector('#c2Nm').textContent=this.bot.name;this.root.querySelector('#c2El').textContent=this.bot.elo;this.root.querySelector('#c2Qt').textContent=`"${this.bot.quote}"`;this._draw();this._hist();this._caps();this._hud();}
-_draw(){const files='abcdefgh',wc=this._chk('w',this.b),bc=this._chk('b',this.b);let h='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=this.b[r][c],s=this.sel?.r===r&&this.sel?.c===c,l=this.lm&&((this.lm.sr===r&&this.lm.sc===c)||(this.lm.dr===r&&this.lm.dc===c)),lg=this.leg.some(m=>m.dr===r&&m.dc===c),ck=p?.t==='K'&&((p.c==='w'&&wc)||(p.c==='b'&&bc));h+=`<div class="c-sq ${(r+c)%2?'dark':'light'} ${s?'selected':''} ${l?'last-move':''} ${(this.cur.r===r&&this.cur.c===c)?'cursor-ring':''} ${ck?'in-check':''}" data-r="${r}" data-c="${c}">${c===0?`<span class="c-coord-r">${8-r}</span>`:''}${r===7?`<span class="c-coord-f">${files[c]}</span>`:''}${lg?(p?'<span class="c-legal-capture"></span>':'<span class="c-legal-dot"></span>'):''}${p?`<div class="c-piece">${getPieceSVG(p.c,p.t)}</div>`:''}</div>`;}this.bEl.innerHTML=h;this.bEl.querySelectorAll('.c-sq').forEach(q=>q.onclick=()=>{this.cur={r:+q.dataset.r,c:+q.dataset.c};this._int(this.cur.r,this.cur.c);});}
-_hist(){let h='';for(let i=0;i<this.hist.length;i+=2)h+=`<span style="color:#64748b">${i/2+1}.</span><span>${this.hist[i]}</span><span>${this.hist[i+1]||''}</span>`;this.mEl.innerHTML=h;this.mEl.scrollTop=this.mEl.scrollHeight;}
-_caps(){const v={P:1,N:3,B:3,R:5,Q:9};let ws=0,bs=0;this.cw.forEach(t=>ws+=v[t]||0);this.cb.forEach(t=>bs+=v[t]||0);this.root.querySelector('#c2CP').innerHTML=this.cw.map(t=>getPieceSVG('b',t)).join('')+(ws>bs?`<span>+${ws-bs}</span>`:'');this.root.querySelector('#c2CB').innerHTML=this.cb.map(t=>getPieceSVG('w',t)).join('')+(bs>ws?`<span>+${bs-ws}</span>`:'');}
-_hud(){const chk=this._chk(this.turn,this.b);this.hudPrimary.innerHTML=`<span>Bot: <b style="color:#a3e635">${this.bot.name} (${this.bot.elo})</b></span> <span>${this.turn==='w'?'<b style="color:#00f0ff">Tu Turno</b>':'<b style="color:#a855f7">Pensando...</b>'}${chk&&!this.over?' · <b style="color:#ef4444">¡JAQUE!</b>':''}</span>`;this.hudSecondary.textContent=`Casilla: ${String.fromCharCode(97+this.cur.c)}${8-this.cur.r}`;this.root.querySelector('#c2TL').textContent=this.over?'Partida finalizada':(this.turn==='w'?'Tu turno para mover':`${this.bot.name} pensando...`);}
-_int(r,c){if(this.over||this.turn!=='w'||this.ai)return;if(this.sel){const m=this.leg.find(x=>x.dr===r&&x.dc===c);if(m){this._mv(m);this.sel=null;this.leg=[];this._draw();this._hist();this._caps();this._end();if(!this.over){this.turn='b';this.ai=true;this._hud();setTimeout(()=>{if(!this.destroyed&&!this.over)this._runBot();},220);}return;}}const p=this.b[r][c];if(p?.c==='w'){if(this.sel?.r===r&&this.sel?.c===c){this.sel=null;this.leg=[];}else{this.sel={r,c};this.leg=this._leg(r,c,this.b,this.cas,this.ep);}}else{this.sel=null;this.leg=[];}this._draw();this._hud();}
-_mv(m){const p=this.b[m.sr][m.sc];let cap=this.b[m.dr][m.dc];if(m.ep){cap=this.b[m.sr][m.dc];this.b[m.sr][m.dc]=null;}if(cap){if(p.c==='w')this.cw.push(cap.t);else this.cb.push(cap.t);}this.b[m.dr][m.dc]={...p};this.b[m.sr][m.sc]=null;if(m.cs==='K'){this.b[m.sr][5]=this.b[m.sr][7];this.b[m.sr][7]=null;}if(m.cs==='Q'){this.b[m.sr][3]=this.b[m.sr][0];this.b[m.sr][0]=null;}if(p.t==='P'&&(m.dr===0||m.dr===7))this.b[m.dr][m.dc].t='Q';if(p.t==='K'){if(p.c==='w')this.cas.wK=this.cas.wQ=0;else this.cas.bK=this.cas.bQ=0;}if(m.sr===7&&m.sc===7)this.cas.wK=0;if(m.sr===7&&m.sc===0)this.cas.wQ=0;if(m.sr===0&&m.sc===7)this.cas.bK=0;if(m.sr===0&&m.sc===0)this.cas.bQ=0;this.ep=(p.t==='P'&&Math.abs(m.dr-m.sr)===2)?{r:(m.sr+m.dr)/2,c:m.sc}:null;this.lm=m;const f='abcdefgh';let san=m.cs?(m.cs==='K'?'O-O':'O-O-O'):`${p.t==='P'?(cap?f[m.sc]:''):p.t}${cap?'x':''}${f[m.dc]}${8-m.dr}${p.t==='P'&&(m.dr===0||m.dr===7)?'=Q':''}`;if(this._chk(p.c==='w'?'b':'w',this.b))san+='+';this.hist.push(san);}
-_end(){const nc=this.turn==='w'?'b':'w';if(!this._all(nc,this.b,this.cas,this.ep).length){this.over=true;this._ban(this._chk(nc,this.b)?(nc==='b'?'¡JAQUE MATE!':'DERROTA'):'TABLAS',nc==='b'?`¡Venciste a ${this.bot.name}!`:'Fin de partida');}}
+constructor(st,hp,hs,bn){
+this.stageEl=st;this.hudPrimary=hp;this.hudSecondary=hs;this.bannerEl=bn;
+this.destroyed=false;this.animId=null;this.bot=CHESS_BOTS[2];this.themeKey='green';this.timeCtrl=600;this.colorPref='w';
+this.screen='dash';this.dashTab='bots';this.pCol='w';this.aiCol='b';this.cur={r:6,c:4};this.cd=0;this.hintMove=null;this.pendingPromo=null;this.snaps=[];
+try{this.stats=JSON.parse(localStorage.getItem('nexus_chess_stats')||'{}');}catch{this.stats={};}
+if(!this.stats.w&&!this.stats.l&&!this.stats.d)this.stats={w:0,l:0,d:0,beaten:{}};
+if(!this.stats.beaten)this.stats.beaten={};
+this._injectCSS();this._dom();this._renderDash();this._hud();this._loop();
+}
+_injectCSS(){
+if(document.getElementById('chessProCss'))return;
+const s=document.createElement('style');s.id='chessProCss';
+s.textContent=`
+.ch-shell{position:absolute;inset:0;background:#302e2b;color:#f8fafc;display:flex;z-index:18;overflow:hidden;font-family:'Inter','Segoe UI',system-ui,sans-serif}
+.ch-nav{width:175px;background:#262421;border-right:1px solid rgba(255,255,255,.06);padding:64px 10px 16px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.ch-brand{display:flex;align-items:center;gap:8px;padding:6px 8px 12px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:4px;font-weight:900;font-size:1.05rem;color:#fff}
+.ch-brand-ico{width:28px;height:28px;border-radius:7px;background:#81b64c;display:grid;place-items:center;font-size:1rem;color:#fff;box-shadow:0 2px 0 #5d8c32}
+.ch-nav-btn{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:8px;border:none;background:transparent;color:#bababa;font-size:.86rem;font-weight:700;cursor:pointer;text-align:left;transition:background .15s,color .15s}
+.ch-nav-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+.ch-nav-btn.active{background:#3a3733;color:#fff;border-left:3px solid #81b64c}
+.ch-main{flex:1;overflow-y:auto;padding:62px 20px 140px;display:flex;flex-direction:column;align-items:center;touch-action:pan-y}
+.ch-dash{width:100%;max-width:960px;display:flex;flex-direction:column;gap:16px}
+.ch-hero{background:linear-gradient(125deg,#262421,#1f1d1a);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.ch-hero-left{display:flex;align-items:center;gap:14px}
+.ch-hero-av{width:54px;height:54px;border-radius:10px;overflow:hidden;border:2px solid #81b64c}
+.ch-stat-row{display:flex;gap:10px;flex-wrap:wrap}
+.ch-stat-pill{background:#302e2b;border:1px solid rgba(255,255,255,.07);padding:7px 12px;border-radius:9px;text-align:center;min-width:74px}
+.ch-stat-pill b{display:block;font-size:1.05rem;color:#fff}.ch-stat-pill span{font-size:.66rem;color:#9ca3af}
+.ch-setup-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+.ch-panel{background:#262421;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:11px}
+.ch-panel h3{font-size:.98rem;font-weight:800;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.ch-bots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
+.ch-bot-tile{position:relative;background:#302e2b;border:2px solid transparent;border-radius:10px;padding:9px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;text-align:center;transition:transform .12s,border-color .15s}
+.ch-bot-tile:hover{transform:translateY(-2px);background:#383531}
+.ch-bot-tile.active{border-color:#81b64c;background:rgba(129,182,76,.16)}
+.ch-bot-tile-av{width:52px;height:52px;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.ch-bot-crown{position:absolute;top:5px;right:6px;font-size:.82rem}
+.ch-sel-preview{display:flex;align-items:center;gap:12px;background:#1f1d1a;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+.ch-opt-lbl{font-size:.73rem;font-weight:800;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em}
+.ch-pills{display:flex;gap:6px;flex-wrap:wrap}
+.ch-pill{flex:1;min-width:66px;padding:7px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.08);background:#302e2b;color:#cbd5e1;font-size:.76rem;font-weight:700;cursor:pointer;text-align:center}
+.ch-pill.active{background:#81b64c;color:#fff;border-color:transparent;box-shadow:0 2px 0 #5d8c32}
+.ch-play-cta{width:100%;padding:13px;border-radius:10px;border:none;background:#81b64c;color:#fff;font-size:1.02rem;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #5d8c32;letter-spacing:.02em;transition:transform .1s}
+.ch-play-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #5d8c32}
+.ch-arena{width:100%;max-width:1040px;display:flex;align-items:center;justify-content:center;gap:14px}
+.ch-board-row{display:flex;align-items:stretch;gap:8px}
+.ch-eval-wrap{width:22px;background:#1a1917;border-radius:5px;border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.ch-eval-fill{width:100%;background:#f8fafc;transition:height .38s ease}
+.ch-eval-txt{position:absolute;left:0;right:0;text-align:center;font-size:.58rem;font-weight:900;z-index:2;pointer-events:none}
+.ch-pbar{width:100%;max-width:460px;background:#262421;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ch-clock{padding:5px 10px;border-radius:6px;background:#1a1917;color:#9ca3af;font-family:monospace;font-size:.98rem;font-weight:900;min-width:64px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.ch-clock.active{background:#f8fafc;color:#1a1917}
+.ch-clock.active.dark-clk{background:#3a3733;color:#fff;border-color:#81b64c}
+.ch-clock.low{background:#991b1b!important;color:#fff!important}
+.ch-board{width:min(54vh,84vw,460px);height:min(54vh,84vw,460px);border-radius:5px;overflow:hidden;border:3px solid #262421;box-shadow:0 20px 50px rgba(0,0,0,.65);display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);user-select:none;touch-action:manipulation;position:relative}
+.ch-sq{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ch-sq.hint-sq::before{content:'';position:absolute;inset:3px;border:3px dashed #38bdf8;border-radius:4px;z-index:4;pointer-events:none}
+.ch-side{width:310px;background:#262421;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px;height:min(68vh,555px)}
+.ch-opening{background:#1b1a17;border-radius:7px;padding:6px 9px;font-size:.74rem;color:#a3e635;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-promo-bg{position:absolute;inset:0;background:rgba(0,0,0,.78);z-index:60;display:none;align-items:center;justify-content:center}
+.ch-promo-bg.open{display:flex}
+.ch-promo-box{background:#262421;border:2px solid #81b64c;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ch-promo-grid{display:flex;gap:8px}
+.ch-promo-btn{width:56px;height:56px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:#302e2b;cursor:pointer;display:grid;place-items:center}
+.ch-promo-btn:hover{background:#81b64c}
+@media(max-width:980px){.ch-setup-grid{grid-template-columns:1fr}.ch-arena{flex-direction:column}.ch-side{width:100%;max-width:460px;height:auto}.ch-board{width:min(44vh,84vw,380px);height:min(44vh,84vw,380px)}}
+@media(max-width:740px){.ch-shell{flex-direction:column}.ch-nav{width:100%;flex-direction:row;padding:56px 8px 6px;border-right:none;border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto}.ch-brand{display:none}.ch-nav-btn{padding:6px 10px;font-size:.76rem;white-space:nowrap;border-left:none!important}.ch-nav-btn.active{border-bottom:2px solid #81b64c}.ch-main{padding:12px 8px 136px}.ch-eval-wrap{width:14px}.ch-eval-txt{display:none}}
+`;
+document.head.appendChild(s);
+}
+_snd(type){
+try{
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+if(!this._ac)this._ac=new AC();
+const c=this._ac,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;
+o.type=type==='check'?'triangle':'sine';
+const freq=type==='cap'?185:(type==='check'?520:(type==='end'?440:260));
+o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(type==='end'?660:95,t+(type==='end'?.28:.08));
+g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+(type==='end'?.3:.09));
+o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+(type==='end'?.31:.1));
+}catch{}
+}
+_dom(){
+this.root=document.createElement('div');this.root.className='ch-shell';
+this.root.innerHTML=`
+<aside class="ch-nav">
+<div class="ch-brand"><div class="ch-brand-ico">♟</div><span>Chess<span style="color:#81b64c">.com</span></span></div>
+<button class="ch-nav-btn active" data-tab="bots">🤖 Jugar Bots</button>
+<button class="ch-nav-btn" data-tab="themes">🎨 Tableros</button>
+<button class="ch-nav-btn" data-tab="stats">📊 Estadísticas</button>
+<button class="ch-nav-btn" id="chNavPlay" style="margin-top:auto;background:rgba(129,182,76,.18);color:#a3e635">▶ Ir al Tablero</button>
+</aside>
+<main class="ch-main" id="chMain"></main>
+<div class="ch-promo-bg" id="chPromo"><div class="ch-promo-box"><b style="font-size:.9rem">Promocionar Peón a:</b><div class="ch-promo-grid" id="chPromoG"></div></div></div>`;
+this.stageEl.insertBefore(this.root,this.stageEl.firstChild);
+this.mainEl=this.root.querySelector('#chMain');this.promoEl=this.root.querySelector('#chPromo');
+this.root.querySelectorAll('.ch-nav-btn[data-tab]').forEach(b=>b.onclick=()=>{
+this.dashTab=b.dataset.tab;this.screen='dash';
+this.root.querySelectorAll('.ch-nav-btn[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+this._renderDash();this._hud();
+});
+this.root.querySelector('#chNavPlay').onclick=()=>this._startMatch();
+}
+_renderDash(){
+this.bannerEl.classList.remove('visible');
+const beatenCount=Object.keys(this.stats.beaten||{}).length;
+if(this.dashTab==='themes'){
+this.mainEl.innerHTML=`<div class="ch-dash"><div class="ch-panel"><h3>🎨 Elige el Estilo del Tablero</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px">
+${Object.entries(CHESS_THEMES).map(([k,th])=>`<button class="ch-bot-tile ${this.themeKey===k?'active':''}" data-th="${k}" style="padding:14px">
+<div style="display:grid;grid-template-columns:1fr 1fr;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.15)">
+<div style="background:${th.l}"></div><div style="background:${th.d}"></div><div style="background:${th.d}"></div><div style="background:${th.l}"></div>
+</div><b style="font-size:.88rem;color:#fff">${th.n}</b></button>`).join('')}
+</div><button class="ch-play-cta" id="chBackBots">✔ Guardar y Elegir Bot</button></div></div>`;
+this.mainEl.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{this.themeKey=x.dataset.th;this._renderDash();});
+this.mainEl.querySelector('#chBackBots').onclick=()=>{this.dashTab='bots';this.root.querySelectorAll('.ch-nav-btn[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='bots'));this._renderDash();};
+return;
+}
+if(this.dashTab==='stats'){
+this.mainEl.innerHTML=`<div class="ch-dash"><div class="ch-panel"><h3>📊 Tu Historial de Ajedrez</h3>
+<div class="ch-stat-row">
+<div class="ch-stat-pill"><b style="color:#81b64c">${this.stats.w||0}</b><span>Victorias</span></div>
+<div class="ch-stat-pill"><b style="color:#f87171">${this.stats.l||0}</b><span>Derrotas</span></div>
+<div class="ch-stat-pill"><b style="color:#facc15">${this.stats.d||0}</b><span>Tablas</span></div>
+<div class="ch-stat-pill"><b style="color:#38bdf8">${beatenCount}/8</b><span>Bots Vencidos</span></div>
+</div>
+<div style="font-size:.82rem;color:#cbd5e1;margin-top:6px">Bots derrotados:</div>
+<div class="ch-bots-grid">${CHESS_BOTS.map(b=>`<div class="ch-bot-tile ${this.stats.beaten[b.id]?'active':''}" style="cursor:default"><span class="ch-bot-crown">${this.stats.beaten[b.id]?'👑':'🔒'}</span><div class="ch-bot-tile-av">${b.avatar}</div><b style="font-size:.78rem">${b.name}</b><span class="elo-badge">${b.elo}</span></div>`).join('')}</div>
+</div></div>`;
+return;
+}
+this.mainEl.innerHTML=`<div class="ch-dash">
+<div class="ch-hero">
+<div class="ch-hero-left"><div class="ch-hero-av">${PLAYER_AVATAR}</div><div><div style="font-size:1.15rem;font-weight:900">Panel de Jugador · Chess Arena</div><div style="font-size:.78rem;color:#9ca3af">Elige tu bot rival, ajusta el tiempo y salta al tablero</div></div></div>
+<div class="ch-stat-row">
+<div class="ch-stat-pill"><b style="color:#81b64c">${this.stats.w||0}</b><span>Ganadas</span></div>
+<div class="ch-stat-pill"><b>${beatenCount}/8</b><span>Coronas 👑</span></div>
+<button class="ch-play-cta" id="chQuickPlay" style="width:auto;padding:10px 18px;font-size:.88rem">⚡ Jugar Ya</button>
+</div>
+</div>
+<div class="ch-setup-grid">
+<div class="ch-panel">
+<h3><span>🤖 Selecciona un Bot Rival</span><span class="elo-badge">8 NIVELES</span></h3>
+<div class="ch-bots-grid">${CHESS_BOTS.map(b=>`<button class="ch-bot-tile ${this.bot.id===b.id?'active':''}" data-bid="${b.id}">
+${this.stats.beaten[b.id]?'<span class="ch-bot-crown">👑</span>':''}
+<div class="ch-bot-tile-av">${b.avatar}</div>
+<div style="font-size:.82rem;font-weight:800;color:#fff">${b.flag} ${b.name}</div>
+<span class="elo-badge">${b.elo} ELO</span>
+<div style="font-size:.65rem;color:#9ca3af">${b.tag}</div>
+</button>`).join('')}</div>
+</div>
+<div class="ch-panel">
+<h3><span>⚙️ Configuración de Partida</span></h3>
+<div class="ch-sel-preview">
+<div class="ch-bot-tile-av" style="width:58px;height:58px">${this.bot.avatar}</div>
+<div style="flex:1;min-width:0">
+<div style="font-weight:900;font-size:.96rem">${this.bot.flag} ${this.bot.name} <span class="elo-badge">${this.bot.elo}</span></div>
+<div style="font-size:.73rem;color:#cbd5e1;margin-top:2px">${this.bot.desc}</div>
+<div style="font-size:.69rem;color:#9ca3af;font-style:italic;margin-top:3px">"${this.bot.quote}"</div>
+</div>
+</div>
+<div class="ch-opt-lbl">Tu Color</div>
+<div class="ch-pills">${[['w','♔ Blancas'],['r','🎲 Aleatorio'],['b','♚ Negras']].map(([v,t])=>`<button class="ch-pill ${this.colorPref===v?'active':''}" data-col="${v}">${t}</button>`).join('')}</div>
+<div class="ch-opt-lbl">Control de Tiempo</div>
+<div class="ch-pills">${[[0,'∞ Sin reloj'],[600,'10 min'],[300,'5 min'],[180,'3 min']].map(([v,t])=>`<button class="ch-pill ${this.timeCtrl===v?'active':''}" data-tm="${v}">${t}</button>`).join('')}</div>
+<div class="ch-opt-lbl">Tema del Tablero</div>
+<div class="ch-pills">${Object.entries(CHESS_THEMES).map(([k,th])=>`<button class="ch-pill ${this.themeKey===k?'active':''}" data-th="${k}">${th.n.split(' ')[0]}</button>`).join('')}</div>
+<button class="ch-play-cta" id="chStartBtn">▶ Jugar contra ${this.bot.name}</button>
+</div>
+</div>
+</div>`;
+this.mainEl.querySelectorAll('[data-bid]').forEach(b=>b.onclick=()=>{this.bot=CHESS_BOTS.find(x=>x.id===b.dataset.bid);this._renderDash();});
+this.mainEl.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{this.colorPref=b.dataset.col;this._renderDash();});
+this.mainEl.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{this.timeCtrl=+b.dataset.tm;this._renderDash();});
+this.mainEl.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{this.themeKey=b.dataset.th;this._renderDash();});
+this.mainEl.querySelector('#chStartBtn').onclick=()=>this._startMatch();
+this.mainEl.querySelector('#chQuickPlay').onclick=()=>this._startMatch();
+}
+_startMatch(){
+this.screen='game';
+this.pCol=this.colorPref==='r'?(Math.random()<.5?'w':'b'):this.colorPref;
+this.aiCol=this.pCol==='w'?'b':'w';
+this.mainEl.innerHTML=`
+<div class="ch-arena">
+<div style="display:flex;flex-direction:column;gap:7px;align-items:center">
+<div class="ch-pbar">
+<div class="chess-player-info"><div class="chess-avatar-sm">${this.bot.avatar}</div><div><div class="chess-player-name">${this.bot.flag} ${this.bot.name} <span class="elo-badge">${this.bot.elo}</span></div><div class="chess-bot-quote" id="c2Qt">"${this.bot.quote}"</div></div></div>
+<div class="chess-captured-row" id="c2CapTop"></div>
+<div class="ch-clock ${this.aiCol==='w'?'':'dark-clk'}" id="c2ClkTop">--:--</div>
+</div>
+<div class="ch-board-row">
+<div class="ch-eval-wrap" title="Evaluación de la posición"><div class="ch-eval-txt" id="c2EvTxt" style="top:4px;color:#94a3b8">0.0</div><div class="ch-eval-fill" id="c2EvFill" style="height:50%"></div></div>
+<div class="ch-board" id="c2B"></div>
+</div>
+<div class="ch-pbar">
+<div class="chess-player-info"><div class="chess-avatar-sm">${PLAYER_AVATAR}</div><div><div class="chess-player-name">Tú (${this.pCol==='w'?'Blancas':'Negras'}) <span class="elo-badge" style="background:rgba(0,240,255,.16);color:#00f0ff">JUGADOR</span></div><div class="chess-bot-quote" id="c2TL">Listo</div></div></div>
+<div class="chess-captured-row" id="c2CapBot"></div>
+<div class="ch-clock ${this.pCol==='w'?'':'dark-clk'}" id="c2ClkBot">--:--</div>
+</div>
+</div>
+<aside class="ch-side">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:.9rem">Partida vs ${this.bot.name}</b><span class="elo-badge">${CHESS_THEMES[this.themeKey].n}</span></div>
+<div class="ch-opening" id="c2Open">Posición Inicial</div>
+<div class="chess-moves-box" id="c2MB" style="flex:1;max-height:none"></div>
+<div style="display:flex;gap:6px"><button class="chess-btn-sm sec" id="c2Hint">💡 Pista</button><button class="chess-btn-sm sec" id="c2Undo">↩ Deshacer</button><button class="chess-btn-sm sec" id="c2Res">🏳️ Rendirse</button></div>
+<div style="display:flex;gap:6px"><button class="chess-btn-sm" id="c2NG">↻ Revancha</button><button class="chess-btn-sm sec" id="c2Dash">🏠 Dashboard</button></div>
+</aside>
+</div>`;
+this.bEl=this.mainEl.querySelector('#c2B');this.mEl=this.mainEl.querySelector('#c2MB');
+this.mainEl.querySelector('#c2NG').onclick=()=>this._rst();
+this.mainEl.querySelector('#c2Dash').onclick=()=>{this.screen='dash';this.bannerEl.classList.remove('visible');this._renderDash();this._hud();};
+this.mainEl.querySelector('#c2Undo').onclick=()=>this._undo();
+this.mainEl.querySelector('#c2Hint').onclick=()=>this._showHint();
+this.mainEl.querySelector('#c2Res').onclick=()=>{if(!this.over){this.over=true;this._recordRes('l');this._ban('RENDICIÓN',`Te rendiste ante ${this.bot.name}.`);}};
+this._rst();
+}
+_rst(){
+this.bannerEl.classList.remove('visible');this.turn='w';this.over=false;this.ai=false;this.sel=null;this.leg=[];this.lm=null;this.hist=[];this.cw=[];this.cb=[];this.cas={wK:1,wQ:1,bK:1,bQ:1};this.ep=null;this.hintMove=null;this.pendingPromo=null;this.snaps=[];
+this.clk={w:this.timeCtrl,b:this.timeCtrl};this.cur={r:this.pCol==='w'?6:1,c:4};
+const bk=['R','N','B','Q','K','B','N','R'];this.b=Array.from({length:8},()=>Array(8).fill(null));
+for(let c=0;c<8;c++){this.b[0][c]={t:bk[c],c:'b'};this.b[1][c]={t:'P',c:'b'};this.b[6][c]={t:'P',c:'w'};this.b[7][c]={t:bk[c],c:'w'};}
+this._draw();this._hist();this._caps();this._updEval();this._updClocks();this._hud();
+if(this.pCol==='b'){this.ai=true;setTimeout(()=>{if(!this.destroyed&&!this.over&&this.screen==='game')this._runBot();},350);}
+}
+_fmtClk(s){if(!this.timeCtrl)return'∞';const m=Math.floor(Math.max(0,s)/60),sc=Math.floor(Math.max(0,s)%60);return`${m}:${String(sc).padStart(2,'0')}`;}
+_updClocks(){
+if(this.screen!=='game')return;
+const top=this.mainEl.querySelector('#c2ClkTop'),bot=this.mainEl.querySelector('#c2ClkBot');if(!top||!bot)return;
+top.textContent=this._fmtClk(this.clk[this.aiCol]);bot.textContent=this._fmtClk(this.clk[this.pCol]);
+top.classList.toggle('active',this.turn===this.aiCol&&!this.over);bot.classList.toggle('active',this.turn===this.pCol&&!this.over);
+top.classList.toggle('low',this.timeCtrl>0&&this.clk[this.aiCol]<20);bot.classList.toggle('low',this.timeCtrl>0&&this.clk[this.pCol]<20);
+}
+_updEval(){
+if(this.screen!=='game')return;
+const cp=this._ev(this.b),pawns=cp/100,wPct=MU.clamp(50+pawns*5.5,5,95);
+const fill=this.mainEl.querySelector('#c2EvFill'),txt=this.mainEl.querySelector('#c2EvTxt');
+if(fill)fill.style.height=(this.pCol==='w'?wPct:100-wPct)+'%';
+if(txt){txt.textContent=(pawns>=0?'+':'')+pawns.toFixed(1);txt.style.color=pawns>=0?'#e2e8f0':'#f87171';}
+const opEl=this.mainEl.querySelector('#c2Open');
+if(opEl){
+const line=this.hist.slice(0,6).join(' ');let found='Juego Medio';
+if(this.hist.length===0)found='Posición Inicial';
+else for(const[k,v]of Object.entries(CHESS_OPENINGS))if(line.startsWith(k)){found=v;break;}
+opEl.textContent=found;
+}
+}
+_draw(){
+if(this.screen!=='game'||!this.bEl)return;
+const th=CHESS_THEMES[this.themeKey],files='abcdefgh',wc=this._chk('w',this.b),bc=this._chk('b',this.b);
+const rows=this.pCol==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0],cols=this.pCol==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
+let h='';
+for(const r of rows)for(const c of cols){
+const p=this.b[r][c],light=(r+c)%2===0,s=this.sel?.r===r&&this.sel?.c===c,l=this.lm&&((this.lm.sr===r&&this.lm.sc===c)||(this.lm.dr===r&&this.lm.dc===c));
+const lg=this.leg.some(m=>m.dr===r&&m.dc===c),ck=p?.t==='K'&&((p.c==='w'&&wc)||(p.c==='b'&&bc));
+const hi=this.hintMove&&((this.hintMove.sr===r&&this.hintMove.sc===c)||(this.hintMove.dr===r&&this.hintMove.dc===c));
+const bg=(s||l)?(light?th.hl:th.hd):(light?th.l:th.d);
+const showRank=c===cols[0],showFile=r===rows[7],txtCol=light?th.d:th.l;
+h+=`<div class="ch-sq ${(this.cur.r===r&&this.cur.c===c)?'cursor-ring':''} ${ck?'in-check':''} ${hi?'hint-sq':''}" style="background:${bg}" data-r="${r}" data-c="${c}">${showRank?`<span class="c-coord-r" style="color:${txtCol}">${8-r}</span>`:''}${showFile?`<span class="c-coord-f" style="color:${txtCol}">${files[c]}</span>`:''}${lg?(p?'<span class="c-legal-capture"></span>':'<span class="c-legal-dot"></span>'):''}${p?`<div class="c-piece">${getPieceSVG(p.c,p.t)}</div>`:''}</div>`;
+}
+this.bEl.innerHTML=h;
+this.bEl.querySelectorAll('.ch-sq').forEach(q=>q.onclick=()=>{this.cur={r:+q.dataset.r,c:+q.dataset.c};this._int(this.cur.r,this.cur.c);});
+}
+_hist(){if(!this.mEl)return;let h='';for(let i=0;i<this.hist.length;i+=2)h+=`<span style="color:#64748b">${i/2+1}.</span><span>${this.hist[i]}</span><span>${this.hist[i+1]||''}</span>`;this.mEl.innerHTML=h;this.mEl.scrollTop=this.mEl.scrollHeight;}
+_caps(){
+if(this.screen!=='game')return;
+const v={P:1,N:3,B:3,R:5,Q:9};let ws=0,bs=0;this.cw.forEach(t=>ws+=v[t]||0);this.cb.forEach(t=>bs+=v[t]||0);
+const wStr=this.cw.map(t=>getPieceSVG('b',t)).join('')+(ws>bs?`<span>+${ws-bs}</span>`:'');
+const bStr=this.cb.map(t=>getPieceSVG('w',t)).join('')+(bs>ws?`<span>+${bs-ws}</span>`:'');
+const top=this.mainEl.querySelector('#c2CapTop'),bot=this.mainEl.querySelector('#c2CapBot');
+if(bot)bot.innerHTML=this.pCol==='w'?wStr:bStr;if(top)top.innerHTML=this.pCol==='w'?bStr:wStr;
+}
+_hud(){
+if(this.screen==='dash'){this.hudPrimary.innerHTML=`<span style="color:#81b64c">CHESS.COM</span> · <span>Elige tu Bot</span>`;this.hudSecondary.textContent=`Bot seleccionado: ${this.bot.name} (${this.bot.elo} ELO)`;return;}
+const chk=this._chk(this.turn,this.b);
+this.hudPrimary.innerHTML=`<span>${this.bot.flag} <b style="color:#a3e635">${this.bot.name} (${this.bot.elo})</b></span> <span>${this.turn===this.pCol?'<b style="color:#00f0ff">Tu Turno</b>':'<b style="color:#a855f7">Pensando...</b>'}${chk&&!this.over?' · <b style="color:#ef4444">¡JAQUE!</b>':''}</span>`;
+this.hudSecondary.textContent=`Casilla: ${String.fromCharCode(97+this.cur.c)}${8-this.cur.r} · ${CHESS_THEMES[this.themeKey].n}`;
+const tl=this.mainEl.querySelector('#c2TL');
+if(tl)tl.textContent=this.over?'Partida finalizada':(this.turn===this.pCol?'Tu turno para mover':`${this.bot.name} calculando...`);
+}
+_int(r,c){
+if(this.screen!=='game'||this.over||this.turn!==this.pCol||this.ai||this.pendingPromo)return;
+if(this.sel){
+const m=this.leg.find(x=>x.dr===r&&x.dc===c);
+if(m){
+const p=this.b[m.sr][m.sc];
+if(p.t==='P'&&(m.dr===0||m.dr===7)){this._askPromo(m);return;}
+this._commitPlayerMove(m);return;
+}
+}
+const p=this.b[r][c];
+if(p?.c===this.pCol){if(this.sel?.r===r&&this.sel?.c===c){this.sel=null;this.leg=[];}else{this.sel={r,c};this.leg=this._leg(r,c,this.b,this.cas,this.ep);}}
+else{this.sel=null;this.leg=[];}
+this._draw();this._hud();
+}
+_askPromo(m){
+this.pendingPromo=m;const g=this.promoEl.querySelector('#chPromoG');
+g.innerHTML=['Q','R','B','N'].map(pt=>`<button class="ch-promo-btn" data-pt="${pt}">${getPieceSVG(this.pCol,pt)}</button>`).join('');
+g.querySelectorAll('.ch-promo-btn').forEach(b=>b.onclick=()=>{const mv={...this.pendingPromo,promo:b.dataset.pt};this.pendingPromo=null;this.promoEl.classList.remove('open');this._commitPlayerMove(mv);});
+this.promoEl.classList.add('open');
+}
+_commitPlayerMove(m){
+this.hintMove=null;this._pushSnap();this._mv(m);this.sel=null;this.leg=[];
+this._draw();this._hist();this._caps();this._updEval();this._end();
+if(!this.over){this.turn=this.aiCol;this.ai=true;this._updClocks();this._hud();setTimeout(()=>{if(!this.destroyed&&!this.over&&this.screen==='game')this._runBot();},220);}
+}
+_pushSnap(){this.snaps.push({b:this.b.map(r=>r.map(x=>x?{...x}:null)),cas:{...this.cas},ep:this.ep?{...this.ep}:null,lm:this.lm?{...this.lm}:null,hist:[...this.hist],cw:[...this.cw],cb:[...this.cb],turn:this.turn});if(this.snaps.length>40)this.snaps.shift();}
+_undo(){
+if(this.ai||this.over||!this.snaps.length)return;
+const s=this.snaps.pop();
+this.b=s.b;this.cas=s.cas;this.ep=s.ep;this.lm=s.lm;this.hist=s.hist;this.cw=s.cw;this.cb=s.cb;this.turn=this.pCol;this.sel=null;this.leg=[];this.hintMove=null;
+this._draw();this._hist();this._caps();this._updEval();this._updClocks();this._hud();
+}
+_showHint(){
+if(this.over||this.ai||this.turn!==this.pCol)return;
+const mv=this._all(this.pCol,this.b,this.cas,this.ep);if(!mv.length)return;
+const maxW=this.pCol==='w';let best=maxW?-Infinity:Infinity,pick=mv[0];
+mv.forEach(m=>{const v=this._ab(this._sim(this.b,m),1,-Infinity,Infinity,!maxW);if((maxW&&v>best)||(!maxW&&v<best)){best=v;pick=m;}});
+this.hintMove=pick;this._draw();
+}
+_mv(m){
+const p=this.b[m.sr][m.sc];let cap=this.b[m.dr][m.dc];
+if(m.ep){cap=this.b[m.sr][m.dc];this.b[m.sr][m.dc]=null;}
+if(cap){if(p.c==='w')this.cw.push(cap.t);else this.cb.push(cap.t);}
+this.b[m.dr][m.dc]={...p};this.b[m.sr][m.sc]=null;
+if(m.cs==='K'){this.b[m.sr][5]=this.b[m.sr][7];this.b[m.sr][7]=null;}
+if(m.cs==='Q'){this.b[m.sr][3]=this.b[m.sr][0];this.b[m.sr][0]=null;}
+if(p.t==='P'&&(m.dr===0||m.dr===7))this.b[m.dr][m.dc].t=m.promo||'Q';
+if(p.t==='K'){if(p.c==='w')this.cas.wK=this.cas.wQ=0;else this.cas.bK=this.cas.bQ=0;}
+if(m.sr===7&&m.sc===7)this.cas.wK=0;if(m.sr===7&&m.sc===0)this.cas.wQ=0;if(m.sr===0&&m.sc===7)this.cas.bK=0;if(m.sr===0&&m.sc===0)this.cas.bQ=0;
+this.ep=(p.t==='P'&&Math.abs(m.dr-m.sr)===2)?{r:(m.sr+m.dr)/2,c:m.sc}:null;this.lm=m;
+const f='abcdefgh',op=p.c==='w'?'b':'w',inChk=this._chk(op,this.b);
+let san=m.cs?(m.cs==='K'?'O-O':'O-O-O'):`${p.t==='P'?(cap?f[m.sc]:''):p.t}${cap?'x':''}${f[m.dc]}${8-m.dr}${p.t==='P'&&(m.dr===0||m.dr===7)?'='+(m.promo||'Q'):''}`;
+if(inChk)san+='+';this.hist.push(san);
+this._snd(inChk?'check':(cap?'cap':'move'));
+}
+_recordRes(r){
+if(r==='w'){this.stats.w=(this.stats.w||0)+1;this.stats.beaten[this.bot.id]=1;}
+else if(r==='l')this.stats.l=(this.stats.l||0)+1;
+else this.stats.d=(this.stats.d||0)+1;
+try{localStorage.setItem('nexus_chess_stats',JSON.stringify(this.stats));}catch{}
+}
+_end(){
+const nc=this.turn==='w'?'b':'w';
+if(!this._all(nc,this.b,this.cas,this.ep).length){
+this.over=true;this._snd('end');
+const mate=this._chk(nc,this.b),win=nc===this.aiCol;
+if(mate){this._recordRes(win?'w':'l');this._ban(win?'¡JAQUE MATE! 👑':'JAQUE MATE',win?`¡Venciste a ${this.bot.name} (${this.bot.elo})!`:`${this.bot.name} te dio jaque mate.`);}
+else{this._recordRes('d');this._ban('TABLAS POR AHOGADO','La partida terminó en empate.');}
+}
+}
 _ps(r,c,b,cas,ep,inc=1){const p=b[r][c];if(!p)return[];const mv=[],inB=(x,y)=>x>=0&&x<8&&y>=0&&y<8,sl=ds=>ds.forEach(([dr,dc])=>{let rr=r+dr,cc=c+dc;while(inB(rr,cc)){if(!b[rr][cc])mv.push({sr:r,sc:c,dr:rr,dc:cc});else{if(b[rr][cc].c!==p.c)mv.push({sr:r,sc:c,dr:rr,dc:cc});break;}rr+=dr;cc+=dc;}});if(p.t==='P'){const d=p.c==='w'?-1:1,sr=p.c==='w'?6:1;if(inB(r+d,c)&&!b[r+d][c]){mv.push({sr:r,sc:c,dr:r+d,dc:c});if(r===sr&&!b[r+d*2][c])mv.push({sr:r,sc:c,dr:r+d*2,dc:c});}[-1,1].forEach(dc=>{const rr=r+d,cc=c+dc;if(inB(rr,cc)&&((b[rr][cc]&&b[rr][cc].c!==p.c)||(ep?.r===rr&&ep?.c===cc)))mv.push({sr:r,sc:c,dr:rr,dc:cc,ep:!b[rr][cc]});});}else if(p.t==='R')sl([[1,0],[-1,0],[0,1],[0,-1]]);else if(p.t==='B')sl([[1,1],[1,-1],[-1,1],[-1,-1]]);else if(p.t==='Q')sl([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);else if(p.t==='N')[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>{const rr=r+dr,cc=c+dc;if(inB(rr,cc)&&(!b[rr][cc]||b[rr][cc].c!==p.c))mv.push({sr:r,sc:c,dr:rr,dc:cc});});else if(p.t==='K'){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const rr=r+dr,cc=c+dc;if(inB(rr,cc)&&(!b[rr][cc]||b[rr][cc].c!==p.c))mv.push({sr:r,sc:c,dr:rr,dc:cc});}if(inc&&!this._chk(p.c,b)){const row=p.c==='w'?7:0,op=p.c==='w'?'b':'w';if(r===row&&c===4){if((p.c==='w'?cas.wK:cas.bK)&&!b[row][5]&&!b[row][6]&&b[row][7]?.t==='R'&&!this._atk(row,5,op,b)&&!this._atk(row,6,op,b))mv.push({sr:row,sc:4,dr:row,dc:6,cs:'K'});if((p.c==='w'?cas.wQ:cas.bQ)&&!b[row][3]&&!b[row][2]&&!b[row][1]&&b[row][0]?.t==='R'&&!this._atk(row,3,op,b)&&!this._atk(row,2,op,b))mv.push({sr:row,sc:4,dr:row,dc:2,cs:'Q'});}}}return mv;}
 _atk(r,c,by,b){for(let rr=0;rr<8;rr++)for(let cc=0;cc<8;cc++)if(b[rr][cc]?.c===by&&this._ps(rr,cc,b,{},null,0).some(m=>m.dr===r&&m.dc===c))return 1;return 0;}
 _chk(col,b){for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]?.c===col&&b[r][c]?.t==='K')return this._atk(r,c,col==='w'?'b':'w',b);return 1;}
-_sim(b,m){const n=b.map(r=>r.slice()),p=n[m.sr][m.sc];n[m.dr][m.dc]=p;n[m.sr][m.sc]=null;if(m.ep)n[m.sr][m.dc]=null;if(m.cs==='K'){n[m.sr][5]=n[m.sr][7];n[m.sr][7]=null;}if(m.cs==='Q'){n[m.sr][3]=n[m.sr][0];n[m.sr][0]=null;}if(p.t==='P'&&(m.dr===0||m.dr===7))n[m.dr][m.dc]={t:'Q',c:p.c};return n;}
+_sim(b,m){const n=b.map(r=>r.slice()),p=n[m.sr][m.sc];n[m.dr][m.dc]=p;n[m.sr][m.sc]=null;if(m.ep)n[m.sr][m.dc]=null;if(m.cs==='K'){n[m.sr][5]=n[m.sr][7];n[m.sr][7]=null;}if(m.cs==='Q'){n[m.sr][3]=n[m.sr][0];n[m.sr][0]=null;}if(p.t==='P'&&(m.dr===0||m.dr===7))n[m.dr][m.dc]={t:m.promo||'Q',c:p.c};return n;}
 _leg(r,c,b,cas,ep){const p=b[r][c];return p?this._ps(r,c,b,cas,ep,1).filter(m=>!this._chk(p.c,this._sim(b,m))):[];}
 _all(col,b,cas,ep){const a=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]?.c===col)a.push(...this._leg(r,c,b,cas,ep));return a;}
-_ev(b){const v={P:100,N:320,B:330,R:500,Q:900,K:20000},cb=[[0,0,0,0,0,0,0,0],[5,10,10,-20,-20,10,10,5],[5,5,12,16,16,12,5,5],[0,8,16,24,24,16,8,0],[0,8,16,24,24,16,8,0],[5,5,12,16,16,12,5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]];let s=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const val=v[p.t]+(p.t!=='K'?cb[r][c]:0)+(p.t==='P'?(p.c==='b'?r*8:(7-r)*8):0);s+=p.c==='b'?val:-val;}return s;}
-_ab(b,d,al,be,maxB){if(!d)return this._ev(b);const col=maxB?'b':'w',mv=this._all(col,b,{},null);if(!mv.length)return this._chk(col,b)?(maxB?-50000:50000):0;mv.sort((a,x)=>(b[x.dr][x.dc]?1:0)-(b[a.dr][a.dc]?1:0));if(maxB){let m=-Infinity;for(const x of mv){m=Math.max(m,this._ab(this._sim(b,x),d-1,al,be,0));al=Math.max(al,m);if(be<=al)break;}return m;}let m=Infinity;for(const x of mv){m=Math.min(m,this._ab(this._sim(b,x),d-1,al,be,1));be=Math.min(be,m);if(be<=al)break;}return m;}
-_runBot(){const mv=this._all('b',this.b,this.cas,this.ep);if(!mv.length){this.ai=false;this.turn='w';this._end();this._hud();return;}const lvl=this.bot.level;let ch=mv[Math.floor(Math.random()*mv.length)];if(lvl>=2){const dp=lvl===2?1:(lvl===3?2:3);let best=-Infinity;mv.forEach(m=>{const v=this._ab(this._sim(this.b,m),dp-1,-Infinity,Infinity,0)+(lvl===2?(Math.random()-.5)*60:0);if(v>best){best=v;ch=m;}});}this._mv(ch);this.ai=false;this.turn='w';this._draw();this._hist();this._caps();if(!this._all('w',this.b,this.cas,this.ep).length){this.over=true;this._ban(this._chk('w',this.b)?'JAQUE MATE':'TABLAS',`${this.bot.name} ganó`);}this._hud();}
-_ban(t,txt){document.getElementById('bannerTitle').textContent=t;document.getElementById('bannerText').textContent=txt;const b=document.getElementById('bannerBtn');b.textContent='Nueva Partida';b.onclick=()=>this._rst();this.bannerEl.classList.add('visible');}
-_loop(){let last=performance.now();const f=now=>{if(this.destroyed)return;this.animId=requestAnimationFrame(f);const dt=Math.min((now-last)/1000,.05);last=now;const inp=controls.getState();if(this.cd>0)this.cd-=dt;if(this.cd<=0&&(Math.abs(inp.x)>.45||Math.abs(inp.y)>.45)){if(Math.abs(inp.x)>Math.abs(inp.y))this.cur.c=Math.max(0,Math.min(7,this.cur.c+Math.sign(inp.x)));else this.cur.r=Math.max(0,Math.min(7,this.cur.r-Math.sign(inp.y)));this.cd=.17;this._draw();this._hud();}if(inp.justPressed.accel)this.mod.classList.toggle('open');if(inp.justPressed.jump){this.cur={r:6,c:4};this._draw();this._hud();}if(inp.justPressed.action)this._int(this.cur.r,this.cur.c);};this.animId=requestAnimationFrame(f);}
-destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);this.bannerEl.classList.remove('visible');if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);}
+_ev(b){
+const v={P:100,N:320,B:330,R:500,Q:900,K:20000};
+const cb=[[0,0,0,0,0,0,0,0],[5,10,10,-20,-20,10,10,5],[5,5,14,18,18,14,5,5],[0,8,18,28,28,18,8,0],[0,8,18,28,28,18,8,0],[5,5,14,18,18,14,5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]];
+let s=0;
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+const p=b[r][c];if(!p)continue;
+const val=v[p.t]+(p.t!=='K'?cb[r][c]:0)+(p.t==='P'?(p.c==='b'?r*10:(7-r)*10):0);
+s+=p.c==='w'?val:-val;
+}
+return s;
+}
+_ab(b,d,al,be,maxW){
+if(!d)return this._ev(b);
+const col=maxW?'w':'b',mv=this._all(col,b,{},null);
+if(!mv.length)return this._chk(col,b)?(maxW?-50000-d:50000+d):0;
+mv.sort((a,x)=>(b[x.dr][x.dc]?1:0)-(b[a.dr][a.dc]?1:0));
+if(maxW){let m=-Infinity;for(const x of mv){m=Math.max(m,this._ab(this._sim(b,x),d-1,al,be,0));al=Math.max(al,m);if(be<=al)break;}return m;}
+let m=Infinity;for(const x of mv){m=Math.min(m,this._ab(this._sim(b,x),d-1,al,be,1));be=Math.min(be,m);if(be<=al)break;}return m;
+}
+_runBot(){
+const mv=this._all(this.aiCol,this.b,this.cas,this.ep);
+if(!mv.length){this.ai=false;this.turn=this.pCol;this._end();this._hud();return;}
+const lvl=this.bot.level,maxW=this.aiCol==='w';let ch=mv[Math.floor(Math.random()*mv.length)];
+if(lvl>=2){
+const dp=lvl===2?1:(lvl===3?2:3);let best=maxW?-Infinity:Infinity;
+mv.forEach(m=>{
+const v=this._ab(this._sim(this.b,m),dp-1,-Infinity,Infinity,!maxW)+(lvl===2?(Math.random()-.5)*65:0);
+if((maxW&&v>best)||(!maxW&&v<best)){best=v;ch=m;}
+});
+}
+this._mv(ch);this.ai=false;this.turn=this.pCol;
+const qt=this.mainEl.querySelector('#c2Qt');
+if(qt){
+const lines=[`"${this.bot.quote}"`,'Interesante variante...','¡No bajes la guardia!','¡Buen movimiento!'];
+qt.textContent=this._chk(this.pCol,this.b)?'¡Jaque! Defiende a tu Rey.':lines[this.hist.length%lines.length];
+}
+this._draw();this._hist();this._caps();this._updEval();this._updClocks();
+if(!this._all(this.pCol,this.b,this.cas,this.ep).length){
+this.over=true;this._snd('end');
+const mate=this._chk(this.pCol,this.b);
+this._recordRes(mate?'l':'d');
+this._ban(mate?'JAQUE MATE':'TABLAS',mate?`${this.bot.name} ganó la partida.`:'Empate por ahogado.');
+}
+this._hud();
+}
+_ban(t,txt){document.getElementById('bannerTitle').textContent=t;document.getElementById('bannerText').textContent=txt;const b=document.getElementById('bannerBtn');b.textContent='Revancha';b.onclick=()=>this._rst();this.bannerEl.classList.add('visible');}
+_loop(){
+let last=performance.now();
+const f=now=>{
+if(this.destroyed)return;this.animId=requestAnimationFrame(f);
+const dt=Math.min((now-last)/1000,.05);last=now;
+const inp=controls.getState();
+if(this.screen==='game'){
+if(!this.over&&this.timeCtrl>0&&this.hist.length>0){
+this.clk[this.turn]=Math.max(0,this.clk[this.turn]-dt);this._updClocks();
+if(this.clk[this.turn]<=0){
+this.over=true;this._snd('end');const win=this.turn===this.aiCol;
+this._recordRes(win?'w':'l');this._ban('TIEMPO AGOTADO',win?`¡Ganaste por tiempo vs ${this.bot.name}!`:`Se te acabó el tiempo vs ${this.bot.name}.`);
+}
+}
+if(this.cd>0)this.cd-=dt;
+const flip=this.pCol==='b'?-1:1;
+if(this.cd<=0&&(Math.abs(inp.x)>.45||Math.abs(inp.y)>.45)){
+if(Math.abs(inp.x)>Math.abs(inp.y))this.cur.c=Math.max(0,Math.min(7,this.cur.c+Math.sign(inp.x)*flip));
+else this.cur.r=Math.max(0,Math.min(7,this.cur.r-Math.sign(inp.y)*flip));
+this.cd=.17;this._draw();this._hud();
+}
+if(inp.justPressed.accel){this.screen='dash';this.bannerEl.classList.remove('visible');this._renderDash();this._hud();}
+if(inp.justPressed.jump){this.cur={r:4,c:4};this._draw();this._hud();}
+if(inp.justPressed.action)this._int(this.cur.r,this.cur.c);
+}else{
+if(inp.justPressed.action)this._startMatch();
+}
+};
+this.animId=requestAnimationFrame(f);
+}
+destroy(){
+this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);
+if(this._ac)try{this._ac.close();}catch{}
+this.bannerEl.classList.remove('visible');
+if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);
+}
 }
 
 /* 10. TETRIS NEON */
