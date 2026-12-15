@@ -1,5 +1,3 @@
-Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTYPE html>` hasta `</html>`)** con los **8 juegos listos**, prevención de zoom en doble clic/toque y controles universales:
-
 ```html
 <!DOCTYPE html>
 <html lang="es">
@@ -59,7 +57,7 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
     .game-hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:25;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:94vw}
     .hud-pill{padding:6px 15px;border-radius:999px;background:rgba(11,15,25,.82);border:1px solid rgba(0,240,255,.35);color:#fff;font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
     .hud-sub{padding:3px 10px;border-radius:999px;background:rgba(11,15,25,.72);color:var(--muted);font-size:.7rem;font-weight:600;text-align:center}
-    .game-banner{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);z-index:55;padding:20px 26px;border-radius:16px;background:rgba(11,15,25,.95);border:1px solid rgba(0,240,255,.45);text-align:center;display:none;flex-direction:column;align-items:center;gap:10px;min-width:250px}
+    .game-banner{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);z-index:55;padding:20px 26px;border-radius:16px;background:rgba(11,15,25,.95);border:1px solid rgba(0,240,255,.45);text-align:center;box-shadow:0 24px 55px rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;gap:10px;min-width:250px}
     .game-banner.visible{display:flex}
     .game-banner h2{font-size:1.45rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .game-banner p{color:var(--muted);font-size:.86rem}
@@ -72,46 +70,58 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
     .br-btn.sec{background:rgba(255,255,255,.09);color:#fff;border:1px solid var(--glass)}
     .br-rooms{background:rgba(0,0,0,.32);border:1px solid var(--glass);border-radius:9px;padding:7px;display:flex;flex-direction:column;gap:5px;max-height:135px;overflow-y:auto}
     .br-room-item{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.05);font-size:.8rem}
-    .ms-root{position:absolute;inset:0;background:radial-gradient(circle,#172038,#090d18 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 10px 24px;z-index:15;overflow-y:auto}
-    .ms-card{background:rgba(15,23,42,.92);border:1px solid rgba(0,240,255,.28);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+    /* BUSCAMINAS PRO */
+    .ms-root{position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,#172038,#090d18 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 10px 24px;z-index:15;overflow-y:auto}
+    .ms-card{background:rgba(15,23,42,.92);border:1px solid rgba(0,240,255,.3);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:9px;box-shadow:0 22px 50px rgba(0,0,0,.7)}
     .ms-top,.ms-status{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-    .ms-pill{padding:5px 9px;border-radius:7px;border:1px solid var(--glass);background:rgba(255,255,255,.06);color:#cbd5e1;font-size:.73rem;font-weight:700;cursor:pointer}
-    .ms-pill.active{background:var(--cyan);color:#070a12}
-    .ms-grid{display:grid;gap:3px;background:#090d1a;padding:5px;border-radius:8px}
-    .ms-cell{width:clamp(21px,4.2vh,32px);height:clamp(21px,4.2vh,32px);border-radius:5px;background:#28354f;display:grid;place-items:center;font-weight:900;font-size:.82rem;cursor:pointer;user-select:none}
-    .ms-cell.rev{background:#12192b;cursor:default}.ms-cell.mine{background:#7f1d1d}.ms-cell.cur{outline:2.5px solid #00f0ff;outline-offset:-1px}
+    .ms-pill{padding:5px 10px;border-radius:8px;border:1px solid var(--glass);background:rgba(255,255,255,.06);color:#cbd5e1;font-size:.74rem;font-weight:700;cursor:pointer}
+    .ms-pill.active{background:var(--cyan);color:#070a12;border-color:transparent}
+    .ms-status{background:rgba(0,0,0,.38);padding:7px 12px;border-radius:10px;font-weight:800;font-size:.88rem;border:1px solid rgba(255,255,255,.06)}
+    .ms-grid{display:grid;gap:3px;background:#080c17;padding:6px;border-radius:10px;border:1px solid rgba(255,255,255,.08)}
+    .ms-cell{width:clamp(22px,4.3vh,33px);height:clamp(22px,4.3vh,33px);border-radius:5px;background:#293652;box-shadow:inset 2px 2px 0 rgba(255,255,255,.14),inset -2px -2px 0 rgba(0,0,0,.35);display:grid;place-items:center;font-weight:900;font-size:.86rem;cursor:pointer;user-select:none;transition:background .1s}
+    .ms-cell:hover{background:#344568}
+    .ms-cell.rev{background:#111827;box-shadow:inset 1px 1px 3px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.04);cursor:default}
+    .ms-cell.mine{background:#991b1b;box-shadow:none}.ms-cell.cur{outline:2.5px solid #00f0ff;outline-offset:-1px}
     .ms-n1{color:#38bdf8}.ms-n2{color:#34d399}.ms-n3{color:#f87171}.ms-n4{color:#a78bfa}.ms-n5{color:#fb923c}.ms-n6{color:#2dd4bf}.ms-n7{color:#f472b6}.ms-n8{color:#e2e8f0}
+    /* GOOGLE SNAKE */
     .gsnake-root{position:absolute;inset:0;background:#4a752c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 10px 22px;z-index:15}
     .gsnake-frame{background:#578a34;border-radius:14px;padding:10px;border:3px solid #436b27;display:flex;flex-direction:column;gap:7px}
     .gsnake-topbar{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;font-size:.98rem}
     .gsnake-skin-btn{padding:4px 9px;border-radius:7px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.22);color:#fff;font-size:.72rem;font-weight:700;cursor:pointer}
     .gsnake-canvas{display:block;border-radius:7px;width:min(60vh,88vw,520px);height:calc(min(60vh,88vw,520px)*15/17);background:#aad751}
+    /* CHESS.COM 2D DETALLADO */
     .chess2d-root{position:absolute;inset:0;background:#262421;display:flex;align-items:center;justify-content:center;padding:58px 12px 22px;overflow-y:auto;z-index:15;touch-action:pan-y}
-    .chess2d-layout{display:flex;align-items:center;justify-content:center;gap:14px;max-width:1020px;width:100%}
+    .chess2d-layout{display:flex;align-items:center;justify-content:center;gap:16px;max-width:1040px;width:100%}
     .chess2d-board-col{display:flex;flex-direction:column;gap:6px;align-items:center}
-    .chess-player-bar{width:100%;max-width:440px;background:#211f1c;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .chess-player-info{display:flex;align-items:center;gap:8px;min-width:0}
-    .chess-avatar-sm{width:34px;height:34px;border-radius:7px;overflow:hidden;flex-shrink:0}
+    .chess-player-bar{width:100%;max-width:455px;background:#211f1c;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .chess-player-info{display:flex;align-items:center;gap:9px;min-width:0}
+    .chess-avatar-sm{width:36px;height:36px;border-radius:7px;overflow:hidden;flex-shrink:0;border:1px solid rgba(255,255,255,.15)}
+    .chess-player-name{font-weight:800;font-size:.85rem;color:#f8fafc;display:flex;align-items:center;gap:5px}
     .elo-badge{font-size:.66rem;padding:1px 6px;border-radius:4px;background:rgba(129,182,76,.22);color:#a3e635;font-weight:700}
-    .chess-bot-quote{font-size:.68rem;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
-    .chess-captured-row{font-size:.82rem;color:#cbd5e1;font-weight:700;letter-spacing:1px}
-    .chess-board-wrap{width:min(52vh,88vw,440px);height:min(52vh,88vw,440px);border-radius:6px;overflow:hidden;border:3px solid #312e2b;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);user-select:none;touch-action:manipulation}
+    .chess-bot-quote{font-size:.69rem;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:215px}
+    .chess-captured-row{display:flex;align-items:center;gap:1px;font-size:.74rem;color:#cbd5e1;font-weight:700}
+    .chess-captured-row svg{width:16px;height:16px}
+    .chess-board-wrap{width:min(53vh,88vw,455px);height:min(53vh,88vw,455px);border-radius:6px;overflow:hidden;border:3px solid #312e2b;box-shadow:0 18px 45px rgba(0,0,0,.65);display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);user-select:none;touch-action:manipulation}
     .c-sq{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
     .c-sq.light{background:#eeeed2}.c-sq.dark{background:#769656}.c-sq.last-move.light,.c-sq.selected.light{background:#f6f669}.c-sq.last-move.dark,.c-sq.selected.dark{background:#baca2b}
     .c-sq.in-check{background:radial-gradient(circle,#ff4d4d 0%,#c92a2a 65%,transparent 100%)!important}
-    .c-sq.cursor-ring::after{content:'';position:absolute;inset:2px;border:3px solid #00f0ff;border-radius:4px;pointer-events:none}
-    .c-legal-dot{width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.2)}.c-legal-capture{position:absolute;inset:6%;border-radius:50%;border:4px solid rgba(0,0,0,.24);pointer-events:none}
-    .c-piece{font-size:clamp(22px,4.5vh,38px);line-height:1;pointer-events:none;font-family:'Segoe UI Symbol','Apple Symbols',sans-serif}
-    .c-piece.w{color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000}.c-piece.b{color:#18181b;text-shadow:0 1px 1px rgba(255,255,255,.35)}
-    .chess2d-side{width:285px;background:#211f1c;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:8px;max-height:510px}
-    .bot-card{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#2c2925;border:2px solid transparent;cursor:pointer;text-align:left;width:100%}
+    .c-sq.cursor-ring::after{content:'';position:absolute;inset:2px;border:3px solid #00f0ff;border-radius:4px;pointer-events:none;z-index:4}
+    .c-coord-r{position:absolute;top:2px;left:3px;font-size:.58rem;font-weight:800;pointer-events:none;line-height:1}
+    .c-coord-f{position:absolute;bottom:2px;right:3px;font-size:.58rem;font-weight:800;pointer-events:none;line-height:1}
+    .c-sq.light .c-coord-r,.c-sq.light .c-coord-f{color:#769656}.c-sq.dark .c-coord-r,.c-sq.dark .c-coord-f{color:#eeeed2}
+    .c-legal-dot{width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.2);z-index:2}.c-legal-capture{position:absolute;inset:6%;border-radius:50%;border:4px solid rgba(0,0,0,.24);pointer-events:none;z-index:2}
+    .c-piece{width:86%;height:86%;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+    .chess2d-side{width:295px;background:#211f1c;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:520px}
+    .bot-card{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:#2c2925;border:2px solid transparent;cursor:pointer;text-align:left;width:100%}
     .bot-card.active{border-color:#81b64c;background:rgba(129,182,76,.15)}
-    .bot-card-avatar{width:34px;height:34px;border-radius:6px;overflow:hidden;flex-shrink:0}
-    .chess-moves-box{flex:1;min-height:75px;max-height:130px;overflow-y:auto;background:#191815;border-radius:7px;padding:6px 8px;font-family:monospace;font-size:.74rem;color:#cbd5e1;display:grid;grid-template-columns:26px 1fr 1fr;gap:3px 6px;align-content:start}
-    .chess-btn-sm{flex:1;padding:8px;border-radius:7px;border:none;font-weight:800;font-size:.75rem;cursor:pointer;background:#81b64c;color:#fff}
-    .chess-btn-sm.sec{background:#36332e}
+    .bot-card-avatar{width:36px;height:36px;border-radius:7px;overflow:hidden;flex-shrink:0}
+    .bot-card-name{font-size:.82rem;font-weight:800;color:#fff;display:flex;justify-content:space-between}.bot-card-desc{font-size:.67rem;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chess-moves-box{flex:1;min-height:78px;max-height:135px;overflow-y:auto;background:#191815;border-radius:7px;padding:6px 8px;font-family:monospace;font-size:.74rem;color:#cbd5e1;display:grid;grid-template-columns:26px 1fr 1fr;gap:3px 6px;align-content:start}
+    .chess-btn-sm{flex:1;padding:8px;border-radius:7px;border:none;font-weight:800;font-size:.76rem;cursor:pointer;background:#81b64c;color:#fff;box-shadow:0 3px 0 #5d8c32}
+    .chess-btn-sm.sec{background:#36332e;box-shadow:0 3px 0 #1f1d1a}
     .bot-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:14px}.bot-modal-backdrop.open{display:flex}
     .bot-modal-box{background:#211f1c;border:1px solid #81b64c;border-radius:14px;padding:14px;width:100%;max-width:350px;display:flex;flex-direction:column;gap:8px}
+    /* TETRIS */
     .tetris-root{position:absolute;inset:0;background:radial-gradient(circle,#171236,#070a14 75%);display:flex;align-items:center;justify-content:center;padding:60px 10px 24px;z-index:15}
     .tetris-wrap{display:flex;align-items:flex-start;gap:12px}
     .tetris-canvas{display:block;background:#090d1b;border-radius:9px;border:3px solid rgba(0,240,255,.38);height:min(60vh,480px);width:calc(min(60vh,480px)/2)}
@@ -119,6 +129,7 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
     .tetris-box{background:rgba(15,23,42,.85);border:1px solid rgba(0,240,255,.25);border-radius:10px;padding:7px;text-align:center}
     .tetris-box h4{font-size:.62rem;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
     .tetris-mini-canvas{display:block;margin:0 auto;width:84px;height:64px}
+    /* CONTROLS */
     .controls-overlay{position:absolute;inset:0;z-index:30;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px 18px;touch-action:none}
     .joystick-zone{pointer-events:auto;position:relative;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06),rgba(11,15,25,.58) 75%);backdrop-filter:blur(8px);border:2px solid rgba(0,240,255,.35);touch-action:none;cursor:grab;display:grid;place-items:center}
     .joystick-knob{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dd3fc,var(--cyan) 60%,#0284c7);border:2px solid rgba(255,255,255,.65);pointer-events:none}
@@ -128,7 +139,7 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
     .btn-secondary-act{border-color:rgba(168,85,247,.55)}.btn-tertiary-act{border-color:rgba(16,185,129,.55)}
     .action-btn.pressed{transform:scale(.9);filter:brightness(1.35);border-color:#fff}
     .controls-hint-bar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);z-index:24;pointer-events:none;padding:3px 10px;border-radius:999px;background:rgba(11,15,25,.75);color:var(--muted);font-size:.66rem;white-space:nowrap}
-    @media(max-width:960px){.chess2d-root{padding:58px 8px 138px;align-items:flex-start}.chess2d-layout{flex-direction:column}.chess2d-side{width:100%;max-width:440px}.chess-board-wrap{width:min(44vh,90vw,370px);height:min(44vh,90vw,370px)}}
+    @media(max-width:960px){.chess2d-root{padding:58px 8px 138px;align-items:flex-start}.chess2d-layout{flex-direction:column}.chess2d-side{width:100%;max-width:455px}.chess-board-wrap{width:min(44vh,90vw,375px);height:min(44vh,90vw,375px)}}
     @media(max-width:720px){.t-btn span.hide-sm,.controls-hint-bar{display:none}.joystick-zone{width:100px;height:100px}.joystick-knob{width:38px;height:38px}.action-btn{width:50px;height:50px}.btn-primary-act{width:62px;height:62px}.gsnake-root,.ms-root{padding:54px 8px 130px;justify-content:flex-start}.gsnake-canvas{width:min(45vh,90vw,360px);height:calc(min(45vh,90vw,360px)*15/17)}.tetris-root{padding:56px 8px 134px;align-items:flex-start}.tetris-canvas{height:min(45vh,370px);width:calc(min(45vh,370px)/2)}.tetris-side{width:86px}}
   </style>
 </head>
@@ -150,7 +161,7 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
     <section class="hero-banner">
       <div>
         <h1 class="hero-title">Tu plataforma gamer <span>3D &amp; Arcade</span> instantánea</h1>
-        <p class="hero-desc">Battle Royale 3D mundo abierto con salas, Subway Runner 3D, Rocket League con paredes escalables, Ajedrez Chess.com, Buscaminas Pro, Snake 2D estilo Google, Tetris Neon y Space Arena 3D.</p>
+        <p class="hero-desc">Battle Royale 3D mundo abierto con salas, Subway Runner 3D, Rocket League con paredes escalables, Ajedrez Chess.com con 5 bots, Buscaminas Pro, Snake 2D estilo Google, Tetris Neon y Space Arena 3D.</p>
       </div>
       <div class="hero-stats">
         <div class="stat-chip"><div class="stat-val">34.2k</div><div class="stat-lbl">Jugadores</div></div>
@@ -213,10 +224,10 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
         desc:'Estadio gigante Rocket League con temporizador, paredes transparentes escalables, orbes de turbo, IA inteligente y explosiones de gol.',
         labels:{ accel:'Acelerar', jump:'Saltar', action:'Nitro' }, hint:'WASD/Flechas: Conducir (¡sube a las paredes!) | Espacio: Saltar | Shift/E: Nitro' },
       { id:'chess-2d', title:'Chess Arena 2D', category:'Estrategia', badge:'2D PRO', players:'4.1k', bg:'linear-gradient(135deg,#4d7c0f,#262421)', icon:'♔♟️',
-        desc:'Ajedrez clásico estilo Chess.com con 5 bots ilustrados de 400 a 2400 ELO, enroque, captura al paso e historial de jugadas.',
+        desc:'Ajedrez clásico estilo Chess.com con piezas Staunton SVG, coordenadas, 5 bots ilustrados (400–2400 ELO), enroque, al paso e historial.',
         labels:{ accel:'Bots', jump:'Centro', action:'Elegir' }, hint:'Clic/Toque en casillas o Joystick + Elegir | Shift: Cambiar Bot | Espacio: Centrar' },
-      { id:'buscaminas', title:'Buscaminas Pro', category:'Estrategia', badge:'2D', players:'2.9k', bg:'linear-gradient(135deg,#1e293b,#7f1d1d)', icon:'💣🚩',
-        desc:'Despeja el campo minado sin detonar ninguna bomba. Primer clic seguro, banderas rápidas, 3 niveles de dificultad y récords.',
+      { id:'buscaminas', title:'Buscaminas Pro', category:'Estrategia', badge:'2D PRO', players:'2.9k', bg:'linear-gradient(135deg,#1e293b,#7f1d1d)', icon:'💣🚩',
+        desc:'Campo minado clásico con casillas 3D biseladas, primer clic seguro, acorde rápido, banderas, 3 dificultades y récords por nivel.',
         labels:{ accel:'Bandera', jump:'Modo', action:'Abrir' }, hint:'Clic Izq/Acción: Abrir | Clic Der/Shift: Bandera | Joystick: Mover cursor' },
       { id:'google-snake', title:'Snake Pro 2D', category:'Arcade', badge:'2D GOOGLE', players:'3.9k', bg:'linear-gradient(135deg,#578a34,#aad751)', icon:'🐍🍎',
         desc:'La serpiente clásica estilo Google en 2D con movimiento fluido, ojos que siguen la manzana, lengua animada, cola afilada y partículas.',
@@ -402,16 +413,17 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
       destroy() { if (this._adInt) clearInterval(this._adInt); if (this.bc) this.bc.close(); if (this.lobbyEl?.parentNode) this.lobbyEl.parentNode.removeChild(this.lobbyEl); super.destroy(); }
     }
 
-    /* 5. BUSCAMINAS PRO */
+    /* 5. BUSCAMINAS PRO (DETALLADO CON RÉCORDS, BISEL 3D Y ACORDE) */
     class MinesweeperGame {
       constructor(st, hp, hs, bn) {
         this.stageEl = st; this.hudPrimary = hp; this.hudSecondary = hs; this.bannerEl = bn; this.destroyed = false; this.animId = null;
-        this.cfgs = { facil:{r:9,c:9,m:10}, medio:{r:12,c:12,m:22}, dificil:{r:12,c:16,m:35} }; this.diff = 'facil'; this.flagMode = false; this.cursor = { r:4, c:4 }; this.cd = 0;
+        this.cfgs = { facil:{r:9,c:9,m:10}, medio:{r:12,c:12,m:22}, dificil:{r:12,c:16,m:35} };
+        this.best = { facil:null, medio:null, dificil:null }; this.diff = 'facil'; this.flagMode = false; this.cursor = { r:4, c:4 }; this.cd = 0;
         this._dom(); this._reset(); this._loop();
       }
       _dom() {
         this.root = document.createElement('div'); this.root.className = 'ms-root';
-        this.root.innerHTML = `<div class="ms-card"><div class="ms-top"><div style="display:flex;gap:5px"><button class="ms-pill active" data-d="facil">Fácil 9x9</button><button class="ms-pill" data-d="medio">Medio 12x12</button><button class="ms-pill" data-d="dificil">Experto 16x12</button></div><button class="ms-pill" id="msMd">Modo: 🔍 Abrir</button></div><div class="ms-status"><span>💣 <b id="msM">10</b></span><span id="msF" style="cursor:pointer;font-size:1.2rem">😎</span><span>⏱️ <b id="msT">000</b></span></div><div class="ms-grid" id="msG"></div></div>`;
+        this.root.innerHTML = `<div class="ms-card"><div class="ms-top"><div style="display:flex;gap:5px"><button class="ms-pill active" data-d="facil">Fácil 9x9</button><button class="ms-pill" data-d="medio">Medio 12x12</button><button class="ms-pill" data-d="dificil">Experto 16x12</button></div><button class="ms-pill" id="msMd">Modo: 🔍 Abrir</button></div><div class="ms-status"><span>💣 <b id="msM">10</b></span><span id="msF" style="cursor:pointer;font-size:1.25rem">😎</span><span>⏱️ <b id="msT">000</b></span><span style="font-size:.75rem;color:#facc15">🏆 <b id="msB">--</b></span></div><div class="ms-grid" id="msG"></div></div>`;
         this.stageEl.insertBefore(this.root, this.stageEl.firstChild); this.gEl = this.root.querySelector('#msG');
         this.root.querySelectorAll('.ms-pill[data-d]').forEach((b) => b.onclick = () => { this.root.querySelectorAll('.ms-pill[data-d]').forEach((x) => x.classList.remove('active')); b.classList.add('active'); this.diff = b.dataset.d; this._reset(); });
         this.root.querySelector('#msMd').onclick = () => this._togMode(); this.root.querySelector('#msF').onclick = () => this._reset();
@@ -419,7 +431,7 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
       _togMode() { this.flagMode = !this.flagMode; this.root.querySelector('#msMd').textContent = this.flagMode ? 'Modo: 🚩 Bandera' : 'Modo: 🔍 Abrir'; this._hud(); }
       _reset() {
         this.bannerEl.classList.remove('visible'); const c = this.cfgs[this.diff]; this.rows = c.r; this.cols = c.c; this.tot = c.m;
-        this.b = Array.from({ length:this.rows }, () => Array.from({ length:this.cols }, () => ({ m:0, rev:0, f:0, n:0 })));
+        this.b = Array.from({ length:this.rows }, () => Array.from({ length:this.cols }, () => ({ m:0, rev:0, f:0, n:0, boom:0 })));
         this.first = true; this.over = false; this.t = 0; this.flags = 0; this.cursor = { r:Math.floor(this.rows / 2), c:Math.floor(this.cols / 2) };
         this.root.querySelector('#msF').textContent = '😎'; this.gEl.style.gridTemplateColumns = `repeat(${this.cols},auto)`; this._draw(); this._hud();
       }
@@ -431,21 +443,41 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
         if (this.over) return; const cell = this.b[r][c]; if (cell.f) return; if (this.first) { this.first = false; this._place(r, c); }
         if (cell.rev) { let fc = 0; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < this.rows && cc >= 0 && cc < this.cols && this.b[rr][cc].f) fc++; } if (fc === cell.n && cell.n > 0) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < this.rows && cc >= 0 && cc < this.cols && !this.b[rr][cc].rev && !this.b[rr][cc].f) this._rev(rr, cc); } return; }
         cell.rev = 1;
-        if (cell.m) { this.over = true; this.root.querySelector('#msF').textContent = '😵'; for (let rr = 0; rr < this.rows; rr++) for (let cc = 0; cc < this.cols; cc++) if (this.b[rr][cc].m) this.b[rr][cc].rev = 1; this._draw(); this._ban('¡BOOM!', `Detonaste una mina en ${Math.floor(this.t)}s`); return; }
+        if (cell.m) {
+          cell.boom = 1; this.over = true; this.root.querySelector('#msF').textContent = '😵';
+          for (let rr = 0; rr < this.rows; rr++) for (let cc = 0; cc < this.cols; cc++) if (this.b[rr][cc].m || this.b[rr][cc].f) this.b[rr][cc].rev = 1;
+          this._draw(); this._ban('¡BOOM!', `Detonaste una mina en ${Math.floor(this.t)}s`); return;
+        }
         if (!cell.n) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < this.rows && cc >= 0 && cc < this.cols && !this.b[rr][cc].rev) this._rev(rr, cc); }
         let safe = 0; for (let rr = 0; rr < this.rows; rr++) for (let cc = 0; cc < this.cols; cc++) if (!this.b[rr][cc].m && !this.b[rr][cc].rev) safe++;
-        if (!safe) { this.over = true; this.root.querySelector('#msF').textContent = '🥳'; this._ban('¡CAMPO DESPEJADO!', `¡Ganaste en ${Math.floor(this.t)}s!`); }
+        if (!safe) {
+          this.over = true; this.root.querySelector('#msF').textContent = '🥳'; const sec = Math.floor(this.t);
+          if (this.best[this.diff] === null || sec < this.best[this.diff]) this.best[this.diff] = sec;
+          this._hud(); this._ban('¡CAMPO DESPEJADO!', `¡Ganaste en ${sec}s! · Récord: ${this.best[this.diff]}s`);
+        }
       }
       _flag(r, c) { if (this.over || this.b[r][c].rev) return; this.b[r][c].f = !this.b[r][c].f; this.flags += this.b[r][c].f ? 1 : -1; this._draw(); this._hud(); }
       _draw() {
-        let h = ''; for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) { const cell = this.b[r][c], cls = ['ms-cell', cell.rev ? 'rev' : '', cell.rev && cell.m ? 'mine' : '', cell.rev && cell.n ? 'ms-n' + cell.n : '', (this.cursor.r === r && this.cursor.c === c) ? 'cur' : ''].filter(Boolean).join(' '); h += `<div class="${cls}" data-r="${r}" data-c="${c}">${cell.rev ? (cell.m ? '💣' : (cell.n || '')) : (cell.f ? '🚩' : '')}</div>`; }
+        let h = '';
+        for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) {
+          const cell = this.b[r][c], cls = ['ms-cell', cell.rev ? 'rev' : '', cell.boom ? 'mine' : '', cell.rev && !cell.m && cell.n ? 'ms-n' + cell.n : '', (this.cursor.r === r && this.cursor.c === c) ? 'cur' : ''].filter(Boolean).join(' ');
+          let txt = '';
+          if (cell.rev) txt = cell.f && !cell.m ? '❌' : (cell.m ? (cell.f ? '🚩' : '💣') : (cell.n || ''));
+          else txt = cell.f ? '🚩' : '';
+          h += `<div class="${cls}" data-r="${r}" data-c="${c}">${txt}</div>`;
+        }
         this.gEl.innerHTML = h;
         this.gEl.querySelectorAll('.ms-cell').forEach((el) => {
           el.onclick = () => { const r = +el.dataset.r, c = +el.dataset.c; this.cursor = { r, c }; if (this.flagMode) this._flag(r, c); else { this._rev(r, c); this._draw(); this._hud(); } };
           el.oncontextmenu = (e) => { e.preventDefault(); const r = +el.dataset.r, c = +el.dataset.c; this.cursor = { r, c }; this._flag(r, c); };
         });
       }
-      _hud() { const l = this.tot - this.flags; this.root.querySelector('#msM').textContent = l; this.root.querySelector('#msT').textContent = String(Math.floor(this.t)).padStart(3, '0'); this.hudPrimary.innerHTML = `<span>💣 <b style="color:#f87171">${l}</b></span> <span>⏱️ <b style="color:#00f0ff">${Math.floor(this.t)}s</b></span>`; this.hudSecondary.textContent = this.flagMode ? 'Modo Bandera' : 'Modo Abrir · Clic Der / Shift: Bandera'; }
+      _hud() {
+        const l = this.tot - this.flags, bst = this.best[this.diff] !== null ? `${this.best[this.diff]}s` : '--';
+        this.root.querySelector('#msM').textContent = l; this.root.querySelector('#msT').textContent = String(Math.floor(this.t)).padStart(3, '0'); this.root.querySelector('#msB').textContent = bst;
+        this.hudPrimary.innerHTML = `<span>💣 <b style="color:#f87171">${l}</b></span> <span>⏱️ <b style="color:#00f0ff">${Math.floor(this.t)}s</b></span> <span>🏆 <b style="color:#facc15">${bst}</b></span>`;
+        this.hudSecondary.textContent = this.flagMode ? 'Modo Bandera · Clic o Acción para marcar' : 'Modo Abrir · Clic Der / Shift: Bandera · Clic en número: Acorde';
+      }
       _ban(t, txt) { document.getElementById('bannerTitle').textContent = t; document.getElementById('bannerText').textContent = txt; const b = document.getElementById('bannerBtn'); b.textContent = 'Nueva Partida'; b.onclick = () => this._reset(); this.bannerEl.classList.add('visible'); }
       _loop() {
         let last = performance.now();
@@ -702,15 +734,28 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
       }
     }
 
-    /* 8. CHESS ARENA 2D */
+    /* 8. CHESS ARENA 2D (DETALLADO CON PIEZAS STAUNTON SVG, COORDENADAS, VENTAJA Y 5 BOTS ILUSTRADOS) */
     const CHESS_BOTS = [
-      { id:'martin', name:'Martín', elo:400, level:1, desc:'Principiante alegre.', quote:'¿Cómo movía el caballo?', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2d4a3e"/><circle cx="40" cy="38" r="18" fill="#fbd38d"/><path d="M22 30 Q40 12 58 30 Z" fill="#2563eb"/><circle cx="33" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="47" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/></svg>` },
-      { id:'sofia', name:'Sofía', elo:950, level:2, desc:'Jugadora de club.', quote:'Cuida tus peones.', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#31234a"/><circle cx="40" cy="39" r="16" fill="#fed7aa"/><path d="M21 34 A20 20 0 0 1 59 34" fill="none" stroke="#a855f7" stroke-width="5"/></svg>` },
-      { id:'vektor', name:'Vektor', elo:1450, level:3, desc:'Táctico cibernético.', quote:'Analizando al 98%.', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#0f1e2e"/><rect x="24" y="20" width="32" height="36" rx="12" fill="#cbd5e1"/><rect x="30" y="34" width="20" height="4" rx="2" fill="#00f0ff"/></svg>` },
-      { id:'elena', name:'Elena GM', elo:1900, level:4, desc:'Gran Maestra.', quote:'Tu centro caerá.', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2b1e16"/><circle cx="40" cy="38" r="15" fill="#fde68a"/><polygon points="30,19 35,10 40,17 45,10 50,19" fill="#facc15"/></svg>` },
-      { id:'omega', name:'OMEGA-X', elo:2400, level:5, desc:'Motor maestro.', quote:'Mate calculado.', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#140724"/><circle cx="40" cy="40" r="28" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="40" cy="40" r="9" fill="#ec4899"/></svg>` }
+      { id:'martin', name:'Martín', elo:400, level:1, desc:'Principiante alegre. A veces regala piezas.', quote:'¡Hola! ¿Cómo se movía el caballo?', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2d4a3e"/><path d="M16 80 Q40 54 64 80" fill="#10b981"/><circle cx="40" cy="38" r="18" fill="#fbd38d"/><path d="M22 30 Q40 12 58 30 Z" fill="#2563eb"/><rect x="44" y="25" width="22" height="5" rx="2" fill="#1d4ed8"/><circle cx="33" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="47" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M34 48 Q40 53 46 48" fill="none" stroke="#7c2d12" stroke-width="2"/></svg>` },
+      { id:'sofia', name:'Sofía', elo:950, level:2, desc:'Jugadora de club. Busca capturas rápidas.', quote:'Buen inicio, pero cuida tus peones.', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#31234a"/><path d="M14 80 Q40 54 66 80" fill="#7c3aed"/><circle cx="40" cy="39" r="16" fill="#fed7aa"/><path d="M21 34 A20 20 0 0 1 59 34" fill="none" stroke="#a855f7" stroke-width="5"/><rect x="17" y="33" width="6" height="14" rx="3" fill="#ec4899"/><rect x="57" y="33" width="6" height="14" rx="3" fill="#ec4899"/><circle cx="34" cy="38" r="2.2" fill="#0f172a"/><circle cx="46" cy="38" r="2.2" fill="#0f172a"/></svg>` },
+      { id:'vektor', name:'Vektor', elo:1450, level:3, desc:'Táctico cibernético. Calcula 2 jugadas.', quote:'Analizando variantes al 98.4%.', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#0f1e2e"/><path d="M14 80 L26 56 H54 L66 80 Z" fill="#0284c7"/><rect x="24" y="20" width="32" height="36" rx="12" fill="#cbd5e1"/><rect x="27" y="31" width="26" height="10" rx="4" fill="#0b0f19"/><rect x="30" y="34" width="20" height="4" rx="2" fill="#00f0ff"/><line x1="40" y1="10" x2="40" y2="20" stroke="#00f0ff" stroke-width="3"/><circle cx="40" cy="9" r="3.5" fill="#00f0ff"/></svg>` },
+      { id:'elena', name:'Elena GM', elo:1900, level:4, desc:'Gran Maestra. Domina el centro y finales.', quote:'Cada debilidad será castigada.', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2b1e16"/><path d="M14 80 Q40 54 66 80" fill="#1e293b"/><circle cx="40" cy="38" r="15" fill="#fde68a"/><polygon points="30,19 35,10 40,17 45,10 50,19" fill="#facc15"/><circle cx="34" cy="37" r="2" fill="#1e293b"/><circle cx="46" cy="37" r="2" fill="#1e293b"/></svg>` },
+      { id:'omega', name:'OMEGA-X', elo:2400, level:5, desc:'Motor neuronal maestro implacable.', quote:'Tu derrota fue calculada hace 4 jugadas.', avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#140724"/><circle cx="40" cy="40" r="28" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="40" cy="40" r="21" fill="none" stroke="#00f0ff" stroke-width="2"/><polygon points="40,18 58,40 40,62 22,40" fill="#1e1b4b" stroke="#00f0ff" stroke-width="2"/><circle cx="40" cy="40" r="8" fill="#ec4899"/></svg>` }
     ];
-    const GLYPHS = { wK:'♔', wQ:'♕', wR:'♖', wB:'♗', wN:'♘', wP:'♙', bK:'♚', bQ:'♛', bR:'♜', bB:'♝', bN:'♞', bP:'♟' };
+    const PLAYER_AVATAR = `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1e293b"/><path d="M14 80 Q40 54 66 80" fill="#0ea5e9"/><circle cx="40" cy="34" r="14" fill="#e2e8f0"/><circle cx="35" cy="33" r="2" fill="#0f172a"/><circle cx="45" cy="33" r="2" fill="#0f172a"/></svg>`;
+    function getPieceSVG(c, t) {
+      const f = c === 'w' ? '#fff' : '#1f2937', s = c === 'w' ? '#1f2937' : '#e2e8f0', d = c === 'w' ? '#1f2937' : '#94a3b8';
+      const p = {
+        P:`<path d="M22.5 9c-2.2 0-4 1.8-4 4 0 .9.3 1.7.8 2.4C17.3 16.5 16 18.6 16 21c0 2 .9 3.8 2.4 5-3 1.1-7.4 5.6-7.4 13.5h23c0-7.9-4.4-12.4-7.4-13.5 1.5-1.2 2.4-3 2.4-5 0-2.4-1.3-4.5-3.3-5.6.5-.7.8-1.5.8-2.4 0-2.2-1.8-4-4-4z" fill="${f}" stroke="${s}" stroke-width="1.8"/>`,
+        R:`<g fill="${f}" stroke="${s}" stroke-width="1.7"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5M34 14l-3 3H14l-3-3M31 17v12.5H14V17M31 29.5l1.5 2.5h-20l1.5-2.5"/></g>`,
+        N:`<g fill="${f}" stroke="${s}" stroke-width="1.7"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.4 2.9-5.5 7.4-8 9-3 2-2.8 4.3-5 4-1-.9 1.4-3 0-3-1 0 .2 1.2-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.9-1.9 2-3.5c-.7-1-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.8-2 2.5-3c1 0 1 3 1 3"/><circle cx="15" cy="25.5" r="1.1" fill="${d}"/></g>`,
+        B:`<g fill="${f}" stroke="${s}" stroke-width="1.7"><path d="M9 36c3.4-1 10.1.4 13.5-2 3.4 2.4 10.1 1 13.5 2 0 0 1.7.5 3 2-.7 1-1.7 1-3 .5-3.4-1-10.1.5-13.5-1-3.4 1.5-10.1 0-13.5 1-1.4.5-2.3.5-3-.5 1.4-1.9 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.3"/><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="${d}"/></g>`,
+        Q:`<g fill="${f}" stroke="${s}" stroke-width="1.7"><circle cx="6" cy="12" r="2.2"/><circle cx="14" cy="9" r="2.2"/><circle cx="22.5" cy="8" r="2.2"/><circle cx="31" cy="9" r="2.2"/><circle cx="39" cy="12" r="2.2"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-13.5V25L7 14l2 12z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/></g>`,
+        K:`<g fill="${f}" stroke="${s}" stroke-width="1.7"><path d="M22.5 11.6V6M20 8h5" stroke="${s}" stroke-width="2"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/></g>`
+      };
+      return `<svg viewBox="0 0 45 45">${p[t]}</svg>`;
+    }
+
     class Chess2DGame {
       constructor(st, hp, hs, bn) {
         this.stageEl = st; this.hudPrimary = hp; this.hudSecondary = hs; this.bannerEl = bn; this.destroyed = false; this.animId = null;
@@ -718,13 +763,13 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
       }
       _dom() {
         this.root = document.createElement('div'); this.root.className = 'chess2d-root';
-        this.root.innerHTML = `<div class="chess2d-layout"><div class="chess2d-board-col"><div class="chess-player-bar"><div class="chess-player-info"><div class="chess-avatar-sm" id="c2Av"></div><div><div class="chess-player-name"><span id="c2Nm"></span> <span class="elo-badge" id="c2El"></span></div><div class="chess-bot-quote" id="c2Qt"></div></div></div><div class="chess-captured-row" id="c2CB"></div></div><div class="chess-board-wrap" id="c2B"></div><div class="chess-player-bar"><div class="chess-player-info"><div><div class="chess-player-name">Tú (Blancas)</div><div class="chess-bot-quote" id="c2TL">Tu turno</div></div></div><div class="chess-captured-row" id="c2CP"></div></div></div><aside class="chess2d-side"><div class="chess-side-title"><span>Elegir Bot</span></div><div class="bot-selector-list" id="c2BL"></div><div class="chess-moves-box" id="c2MB"></div><div class="chess-side-actions"><button class="chess-btn-sm" id="c2NG">Nueva</button><button class="chess-btn-sm sec" id="c2OM">Bots</button></div></aside></div><div class="bot-modal-backdrop" id="c2Mod"><div class="bot-modal-box"><div class="bot-selector-list" id="c2MBL"></div><button class="chess-btn-sm sec" id="c2CM">Cerrar</button></div></div>`;
+        this.root.innerHTML = `<div class="chess2d-layout"><div class="chess2d-board-col"><div class="chess-player-bar"><div class="chess-player-info"><div class="chess-avatar-sm" id="c2Av"></div><div><div class="chess-player-name"><span id="c2Nm"></span> <span class="elo-badge" id="c2El"></span></div><div class="chess-bot-quote" id="c2Qt"></div></div></div><div class="chess-captured-row" id="c2CB"></div></div><div class="chess-board-wrap" id="c2B"></div><div class="chess-player-bar"><div class="chess-player-info"><div class="chess-avatar-sm">${PLAYER_AVATAR}</div><div><div class="chess-player-name">Tú (Blancas) <span class="elo-badge" style="background:rgba(0,240,255,.16);color:#00f0ff">JUGADOR</span></div><div class="chess-bot-quote" id="c2TL">Tu turno</div></div></div><div class="chess-captured-row" id="c2CP"></div></div></div><aside class="chess2d-side"><div class="chess-side-title"><span>Elegir Bot Rival</span><span style="font-size:.7rem;color:#81b64c">5 Niveles</span></div><div class="bot-selector-list" id="c2BL"></div><div class="chess-moves-box" id="c2MB"></div><div class="chess-side-actions"><button class="chess-btn-sm" id="c2NG">Nueva Partida</button><button class="chess-btn-sm sec" id="c2OM">Cambiar Bot</button></div></aside></div><div class="bot-modal-backdrop" id="c2Mod"><div class="bot-modal-box"><div class="chess-side-title"><span>Selecciona Nivel de Bot</span></div><div class="bot-selector-list" id="c2MBL"></div><button class="chess-btn-sm sec" id="c2CM">Cerrar</button></div></div>`;
         this.stageEl.insertBefore(this.root, this.stageEl.firstChild); this.bEl = this.root.querySelector('#c2B'); this.mEl = this.root.querySelector('#c2MB'); this.mod = this.root.querySelector('#c2Mod');
         this.root.querySelector('#c2NG').onclick = () => this._rst(); this.root.querySelector('#c2OM').onclick = () => this.mod.classList.add('open'); this.root.querySelector('#c2CM').onclick = () => this.mod.classList.remove('open');
         this._botsUI();
       }
       _botsUI() {
-        const fill = (el) => { el.innerHTML = CHESS_BOTS.map((b) => `<button class="bot-card ${b.id === this.bot.id ? 'active' : ''}" data-b="${b.id}"><div class="bot-card-avatar">${b.avatar}</div><div style="flex:1"><div class="bot-card-name"><span>${b.name}</span><span class="elo-badge">${b.elo}</span></div><div class="bot-card-desc">${b.desc}</div></div></button>`).join(''); el.querySelectorAll('.bot-card').forEach((x) => x.onclick = () => { this.bot = CHESS_BOTS.find((k) => k.id === x.dataset.b); this.mod.classList.remove('open'); this._botsUI(); this._rst(); }); };
+        const fill = (el) => { el.innerHTML = CHESS_BOTS.map((b) => `<button class="bot-card ${b.id === this.bot.id ? 'active' : ''}" data-b="${b.id}"><div class="bot-card-avatar">${b.avatar}</div><div style="flex:1;min-width:0"><div class="bot-card-name"><span>${b.name}</span><span class="elo-badge">${b.elo}</span></div><div class="bot-card-desc">${b.desc}</div></div></button>`).join(''); el.querySelectorAll('.bot-card').forEach((x) => x.onclick = () => { this.bot = CHESS_BOTS.find((k) => k.id === x.dataset.b); this.mod.classList.remove('open'); this._botsUI(); this._rst(); }); };
         fill(this.root.querySelector('#c2BL')); fill(this.root.querySelector('#c2MBL'));
       }
       _rst() {
@@ -735,16 +780,20 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
         this._draw(); this._hist(); this._caps(); this._hud();
       }
       _draw() {
-        const wc = this._chk('w', this.b), bc = this._chk('b', this.b); let h = '';
+        const files = 'abcdefgh', wc = this._chk('w', this.b), bc = this._chk('b', this.b); let h = '';
         for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
           const p = this.b[r][c], s = this.sel?.r === r && this.sel?.c === c, l = this.lm && ((this.lm.sr === r && this.lm.sc === c) || (this.lm.dr === r && this.lm.dc === c)), lg = this.leg.some((m) => m.dr === r && m.dc === c), ck = p?.t === 'K' && ((p.c === 'w' && wc) || (p.c === 'b' && bc));
-          h += `<div class="c-sq ${(r + c) % 2 ? 'dark' : 'light'} ${s ? 'selected' : ''} ${l ? 'last-move' : ''} ${(this.cur.r === r && this.cur.c === c) ? 'cursor-ring' : ''} ${ck ? 'in-check' : ''}" data-r="${r}" data-c="${c}">${lg ? (p ? '<span class="c-legal-capture"></span>' : '<span class="c-legal-dot"></span>') : ''}${p ? `<span class="c-piece ${p.c}">${GLYPHS[p.c + p.t]}</span>` : ''}</div>`;
+          h += `<div class="c-sq ${(r + c) % 2 ? 'dark' : 'light'} ${s ? 'selected' : ''} ${l ? 'last-move' : ''} ${(this.cur.r === r && this.cur.c === c) ? 'cursor-ring' : ''} ${ck ? 'in-check' : ''}" data-r="${r}" data-c="${c}">${c === 0 ? `<span class="c-coord-r">${8 - r}</span>` : ''}${r === 7 ? `<span class="c-coord-f">${files[c]}</span>` : ''}${lg ? (p ? '<span class="c-legal-capture"></span>' : '<span class="c-legal-dot"></span>') : ''}${p ? `<div class="c-piece">${getPieceSVG(p.c, p.t)}</div>` : ''}</div>`;
         }
         this.bEl.innerHTML = h; this.bEl.querySelectorAll('.c-sq').forEach((q) => q.onclick = () => { this.cur = { r:+q.dataset.r, c:+q.dataset.c }; this._int(this.cur.r, this.cur.c); });
       }
-      _hist() { let h = ''; for (let i = 0; i < this.hist.length; i += 2) h += `<span class="cm-num">${i / 2 + 1}.</span><span>${this.hist[i]}</span><span>${this.hist[i + 1] || ''}</span>`; this.mEl.innerHTML = h; this.mEl.scrollTop = this.mEl.scrollHeight; }
-      _caps() { this.root.querySelector('#c2CP').textContent = this.cw.map((t) => GLYPHS['b' + t]).join(''); this.root.querySelector('#c2CB').textContent = this.cb.map((t) => GLYPHS['w' + t]).join(''); }
-      _hud() { this.hudPrimary.innerHTML = `<span>Bot: <b style="color:#a3e635">${this.bot.name} (${this.bot.elo})</b></span> <span>${this.turn === 'w' ? '<b style="color:#00f0ff">Tu Turno</b>' : '<b style="color:#a855f7">Pensando...</b>'}</span>`; this.hudSecondary.textContent = `Casilla: ${String.fromCharCode(97 + this.cur.c)}${8 - this.cur.r}`; this.root.querySelector('#c2TL').textContent = this.over ? 'Fin' : (this.turn === 'w' ? 'Tu turno' : 'IA pensando...'); }
+      _hist() { let h = ''; for (let i = 0; i < this.hist.length; i += 2) h += `<span style="color:#64748b">${i / 2 + 1}.</span><span>${this.hist[i]}</span><span>${this.hist[i + 1] || ''}</span>`; this.mEl.innerHTML = h; this.mEl.scrollTop = this.mEl.scrollHeight; }
+      _caps() {
+        const v = { P:1,N:3,B:3,R:5,Q:9 }; let ws = 0, bs = 0; this.cw.forEach((t) => ws += v[t] || 0); this.cb.forEach((t) => bs += v[t] || 0);
+        this.root.querySelector('#c2CP').innerHTML = this.cw.map((t) => getPieceSVG('b', t)).join('') + (ws > bs ? `<span>+${ws - bs}</span>` : '');
+        this.root.querySelector('#c2CB').innerHTML = this.cb.map((t) => getPieceSVG('w', t)).join('') + (bs > ws ? `<span>+${bs - ws}</span>` : '');
+      }
+      _hud() { const chk = this._chk(this.turn, this.b); this.hudPrimary.innerHTML = `<span>Bot: <b style="color:#a3e635">${this.bot.name} (${this.bot.elo})</b></span> <span>${this.turn === 'w' ? '<b style="color:#00f0ff">Tu Turno</b>' : '<b style="color:#a855f7">Pensando...</b>'}${chk && !this.over ? ' · <b style="color:#ef4444">¡JAQUE!</b>' : ''}</span>`; this.hudSecondary.textContent = `Casilla: ${String.fromCharCode(97 + this.cur.c)}${8 - this.cur.r}`; this.root.querySelector('#c2TL').textContent = this.over ? 'Partida finalizada' : (this.turn === 'w' ? 'Tu turno para mover' : `${this.bot.name} pensando...`); }
       _int(r, c) {
         if (this.over || this.turn !== 'w' || this.ai) return;
         if (this.sel) { const m = this.leg.find((x) => x.dr === r && x.dc === c); if (m) { this._mv(m); this.sel = null; this.leg = []; this._draw(); this._hist(); this._caps(); this._end(); if (!this.over) { this.turn = 'b'; this.ai = true; this._hud(); setTimeout(() => { if (!this.destroyed && !this.over) this._runBot(); }, 220); } return; } }
@@ -758,10 +807,12 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
         if (m.cs === 'K') { this.b[m.sr][5] = this.b[m.sr][7]; this.b[m.sr][7] = null; } if (m.cs === 'Q') { this.b[m.sr][3] = this.b[m.sr][0]; this.b[m.sr][0] = null; }
         if (p.t === 'P' && (m.dr === 0 || m.dr === 7)) this.b[m.dr][m.dc].t = 'Q';
         if (p.t === 'K') { if (p.c === 'w') this.cas.wK = this.cas.wQ = 0; else this.cas.bK = this.cas.bQ = 0; }
+        if (m.sr === 7 && m.sc === 7) this.cas.wK = 0; if (m.sr === 7 && m.sc === 0) this.cas.wQ = 0; if (m.sr === 0 && m.sc === 7) this.cas.bK = 0; if (m.sr === 0 && m.sc === 0) this.cas.bQ = 0;
         this.ep = (p.t === 'P' && Math.abs(m.dr - m.sr) === 2) ? { r:(m.sr + m.dr) / 2, c:m.sc } : null; this.lm = m;
-        const f = 'abcdefgh'; this.hist.push(m.cs ? (m.cs === 'K' ? 'O-O' : 'O-O-O') : `${p.t === 'P' ? '' : p.t}${cap ? 'x' : ''}${f[m.dc]}${8 - m.dr}`);
+        const f = 'abcdefgh'; let san = m.cs ? (m.cs === 'K' ? 'O-O' : 'O-O-O') : `${p.t === 'P' ? (cap ? f[m.sc] : '') : p.t}${cap ? 'x' : ''}${f[m.dc]}${8 - m.dr}${p.t === 'P' && (m.dr === 0 || m.dr === 7) ? '=Q' : ''}`;
+        if (this._chk(p.c === 'w' ? 'b' : 'w', this.b)) san += '+'; this.hist.push(san);
       }
-      _end() { const nc = this.turn === 'w' ? 'b' : 'w'; if (!this._all(nc, this.b, this.cas, this.ep).length) { this.over = true; this._ban(this._chk(nc, this.b) ? (nc === 'b' ? '¡JAQUE MATE!' : 'DERROTA') : 'TABLAS', nc === 'b' ? `Venciste a ${this.bot.name}` : 'Fin de partida'); } }
+      _end() { const nc = this.turn === 'w' ? 'b' : 'w'; if (!this._all(nc, this.b, this.cas, this.ep).length) { this.over = true; this._ban(this._chk(nc, this.b) ? (nc === 'b' ? '¡JAQUE MATE!' : 'DERROTA') : 'TABLAS', nc === 'b' ? `¡Venciste a ${this.bot.name}!` : 'Fin de partida'); } }
       _ps(r, c, b, cas, ep, inc = 1) {
         const p = b[r][c]; if (!p) return []; const mv = [], inB = (x, y) => x >= 0 && x < 8 && y >= 0 && y < 8;
         const sl = (ds) => ds.forEach(([dr, dc]) => { let rr = r + dr, cc = c + dc; while (inB(rr, cc)) { if (!b[rr][cc]) mv.push({ sr:r, sc:c, dr:rr, dc:cc }); else { if (b[rr][cc].c !== p.c) mv.push({ sr:r, sc:c, dr:rr, dc:cc }); break; } rr += dr; cc += dc; } });
@@ -935,7 +986,7 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
       const q = curQ.trim().toLowerCase(), fl = GAMES_CATALOG.filter((g) => (curCat === 'Todos' || g.category === curCat) && (!q || g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)));
       head.textContent = curCat === 'Todos' ? 'Catálogo Destacado' : `Categoría: ${curCat}`;
       cnt.textContent = `${fl.length} ${fl.length === 1 ? 'juego' : 'juegos'}`;
-      if (!fl.length) { grid.innerHTML = `<div class="empty-state"><h3>Sin resultados</h3><p>No hay juegos para "${q}".</p></div>`; return; }
+      if (!fl.length) { grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px"><h3>Sin resultados</h3></div>`; return; }
       grid.innerHTML = fl.map((g) => `<article class="game-card" data-id="${g.id}"><div class="card-thumb" style="background:${g.bg}"><span class="thumb-art">${g.icon}</span><span class="tag-3d">${g.badge}</span><span class="tag-cat">${g.category}</span></div><div class="card-body"><div class="card-title-row"><h3 class="card-title">${g.title}</h3><span class="players-count">● ${g.players}</span></div><p class="card-desc">${g.desc}</p><button class="play-btn" type="button">▶ Jugar Ahora</button></div></article>`).join('');
       grid.querySelectorAll('.game-card').forEach((c) => c.onclick = () => openGame(c.dataset.id));
     }
@@ -972,12 +1023,3 @@ Aquí tienes el archivo **100% completo y funcional de principio a fin (`<!DOCTY
 </body>
 </html>
 ```
-
-### Lo que incluye este archivo completo:
-1. **Nexus Royale 3D (estilo Fortnite)**: Isla 3D con terreno ondulado, árboles, cabañas, cofres de botín (Escudo, Botiquín, Escopeta, Madera), tormenta morada que se encoge, construcción de muros en tiempo real y lobby para **crear partidas con código o unirte desde varias pestañas** (usando `BroadcastChannel` para sincronización en vivo entre pestañas del navegador + bots para completar la partida de 16 jugadores; para conectar dispositivos distintos por internet haría falta un servidor WebSocket/WebRTC externo).
-2. **Buscaminas Pro**: 3 dificultades (`Fácil 9x9`, `Medio 12x12`, `Experto 16x12`), primer clic siempre seguro, modo Abrir / Bandera y soporte táctil, clic derecho y joystick.
-3. **Snake Pro 2D (estilo Google Snake)**: Tablero verde ajedrezado, movimiento continuo interpolado, ojos que siguen la manzana, boca abierta al acercarse, lengua animada, cola afilada, selector de colores y partículas.
-4. **Neon Runner 3D (estilo Subway Surfers)**: 3 vías férreas reales, edificios coloridos, trenes con rampas escalables para correr por los techos, trenes en movimiento, hoverboard protector, imán y monedas estrella.
-5. **Car Soccer 3D (estilo Rocket League)**: Cancha gigante de fútbol con césped detallado, paredes transparentes con rampas curvas escalables, temporizador, saque inicial, orbes de turbo e IA rival.
-6. **Chess Arena 2D (estilo Chess.com)**: 5 bots con retratos y niveles de 400 a 2400 ELO, reglas completas (enroque, al paso, coronación, jaque mate), historial y piezas capturadas.
-7. **Tetris Neon** y **3D Space Arena**, todos con **controles universales en pantalla** y bloqueo de zoom por doble clic / doble toque.
