@@ -70,7 +70,6 @@
     .br-btn.sec{background:rgba(255,255,255,.09);color:#fff;border:1px solid var(--glass)}
     .br-rooms{background:rgba(0,0,0,.32);border:1px solid var(--glass);border-radius:9px;padding:7px;display:flex;flex-direction:column;gap:5px;max-height:135px;overflow-y:auto}
     .br-room-item{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.05);font-size:.8rem}
-    /* BUSCAMINAS PRO */
     .ms-root{position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,#172038,#090d18 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 10px 24px;z-index:15;overflow-y:auto}
     .ms-card{background:rgba(15,23,42,.92);border:1px solid rgba(0,240,255,.3);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:9px;box-shadow:0 22px 50px rgba(0,0,0,.7)}
     .ms-top,.ms-status{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -83,13 +82,11 @@
     .ms-cell.rev{background:#111827;box-shadow:inset 1px 1px 3px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.04);cursor:default}
     .ms-cell.mine{background:#991b1b;box-shadow:none}.ms-cell.cur{outline:2.5px solid #00f0ff;outline-offset:-1px}
     .ms-n1{color:#38bdf8}.ms-n2{color:#34d399}.ms-n3{color:#f87171}.ms-n4{color:#a78bfa}.ms-n5{color:#fb923c}.ms-n6{color:#2dd4bf}.ms-n7{color:#f472b6}.ms-n8{color:#e2e8f0}
-    /* GOOGLE SNAKE */
     .gsnake-root{position:absolute;inset:0;background:#4a752c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 10px 22px;z-index:15}
     .gsnake-frame{background:#578a34;border-radius:14px;padding:10px;border:3px solid #436b27;display:flex;flex-direction:column;gap:7px}
     .gsnake-topbar{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;font-size:.98rem}
     .gsnake-skin-btn{padding:4px 9px;border-radius:7px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.22);color:#fff;font-size:.72rem;font-weight:700;cursor:pointer}
     .gsnake-canvas{display:block;border-radius:7px;width:min(60vh,88vw,520px);height:calc(min(60vh,88vw,520px)*15/17);background:#aad751}
-    /* CHESS.COM 2D DETALLADO */
     .chess2d-root{position:absolute;inset:0;background:#262421;display:flex;align-items:center;justify-content:center;padding:58px 12px 22px;overflow-y:auto;z-index:15;touch-action:pan-y}
     .chess2d-layout{display:flex;align-items:center;justify-content:center;gap:16px;max-width:1040px;width:100%}
     .chess2d-board-col{display:flex;flex-direction:column;gap:6px;align-items:center}
@@ -121,7 +118,6 @@
     .chess-btn-sm.sec{background:#36332e;box-shadow:0 3px 0 #1f1d1a}
     .bot-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:14px}.bot-modal-backdrop.open{display:flex}
     .bot-modal-box{background:#211f1c;border:1px solid #81b64c;border-radius:14px;padding:14px;width:100%;max-width:350px;display:flex;flex-direction:column;gap:8px}
-    /* TETRIS */
     .tetris-root{position:absolute;inset:0;background:radial-gradient(circle,#171236,#070a14 75%);display:flex;align-items:center;justify-content:center;padding:60px 10px 24px;z-index:15}
     .tetris-wrap{display:flex;align-items:flex-start;gap:12px}
     .tetris-canvas{display:block;background:#090d1b;border-radius:9px;border:3px solid rgba(0,240,255,.38);height:min(60vh,480px);width:calc(min(60vh,480px)/2)}
@@ -129,7 +125,6 @@
     .tetris-box{background:rgba(15,23,42,.85);border:1px solid rgba(0,240,255,.25);border-radius:10px;padding:7px;text-align:center}
     .tetris-box h4{font-size:.62rem;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
     .tetris-mini-canvas{display:block;margin:0 auto;width:84px;height:64px}
-    /* CONTROLS */
     .controls-overlay{position:absolute;inset:0;z-index:30;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px 18px;touch-action:none}
     .joystick-zone{pointer-events:auto;position:relative;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06),rgba(11,15,25,.58) 75%);backdrop-filter:blur(8px);border:2px solid rgba(0,240,255,.35);touch-action:none;cursor:grab;display:grid;place-items:center}
     .joystick-knob{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dd3fc,var(--cyan) 60%,#0284c7);border:2px solid rgba(255,255,255,.65);pointer-events:none}
@@ -161,7 +156,7 @@
     <section class="hero-banner">
       <div>
         <h1 class="hero-title">Tu plataforma gamer <span>3D &amp; Arcade</span> instantánea</h1>
-        <p class="hero-desc">Battle Royale 3D mundo abierto con salas, Subway Runner 3D, Rocket League con paredes escalables, Ajedrez Chess.com con 5 bots, Buscaminas Pro, Snake 2D estilo Google, Tetris Neon y Space Arena 3D.</p>
+        <p class="hero-desc">Battle Royale 3D mundo abierto con salas (el anfitrión inicia la partida), Subway Runner 3D, Rocket League con paredes escalables, Ajedrez Chess.com con 5 bots, Buscaminas Pro, Snake 2D estilo Google, Tetris Neon y Space Arena 3D.</p>
       </div>
       <div class="hero-stats">
         <div class="stat-chip"><div class="stat-val">34.2k</div><div class="stat-lbl">Jugadores</div></div>
@@ -215,7 +210,7 @@
     /* 1. CATÁLOGO */
     const GAMES_CATALOG = [
       { id:'battle-royale', title:'Nexus Royale 3D', category:'Arcade', badge:'SALA 3D', players:'9.4k', bg:'linear-gradient(135deg,#1e1b4b,#0ea5e9)', icon:'🪂🔫',
-        desc:'Battle Royale mundo abierto estilo Fortnite: crea o únete a salas (multi-pestaña + bots), construye muros, abre cofres y sobrevive a la tormenta.',
+        desc:'Battle Royale mundo abierto estilo Fortnite: crea o únete a salas donde el anfitrión inicia la partida, construye muros, abre cofres y sobrevive.',
         labels:{ accel:'Construir', jump:'Saltar', action:'Disparar' }, hint:'WASD/Flechas: Mover | Espacio/Enter: Disparar | Shift: Construir muro | Q: Saltar' },
       { id:'neon-runner', title:'Neon Runner 3D', category:'Arcade', badge:'3D PRO', players:'7.1k', bg:'linear-gradient(135deg,#0284c7,#7c3aed)', icon:'🛹🚆',
         desc:'Estilo Subway Surfers: 3 vías reales con trenes, rampas escalables, vagones en marcha, hoverboard protector, imán y monedas estrella.',
@@ -298,16 +293,16 @@
       }
     }
 
-    /* 4. NEXUS ROYALE 3D (FORTNITE MUNDO ABIERTO + SALAS) */
+    /* 4. NEXUS ROYALE 3D (FORTNITE MUNDO ABIERTO — EL ANFITRIÓN INICIA LA PARTIDA) */
     class BattleRoyaleGame extends BaseGame3D {
       constructor(...a) {
         super(...a);
-        this.worldHalf = 92; this.inLobby = true; this.roomId = null; this.isHost = false;
+        this.worldHalf = 92; this.inLobby = true; this.roomId = null; this.isHost = false; this.waitingGuest = false;
         this.pid = 'P_' + Math.random().toString(36).slice(2, 7); this.nick = 'Jugador_' + Math.floor(10 + Math.random() * 89);
         this.hp = 100; this.shield = 50; this.wood = 90; this.kills = 0; this.weapon = 'Rifle'; this.fireCD = 0; this.buildCD = 0; this.vy = 0; this.yaw = 0;
         this.stormR = 95; this.stormT = new THREE.Vector2((Math.random() - .5) * 30, (Math.random() - .5) * 30); this.gameOver = false;
         this.builds = []; this.chests = []; this.bullets = []; this.bots = []; this.parts = []; this.peers = new Map();
-        this.rooms = new Map([['FN-104',{code:'FN-104',host:'SniperMX',players:12}],['FN-882',{code:'FN-882',host:'CyberPro',players:9}]]);
+        this.rooms = new Map([['FN-104',{code:'FN-104',host:'SniperMX',players:12,real:false}],['FN-882',{code:'FN-882',host:'CyberPro',players:9,real:false}]]);
         this.bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nexus_royale_v1') : null;
         this._setupNet(); this._setupWorld(); this._buildLobby(); this._hud(); this.startLoop();
       }
@@ -316,34 +311,102 @@
         if (!this.bc) return;
         this.bc.onmessage = (e) => {
           const d = e.data; if (!d || d.s === this.pid) return;
-          if (d.t === 'ad') { this.rooms.set(d.r.code, d.r); if (this.inLobby) this._renderRooms(); }
-          else if (d.t === 'join' && this.isHost && d.c === this.roomId) { this.peers.set(d.s, { x:0, y:0, z:0, yaw:0, hp:100, mesh:this._char(0x38bdf8) }); this._ad(); this._updMem(); }
-          else if (d.t === 'start' && d.c === this.roomId && this.inLobby) this._start();
-          else if (d.t === 'st' && d.c === this.roomId && !this.inLobby) { let p = this.peers.get(d.s); if (!p) { p = { x:0,y:0,z:0,yaw:0,hp:100,mesh:this._char(0x38bdf8) }; this.scene.add(p.mesh); this.peers.set(d.s, p); } Object.assign(p, { x:d.x, y:d.y, z:d.z, yaw:d.yaw, hp:d.hp }); p.mesh.visible = d.hp > 0; }
-          else if (d.t === 'bld' && d.c === this.roomId && !this.inLobby) this._wall(d.x, d.y, d.z, d.yaw);
+          if (d.t === 'ad') {
+            this.rooms.set(d.r.code, { ...d.r, real:true });
+            if (this.inLobby) this._renderRooms();
+          } else if (d.t === 'join' && this.isHost && d.c === this.roomId) {
+            if (!this.peers.has(d.s)) this.peers.set(d.s, { nick:d.nick, x:0, y:0, z:0, yaw:0, hp:100, mesh:this._char(0x38bdf8) });
+            this._ad(); this._syncRoom(); this._updMem();
+            if (!this.inLobby) this.bc.postMessage({ t:'start', c:this.roomId, s:this.pid, stX:this.stormT.x, stZ:this.stormT.y });
+          } else if (d.t === 'rsync' && !this.isHost && d.c === this.roomId && this.inLobby) {
+            this.hostNick = d.host;
+            this._updGuestStatus(d.players, d.host);
+          } else if (d.t === 'start' && !this.isHost && d.c === this.roomId && this.inLobby) {
+            if (typeof d.stX === 'number') this.stormT.set(d.stX, d.stZ);
+            this._start();
+          } else if (d.t === 'st' && d.c === this.roomId && !this.inLobby) {
+            let p = this.peers.get(d.s); if (!p) { p = { x:0,y:0,z:0,yaw:0,hp:100,mesh:this._char(0x38bdf8) }; this.scene.add(p.mesh); this.peers.set(d.s, p); }
+            Object.assign(p, { x:d.x, y:d.y, z:d.z, yaw:d.yaw, hp:d.hp }); p.mesh.visible = d.hp > 0;
+          } else if (d.t === 'bld' && d.c === this.roomId && !this.inLobby) this._wall(d.x, d.y, d.z, d.yaw);
           else if (d.t === 'sht' && d.c === this.roomId && !this.inLobby) this._bullet(new THREE.Vector3(d.x, d.y, d.z), new THREE.Vector3(d.vx, 0, d.vz), d.s, 0x38bdf8);
         };
       }
       _ad() { if (this.bc && this.isHost && this.roomId) this.bc.postMessage({ t:'ad', s:this.pid, r:{ code:this.roomId, host:this.nick, players:1 + this.peers.size } }); }
+      _syncRoom() { if (this.bc && this.isHost && this.roomId) this.bc.postMessage({ t:'rsync', c:this.roomId, s:this.pid, host:this.nick, players:1 + this.peers.size }); }
       _buildLobby() {
         this.lobbyEl = document.createElement('div'); this.lobbyEl.className = 'br-lobby';
-        this.lobbyEl.innerHTML = `<div class="br-box"><div class="br-head"><h2 style="font-size:1.2rem;color:#facc15">NEXUS ROYALE — SALAS MUNDO ABIERTO</h2><span class="elo-badge">ISLA 3D · 16 JUGADORES</span></div><div class="br-row"><input class="br-inp" id="brNick" value="${this.nick}" maxlength="16"/><button class="br-btn gold" id="brCr">+ Crear Partida</button></div><div class="br-row"><input class="br-inp" id="brCode" placeholder="Código (ej. FN-104)"/><button class="br-btn" id="brJn">Unirse por Código</button></div><div style="font-size:.78rem;font-weight:800">Partidas Abiertas (Multi-pestaña en vivo + Salas):</div><div class="br-rooms" id="brList"></div><div id="brStat" style="display:none;background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.3);border-radius:9px;padding:9px"><div style="display:flex;justify-content:space-between;align-items:center"><span>Sala <b id="brMyC" style="color:#00f0ff"></b> · <span id="brMem">1</span></span><button class="br-btn gold" id="brGo">¡Lanzarse!</button></div></div><button class="br-btn sec" id="brQ">Partida Rápida (16 Jugadores)</button></div>`;
+        this.lobbyEl.innerHTML = `<div class="br-box"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="font-size:1.2rem;color:#facc15">NEXUS ROYALE — SALAS MUNDO ABIERTO</h2><span class="elo-badge">ISLA 3D · 16 JUGADORES</span></div><div id="brSetupRows" style="display:flex;flex-direction:column;gap:9px"><div class="br-row"><input class="br-inp" id="brNick" value="${this.nick}" maxlength="16"/><button class="br-btn gold" id="brCr">+ Crear Partida</button></div><div class="br-row"><input class="br-inp" id="brCode" placeholder="Código (ej. FN-104)"/><button class="br-btn" id="brJn">Unirse por Código</button></div><div style="font-size:.78rem;font-weight:800">Partidas Abiertas (Multi-pestaña en vivo + Salas):</div><div class="br-rooms" id="brList"></div><button class="br-btn sec" id="brQ">Partida Rápida (16 Jugadores)</button></div><div id="brStat" style="display:none;background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.35);border-radius:11px;padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px"><span>Sala <b id="brMyC" style="color:#00f0ff"></b> · <span id="brMem">1</span></span><div style="display:flex;gap:7px"><button class="br-btn sec" id="brLv">Salir</button><button class="br-btn gold" id="brGo">¡Lanzarse!</button></div></div><div id="brWaitMsg" style="font-size:.76rem;color:#cbd5e1"></div></div></div>`;
         this.stageEl.appendChild(this.lobbyEl); this._renderRooms();
         this.lobbyEl.querySelector('#brNick').oninput = (e) => { this.nick = e.target.value.trim() || 'Jugador'; };
-        this.lobbyEl.querySelector('#brCr').onclick = () => { this.isHost = true; this.roomId = 'FN-' + Math.floor(100 + Math.random() * 899); this.rooms.set(this.roomId, { code:this.roomId, host:this.nick, players:1 }); this.lobbyEl.querySelector('#brStat').style.display = 'block'; this.lobbyEl.querySelector('#brMyC').textContent = this.roomId; this._updMem(); this._ad(); this._adInt = setInterval(() => { if (!this.destroyed && this.inLobby && this.isHost) this._ad(); }, 1400); };
+        this.lobbyEl.querySelector('#brCr').onclick = () => {
+          this.isHost = true; this.waitingGuest = false; this.roomId = 'FN-' + Math.floor(100 + Math.random() * 899);
+          this.rooms.set(this.roomId, { code:this.roomId, host:this.nick, players:1, real:true });
+          this.lobbyEl.querySelector('#brSetupRows').style.display = 'none';
+          this.lobbyEl.querySelector('#brStat').style.display = 'block';
+          this.lobbyEl.querySelector('#brGo').style.display = 'inline-block';
+          this.lobbyEl.querySelector('#brMyC').textContent = this.roomId;
+          this.lobbyEl.querySelector('#brWaitMsg').textContent = 'Eres el anfitrión. Abre otra pestaña para que se unan y pulsa "¡Lanzarse!" cuando quieras iniciar.';
+          this._updMem(); this._ad();
+          if (this._adInt) clearInterval(this._adInt);
+          this._adInt = setInterval(() => { if (!this.destroyed && this.inLobby && this.isHost) { this._ad(); this._syncRoom(); } }, 1100);
+        };
         this.lobbyEl.querySelector('#brJn').onclick = () => { const c = this.lobbyEl.querySelector('#brCode').value.trim().toUpperCase(); if (c) this._join(c); };
-        this.lobbyEl.querySelector('#brGo').onclick = () => { if (this.bc && this.isHost) this.bc.postMessage({ t:'start', c:this.roomId, s:this.pid }); this._start(); };
-        this.lobbyEl.querySelector('#brQ').onclick = () => { this.roomId = 'QUICK-' + Math.floor(100 + Math.random() * 899); this._start(); };
+        this.lobbyEl.querySelector('#brGo').onclick = () => {
+          if (!this.isHost) return;
+          if (this.bc) {
+            this.bc.postMessage({ t:'start', c:this.roomId, s:this.pid, stX:this.stormT.x, stZ:this.stormT.y });
+            setTimeout(() => this.bc?.postMessage({ t:'start', c:this.roomId, s:this.pid, stX:this.stormT.x, stZ:this.stormT.y }), 140);
+          }
+          this._start();
+        };
+        this.lobbyEl.querySelector('#brLv').onclick = () => this._leaveLobbyRoom();
+        this.lobbyEl.querySelector('#brQ').onclick = () => { this.roomId = 'QUICK-' + Math.floor(100 + Math.random() * 899); this.isHost = true; this._start(); };
       }
-      _updMem() { const e = this.lobbyEl?.querySelector('#brMem'); if (e) e.textContent = `${1 + this.peers.size} real + ${Math.max(0, 15 - this.peers.size)} bots`; }
+      _leaveLobbyRoom() {
+        if (this._adInt) { clearInterval(this._adInt); this._adInt = null; }
+        if (this._jnInt) { clearInterval(this._jnInt); this._jnInt = null; }
+        if (this._demoT) { clearTimeout(this._demoT); this._demoT = null; }
+        this.roomId = null; this.isHost = false; this.waitingGuest = false; this.peers.clear();
+        this.lobbyEl.querySelector('#brSetupRows').style.display = 'flex';
+        this.lobbyEl.querySelector('#brStat').style.display = 'none';
+      }
+      _updMem() { const e = this.lobbyEl?.querySelector('#brMem'); if (e) e.textContent = `${1 + this.peers.size} jugador(es) real(es) + ${Math.max(0, 15 - this.peers.size)} bots`; }
+      _updGuestStatus(players, hostName) {
+        const m = this.lobbyEl?.querySelector('#brMem'), w = this.lobbyEl?.querySelector('#brWaitMsg');
+        if (m) m.textContent = `${players} jugador(es) en sala`;
+        if (w) w.textContent = `⏳ Conectado con anfitrión (${hostName}). Esperando a que el anfitrión inicie la partida...`;
+      }
       _renderRooms() {
         const l = this.lobbyEl?.querySelector('#brList'); if (!l) return;
-        l.innerHTML = Array.from(this.rooms.values()).map((r) => `<div class="br-room-item"><span><b style="color:#00f0ff">${r.code}</b> · Host: ${r.host} (${r.players}/16)</span><button class="br-btn" style="padding:4px 10px;font-size:.73rem" data-c="${r.code}">Unirse</button></div>`).join('');
+        l.innerHTML = Array.from(this.rooms.values()).map((r) => `<div class="br-room-item"><span><b style="color:#00f0ff">${r.code}</b> · Host: ${r.host} (${r.players}/16) ${r.real ? '<b style="color:#10b981">[EN VIVO]</b>' : ''}</span><button class="br-btn" style="padding:4px 10px;font-size:.73rem" data-c="${r.code}">Unirse</button></div>`).join('');
         l.querySelectorAll('button[data-c]').forEach((b) => b.onclick = () => this._join(b.dataset.c));
       }
-      _join(c) { this.roomId = c; this.isHost = false; if (this.bc) this.bc.postMessage({ t:'join', c, nick:this.nick, s:this.pid }); this._start(); }
+      _join(c) {
+        this.roomId = c; this.isHost = false; this.waitingGuest = true;
+        const roomMeta = this.rooms.get(c);
+        this.lobbyEl.querySelector('#brSetupRows').style.display = 'none';
+        this.lobbyEl.querySelector('#brStat').style.display = 'block';
+        this.lobbyEl.querySelector('#brGo').style.display = 'none'; // Solo el anfitrión puede iniciar!
+        this.lobbyEl.querySelector('#brMyC').textContent = c;
+        this.lobbyEl.querySelector('#brMem').textContent = 'Conectando...';
+        this.lobbyEl.querySelector('#brWaitMsg').textContent = '⏳ Esperando a que el anfitrión inicie la partida... (No comenzará hasta que el anfitrión pulse "¡Lanzarse!")';
+
+        const sendJoin = () => { if (this.bc && this.inLobby && !this.isHost) this.bc.postMessage({ t:'join', c, nick:this.nick, s:this.pid }); };
+        sendJoin();
+        if (this._jnInt) clearInterval(this._jnInt);
+        this._jnInt = setInterval(() => { if (!this.destroyed && this.inLobby && !this.isHost) sendJoin(); else clearInterval(this._jnInt); }, 1000);
+
+        // Si es una sala demo simulada (sin otra pestaña anfitriona), el anfitrión bot la inicia tras esperar 2.2s
+        if (roomMeta && roomMeta.real === false) {
+          this._demoT = setTimeout(() => { if (!this.destroyed && this.inLobby && this.roomId === c) this._start(); }, 2200);
+        }
+      }
       _start() {
-        this.inLobby = false; if (this._adInt) clearInterval(this._adInt); if (this.lobbyEl?.parentNode) this.lobbyEl.parentNode.removeChild(this.lobbyEl);
+        this.inLobby = false; this.waitingGuest = false;
+        if (this._adInt) { clearInterval(this._adInt); this._adInt = null; }
+        if (this._jnInt) { clearInterval(this._jnInt); this._jnInt = null; }
+        if (this._demoT) { clearTimeout(this._demoT); this._demoT = null; }
+        if (this.lobbyEl?.parentNode) this.lobbyEl.parentNode.removeChild(this.lobbyEl);
         this.peers.forEach((p) => { if (!p.mesh.parent) this.scene.add(p.mesh); });
         const bc = Math.max(8, 15 - this.peers.size);
         for (let i = 0; i < bc; i++) { const a = (i / bc) * Math.PI * 2, d = 28 + Math.random() * 52, bx = Math.cos(a) * d, bz = Math.sin(a) * d, m = this._char([0xec4899,0xf97316,0xa855f7,0xef4444][i % 4]); m.position.set(bx, this._h(bx, bz), bz); this.scene.add(m); this.bots.push({ id:'B_' + i, mesh:m, x:bx, z:bz, y:m.position.y, hp:100, st:1 + Math.random() * 2, mt:0, dx:0, dz:0 }); }
@@ -368,7 +431,7 @@
       _bullet(p, v, o, col) { this.bullets.push({ mesh:this.mk(new THREE.SphereGeometry(.22, 6, 6), new THREE.MeshBasicMaterial({ color:col }), p.x, p.y, p.z), vel:v, oid:o, life:1.1 }); }
       _boom(p, col, n = 10) { for (let i = 0; i < n; i++) this.parts.push({ mesh:this.mk(new THREE.BoxGeometry(.25, .25, .25), new THREE.MeshBasicMaterial({ color:col }), p.x, p.y, p.z), vel:new THREE.Vector3((Math.random() - .5) * 10, 3 + Math.random() * 6, (Math.random() - .5) * 10), life:.45 }); }
       _hud() {
-        if (this.inLobby) { this.hudPrimary.innerHTML = `<span style="color:#facc15">LOBBY NEXUS ROYALE</span>`; this.hudSecondary.textContent = 'Crea o únete a una sala'; return; }
+        if (this.inLobby) { this.hudPrimary.innerHTML = `<span style="color:#facc15">LOBBY NEXUS ROYALE</span>`; this.hudSecondary.textContent = this.waitingGuest ? 'Esperando al anfitrión...' : 'Crea o únete a una sala'; return; }
         const al = 1 + this.bots.length + Array.from(this.peers.values()).filter((r) => r.hp > 0).length;
         this.hudPrimary.innerHTML = `<span style="color:#10b981">❤️ ${Math.max(0, Math.round(this.hp))}</span> <span style="color:#38bdf8">🛡️ ${Math.round(this.shield)}</span> <span>🪵 ${this.wood}</span> <span style="color:#facc15">💀 ${this.kills}</span> <span>Vivos: <b>${al}</b></span>`;
         this.hudSecondary.textContent = `Arma: ${this.weapon} · Sala: ${this.roomId} · Tormenta: ${Math.round(this.stormR)}m`;
@@ -410,10 +473,10 @@
         this.camera.position.lerp(new THREE.Vector3(this.pPos.x, this.pPos.y + 11.5, this.pPos.z + 13.5), 1 - Math.exp(-8 * dt)); this.camera.lookAt(this.pPos.x, this.pPos.y + 1.5, this.pPos.z - 2); this._hud();
       }
       _dmg(a) { if (this.shield > 0) { const s = Math.min(this.shield, a); this.shield -= s; a -= s; } this.hp -= a; if (this.hp <= 0 && !this.gameOver) { this.hp = 0; this.gameOver = true; this.playerMesh.visible = false; this._boom(this.pPos, 0xef4444, 22); this.showBanner('ELIMINADO', `Eliminaciones: ${this.kills} · Sala: ${this.roomId}`); } }
-      destroy() { if (this._adInt) clearInterval(this._adInt); if (this.bc) this.bc.close(); if (this.lobbyEl?.parentNode) this.lobbyEl.parentNode.removeChild(this.lobbyEl); super.destroy(); }
+      destroy() { if (this._adInt) clearInterval(this._adInt); if (this._jnInt) clearInterval(this._jnInt); if (this._demoT) clearTimeout(this._demoT); if (this.bc) this.bc.close(); if (this.lobbyEl?.parentNode) this.lobbyEl.parentNode.removeChild(this.lobbyEl); super.destroy(); }
     }
 
-    /* 5. BUSCAMINAS PRO (DETALLADO CON RÉCORDS, BISEL 3D Y ACORDE) */
+    /* 5. BUSCAMINAS PRO */
     class MinesweeperGame {
       constructor(st, hp, hs, bn) {
         this.stageEl = st; this.hudPrimary = hp; this.hudSecondary = hs; this.bannerEl = bn; this.destroyed = false; this.animId = null;
@@ -443,27 +506,17 @@
         if (this.over) return; const cell = this.b[r][c]; if (cell.f) return; if (this.first) { this.first = false; this._place(r, c); }
         if (cell.rev) { let fc = 0; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < this.rows && cc >= 0 && cc < this.cols && this.b[rr][cc].f) fc++; } if (fc === cell.n && cell.n > 0) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < this.rows && cc >= 0 && cc < this.cols && !this.b[rr][cc].rev && !this.b[rr][cc].f) this._rev(rr, cc); } return; }
         cell.rev = 1;
-        if (cell.m) {
-          cell.boom = 1; this.over = true; this.root.querySelector('#msF').textContent = '😵';
-          for (let rr = 0; rr < this.rows; rr++) for (let cc = 0; cc < this.cols; cc++) if (this.b[rr][cc].m || this.b[rr][cc].f) this.b[rr][cc].rev = 1;
-          this._draw(); this._ban('¡BOOM!', `Detonaste una mina en ${Math.floor(this.t)}s`); return;
-        }
+        if (cell.m) { cell.boom = 1; this.over = true; this.root.querySelector('#msF').textContent = '😵'; for (let rr = 0; rr < this.rows; rr++) for (let cc = 0; cc < this.cols; cc++) if (this.b[rr][cc].m || this.b[rr][cc].f) this.b[rr][cc].rev = 1; this._draw(); this._ban('¡BOOM!', `Detonaste una mina en ${Math.floor(this.t)}s`); return; }
         if (!cell.n) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < this.rows && cc >= 0 && cc < this.cols && !this.b[rr][cc].rev) this._rev(rr, cc); }
         let safe = 0; for (let rr = 0; rr < this.rows; rr++) for (let cc = 0; cc < this.cols; cc++) if (!this.b[rr][cc].m && !this.b[rr][cc].rev) safe++;
-        if (!safe) {
-          this.over = true; this.root.querySelector('#msF').textContent = '🥳'; const sec = Math.floor(this.t);
-          if (this.best[this.diff] === null || sec < this.best[this.diff]) this.best[this.diff] = sec;
-          this._hud(); this._ban('¡CAMPO DESPEJADO!', `¡Ganaste en ${sec}s! · Récord: ${this.best[this.diff]}s`);
-        }
+        if (!safe) { this.over = true; this.root.querySelector('#msF').textContent = '🥳'; const sec = Math.floor(this.t); if (this.best[this.diff] === null || sec < this.best[this.diff]) this.best[this.diff] = sec; this._hud(); this._ban('¡CAMPO DESPEJADO!', `¡Ganaste en ${sec}s! · Récord: ${this.best[this.diff]}s`); }
       }
       _flag(r, c) { if (this.over || this.b[r][c].rev) return; this.b[r][c].f = !this.b[r][c].f; this.flags += this.b[r][c].f ? 1 : -1; this._draw(); this._hud(); }
       _draw() {
         let h = '';
         for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) {
           const cell = this.b[r][c], cls = ['ms-cell', cell.rev ? 'rev' : '', cell.boom ? 'mine' : '', cell.rev && !cell.m && cell.n ? 'ms-n' + cell.n : '', (this.cursor.r === r && this.cursor.c === c) ? 'cur' : ''].filter(Boolean).join(' ');
-          let txt = '';
-          if (cell.rev) txt = cell.f && !cell.m ? '❌' : (cell.m ? (cell.f ? '🚩' : '💣') : (cell.n || ''));
-          else txt = cell.f ? '🚩' : '';
+          const txt = cell.rev ? (cell.f && !cell.m ? '❌' : (cell.m ? (cell.f ? '🚩' : '💣') : (cell.n || ''))) : (cell.f ? '🚩' : '');
           h += `<div class="${cls}" data-r="${r}" data-c="${c}">${txt}</div>`;
         }
         this.gEl.innerHTML = h;
@@ -494,7 +547,7 @@
       destroy() { this.destroyed = true; if (this.animId !== null) cancelAnimationFrame(this.animId); this.bannerEl.classList.remove('visible'); if (this.root?.parentNode) this.root.parentNode.removeChild(this.root); }
     }
 
-    /* 6. NEON RUNNER 3D (SUBWAY SURFERS PRO) */
+    /* 6. NEON RUNNER 3D */
     class NeonRunnerGame extends BaseGame3D {
       constructor(...a) {
         super(...a);
@@ -600,7 +653,7 @@
       }
     }
 
-    /* 7. CAR SOCCER 3D (ROCKET LEAGUE) */
+    /* 7. CAR SOCCER 3D */
     class CarSoccerGame extends BaseGame3D {
       constructor(...a) {
         super(...a);
@@ -827,7 +880,7 @@
       _sim(b, m) { const n = b.map((r) => r.slice()), p = n[m.sr][m.sc]; n[m.dr][m.dc] = p; n[m.sr][m.sc] = null; if (m.ep) n[m.sr][m.dc] = null; if (m.cs === 'K') { n[m.sr][5] = n[m.sr][7]; n[m.sr][7] = null; } if (m.cs === 'Q') { n[m.sr][3] = n[m.sr][0]; n[m.sr][0] = null; } if (p.t === 'P' && (m.dr === 0 || m.dr === 7)) n[m.dr][m.dc] = { t:'Q', c:p.c }; return n; }
       _leg(r, c, b, cas, ep) { const p = b[r][c]; return p ? this._ps(r, c, b, cas, ep, 1).filter((m) => !this._chk(p.c, this._sim(b, m))) : []; }
       _all(col, b, cas, ep) { const a = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (b[r][c]?.c === col) a.push(...this._leg(r, c, b, cas, ep)); return a; }
-      _ev(b) { const v = { P:100, N:320, B:330, R:500, Q:900, K:20000 }; let s = 0; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = b[r][c]; if (p) s += (p.c === 'b' ? 1 : -1) * (v[p.t] + (3.5 - Math.abs(3.5 - r) + 3.5 - Math.abs(3.5 - c)) * 5); } return s; }
+      _ev(b) { const v = { P:100, N:320, B:330, R:500, Q:900, K:20000 }, cb = [[0,0,0,0,0,0,0,0],[5,10,10,-20,-20,10,10,5],[5,5,12,16,16,12,5,5],[0,8,16,24,24,16,8,0],[0,8,16,24,24,16,8,0],[5,5,12,16,16,12,5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]]; let s = 0; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = b[r][c]; if (!p) continue; const val = v[p.t] + (p.t !== 'K' ? cb[r][c] : 0) + (p.t === 'P' ? (p.c === 'b' ? r * 8 : (7 - r) * 8) : 0); s += p.c === 'b' ? val : -val; } return s; }
       _ab(b, d, al, be, maxB) { if (!d) return this._ev(b); const col = maxB ? 'b' : 'w', mv = this._all(col, b, {}, null); if (!mv.length) return this._chk(col, b) ? (maxB ? -50000 : 50000) : 0; mv.sort((a, x) => (b[x.dr][x.dc] ? 1 : 0) - (b[a.dr][a.dc] ? 1 : 0)); if (maxB) { let m = -Infinity; for (const x of mv) { m = Math.max(m, this._ab(this._sim(b, x), d - 1, al, be, 0)); al = Math.max(al, m); if (be <= al) break; } return m; } let m = Infinity; for (const x of mv) { m = Math.min(m, this._ab(this._sim(b, x), d - 1, al, be, 1)); be = Math.min(be, m); if (be <= al) break; } return m; }
       _runBot() {
         const mv = this._all('b', this.b, this.cas, this.ep); if (!mv.length) { this.ai = false; this.turn = 'w'; this._end(); this._hud(); return; }
@@ -841,7 +894,7 @@
       destroy() { this.destroyed = true; if (this.animId !== null) cancelAnimationFrame(this.animId); this.bannerEl.classList.remove('visible'); if (this.root?.parentNode) this.root.parentNode.removeChild(this.root); }
     }
 
-    /* 9. SNAKE PRO 2D (GOOGLE SNAKE CON CARA, COLA Y ANIMACIONES) */
+    /* 9. SNAKE PRO 2D */
     class GoogleSnake2DGame {
       constructor(st, hp, hs, bn) {
         this.stageEl = st; this.hudPrimary = hp; this.hudSecondary = hs; this.bannerEl = bn; this.destroyed = false; this.animId = null;
@@ -1023,3 +1076,4 @@
 </body>
 </html>
 ```
+
