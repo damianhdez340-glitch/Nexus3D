@@ -2128,6 +2128,8 @@ destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.an
 /* === FIN PARTE 3 DE 4 — PEGA LA PARTE 4 JUSTO DEBAJO === */
  /* === INICIO PARTE 4 DE 4 === */
 /* 9. CHESS ARENA 2D */
+/* === INICIO PARTE 4 DE 4 === */
+/* 9. CHESS ARENA 2D — ESTILO CHESS.COM PRO CON DASHBOARD */
 const CHESS_BOTS=[
 {id:'martin',name:'Martín',flag:'🇧🇷',elo:250,level:1,tag:'Principiante',desc:'Alegre y amigable. Comete errores frecuentes para que aprendas.',quote:'¡Hola! Mis hijos me enseñaron a jugar ayer.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2d4a3e"/><path d="M14 80 Q40 52 66 80" fill="#10b981"/><circle cx="40" cy="38" r="18" fill="#fbd38d"/><path d="M22 30 Q40 10 58 30 Z" fill="#2563eb"/><rect x="44" y="25" width="22" height="5" rx="2" fill="#1d4ed8"/><circle cx="33" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="47" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M34 48 Q40 54 46 48" fill="none" stroke="#7c2d12" stroke-width="2.4"/></svg>`},
 {id:'elani',name:'Elani',flag:'🇲🇽',elo:650,level:2,tag:'Casual',desc:'Juega aperturas divertidas y busca capturas sencillas.',quote:'¡Vamos a divertirnos un rato en el tablero!',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#3f2a1d"/><path d="M12 80 Q40 52 68 80" fill="#f59e0b"/><circle cx="40" cy="39" r="16" fill="#fed7aa"/><path d="M22 36 Q24 14 40 14 Q56 14 58 36" fill="#451a03"/><circle cx="34" cy="38" r="2.3" fill="#0f172a"/><circle cx="46" cy="38" r="2.3" fill="#0f172a"/><path d="M35 46 Q40 50 45 46" fill="none" stroke="#9a3412" stroke-width="2"/></svg>`},
@@ -2136,7 +2138,7 @@ const CHESS_BOTS=[
 {id:'vektor',name:'Vektor',flag:'🤖',elo:1550,level:3,tag:'Cibernético',desc:'Táctico preciso. Calcula combinaciones de 2 a 3 jugadas.',quote:'Analizando variantes al 98.4% de precisión.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#0f1e2e"/><path d="M14 80 L26 56 H54 L66 80 Z" fill="#0284c7"/><rect x="24" y="20" width="32" height="36" rx="12" fill="#cbd5e1"/><rect x="27" y="31" width="26" height="10" rx="4" fill="#0b0f19"/><rect x="30" y="34" width="20" height="4" rx="2" fill="#00f0ff"/><line x1="40" y1="10" x2="40" y2="20" stroke="#00f0ff" stroke-width="3"/><circle cx="40" cy="9" r="3.5" fill="#00f0ff"/></svg>`},
 {id:'antonio',name:'Antonio',flag:'🇮🇹',elo:1850,level:4,tag:'Maestro',desc:'Sólido maestro posicional. Domina el centro y las columnas.',quote:'La paciencia gana más partidas que la prisa.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2c241b"/><path d="M14 80 Q40 52 66 80" fill="#334155"/><circle cx="40" cy="38" r="16" fill="#fed7aa"/><path d="M24 31 Q40 16 56 31" fill="#475569"/><path d="M31 45 Q40 42 49 45" fill="none" stroke="#334155" stroke-width="3.2"/><circle cx="34" cy="37" r="2.1" fill="#0f172a"/><circle cx="46" cy="37" r="2.1" fill="#0f172a"/></svg>`},
 {id:'elena',name:'Elena GM',flag:'🇺🇦',elo:2150,level:4,tag:'Gran Maestra',desc:'Gran Maestra internacional. Castiga cualquier debilidad.',quote:'Cada casilla débil en tu posición será mía.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2b1e16"/><path d="M14 80 Q40 54 66 80" fill="#1e293b"/><circle cx="40" cy="38" r="15" fill="#fde68a"/><polygon points="30,19 35,10 40,17 45,10 50,19" fill="#facc15"/><circle cx="34" cy="37" r="2" fill="#1e293b"/><circle cx="46" cy="37" r="2" fill="#1e293b"/></svg>`},
-{id:'omega',name:'Stock-Omega',flag:'⚡',elo:2500,level:5,tag:'Motor Maestro',desc:'Motor neuronal implacable. Nivel máximo del portal.',quote:'Tu derrota fue calculada hace 4 jugadas.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#140724"/><circle cx="40" cy="40" r="28" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="40" cy="40" r="21" fill="none" stroke="#00f0ff" stroke-width="2"/><polygon points="40,18 58,40 40,62 22,40" fill="#1e1b4b" stroke="#00f0ff" stroke-width="2"/><circle cx="40" cy="40" r="8" fill="#ec4899"/></svg>`}
+{id:'omega',name:'Stock-Omega',flag:'⚡',elo:5800,level:5,tag:'DIOS 5800',desc:'Motor supremo 5800 ELO. Caza mates en 3 jugadas con aperturas distintas cada partida.',quote:'5800 ELO activos. Cada partida será tu última.',avatar:`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#140724"/><circle cx="40" cy="40" r="28" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="40" cy="40" r="21" fill="none" stroke="#00f0ff" stroke-width="2"/><polygon points="40,18 58,40 40,62 22,40" fill="#1e1b4b" stroke="#00f0ff" stroke-width="2"/><circle cx="40" cy="40" r="8" fill="#ec4899"/></svg>`}
 ];
 const CHESS_THEMES={
 green:{n:'Verde Chess.com',l:'#eeeed2',d:'#769656',hl:'#f5f682',hd:'#baca44'},
@@ -2147,6 +2149,7 @@ neon:{n:'Púrpura Neón',l:'#e2e8f0',d:'#6d28d9',hl:'#67e8f9',hd:'#22d3ee'}
 const CHESS_OPENINGS={
 'e4 e5 Nf3 Nc6 Bb5':'Apertura Española (Ruy López)',
 'e4 e5 Nf3 Nc6 Bc4':'Apertura Italiana',
+'e4 e5 Qh5':'Ataque Rápido de Dama',
 'e4 c5':'Defensa Siciliana',
 'e4 e6':'Defensa Francesa',
 'e4 c6':'Defensa Caro-Kann',
@@ -2172,6 +2175,7 @@ constructor(st,hp,hs,bn){
 this.stageEl=st;this.hudPrimary=hp;this.hudSecondary=hs;this.bannerEl=bn;
 this.destroyed=false;this.animId=null;this.bot=CHESS_BOTS[2];this.themeKey='green';this.timeCtrl=600;this.colorPref='w';
 this.screen='dash';this.dashTab='bots';this.pCol='w';this.aiCol='b';this.cur={r:6,c:4};this.cd=0;this.hintMove=null;this.pendingPromo=null;this.snaps=[];
+this.omegaStyle=0;this._nodes=0;this._dl=Infinity;
 try{this.stats=JSON.parse(localStorage.getItem('nexus_chess_stats')||'{}');}catch{this.stats={};}
 if(!this.stats.w&&!this.stats.l&&!this.stats.d)this.stats={w:0,l:0,d:0,beaten:{}};
 if(!this.stats.beaten)this.stats.beaten={};
@@ -2310,7 +2314,7 @@ this.mainEl.innerHTML=`<div class="ch-dash">
 </div>
 <div class="ch-setup-grid">
 <div class="ch-panel">
-<h3><span>🤖 Selecciona un Bot Rival</span><span class="elo-badge">8 NIVELES</span></h3>
+<h3><span>🤖 Selecciona un Bot Rival</span><span class="elo-badge">HASTA 5800 ELO</span></h3>
 <div class="ch-bots-grid">${CHESS_BOTS.map(b=>`<button class="ch-bot-tile ${this.bot.id===b.id?'active':''}" data-bid="${b.id}">
 ${this.stats.beaten[b.id]?'<span class="ch-bot-crown">👑</span>':''}
 <div class="ch-bot-tile-av">${b.avatar}</div>
@@ -2386,6 +2390,7 @@ this._rst();
 }
 _rst(){
 this.bannerEl.classList.remove('visible');this.turn='w';this.over=false;this.ai=false;this.sel=null;this.leg=[];this.lm=null;this.hist=[];this.cw=[];this.cb=[];this.cas={wK:1,wQ:1,bK:1,bQ:1};this.ep=null;this.hintMove=null;this.pendingPromo=null;this.snaps=[];
+this.omegaStyle=(this.omegaStyle+1+Math.floor(Math.random()*5))%6;
 this.clk={w:this.timeCtrl,b:this.timeCtrl};this.cur={r:this.pCol==='w'?6:1,c:4};
 const bk=['R','N','B','Q','K','B','N','R'];this.b=Array.from({length:8},()=>Array(8).fill(null));
 for(let c=0;c<8;c++){this.b[0][c]={t:bk[c],c:'b'};this.b[1][c]={t:'P',c:'b'};this.b[6][c]={t:'P',c:'w'};this.b[7][c]={t:bk[c],c:'w'};}
@@ -2471,7 +2476,7 @@ this.promoEl.classList.add('open');
 _commitPlayerMove(m){
 this.hintMove=null;this._pushSnap();this._mv(m);this.sel=null;this.leg=[];
 this._draw();this._hist();this._caps();this._updEval();this._end();
-if(!this.over){this.turn=this.aiCol;this.ai=true;this._updClocks();this._hud();setTimeout(()=>{if(!this.destroyed&&!this.over&&this.screen==='game')this._runBot();},220);}
+if(!this.over){this.turn=this.aiCol;this.ai=true;this._updClocks();this._hud();setTimeout(()=>{if(!this.destroyed&&!this.over&&this.screen==='game')this._runBot();},180);}
 }
 _pushSnap(){this.snaps.push({b:this.b.map(r=>r.map(x=>x?{...x}:null)),cas:{...this.cas},ep:this.ep?{...this.ep}:null,lm:this.lm?{...this.lm}:null,hist:[...this.hist],cw:[...this.cw],cb:[...this.cb],turn:this.turn});if(this.snaps.length>40)this.snaps.shift();}
 _undo(){
@@ -2484,7 +2489,7 @@ _showHint(){
 if(this.over||this.ai||this.turn!==this.pCol)return;
 const mv=this._all(this.pCol,this.b,this.cas,this.ep);if(!mv.length)return;
 const maxW=this.pCol==='w';let best=maxW?-Infinity:Infinity,pick=mv[0];
-mv.forEach(m=>{const v=this._ab(this._sim(this.b,m),1,-Infinity,Infinity,!maxW);if((maxW&&v>best)||(!maxW&&v<best)){best=v;pick=m;}});
+this._dl=Infinity;mv.forEach(m=>{const v=this._ab(this._sim(this.b,m),1,-Infinity,Infinity,!maxW);if((maxW&&v>best)||(!maxW&&v<best)){best=v;pick=m;}});
 this.hintMove=pick;this._draw();
 }
 _mv(m){
@@ -2525,29 +2530,86 @@ _sim(b,m){const n=b.map(r=>r.slice()),p=n[m.sr][m.sc];n[m.dr][m.dc]=p;n[m.sr][m.
 _leg(r,c,b,cas,ep){const p=b[r][c];return p?this._ps(r,c,b,cas,ep,1).filter(m=>!this._chk(p.c,this._sim(b,m))):[];}
 _all(col,b,cas,ep){const a=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]?.c===col)a.push(...this._leg(r,c,b,cas,ep));return a;}
 _ev(b){
-const v={P:100,N:320,B:330,R:500,Q:900,K:20000};
-const cb=[[0,0,0,0,0,0,0,0],[5,10,10,-20,-20,10,10,5],[5,5,14,18,18,14,5,5],[0,8,18,28,28,18,8,0],[0,8,18,28,28,18,8,0],[5,5,14,18,18,14,5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]];
-let s=0;
+const v={P:100,N:325,B:340,R:505,Q:920,K:20000};
+const cb=[[0,0,0,0,0,0,0,0],[6,10,12,-18,-18,12,10,6],[6,6,16,22,22,16,6,6],[2,10,20,32,32,20,10,2],[2,10,20,32,32,20,10,2],[6,6,16,22,22,16,6,6],[6,10,12,-18,-18,12,10,6],[0,0,0,0,0,0,0,0]];
+let s=0,wk=null,bk=null;
 for(let r=0;r<8;r++)for(let c=0;c<8;c++){
 const p=b[r][c];if(!p)continue;
-const val=v[p.t]+(p.t!=='K'?cb[r][c]:0)+(p.t==='P'?(p.c==='b'?r*10:(7-r)*10):0);
+if(p.t==='K'){if(p.c==='w')wk={r,c};else bk={r,c};}
+const val=v[p.t]+(p.t!=='K'?cb[r][c]:0)+(p.t==='P'?(p.c==='b'?r*11:(7-r)*11):0);
 s+=p.c==='w'?val:-val;
 }
+if(wk&&!b[6]?.[5])s-=18;if(wk&&!b[6]?.[6])s-=14;
+if(bk&&!b[1]?.[5])s+=18;if(bk&&!b[1]?.[6])s+=14;
 return s;
 }
 _ab(b,d,al,be,maxW){
+if((++this._nodes&255)===0&&performance.now()>this._dl)throw'TO';
 if(!d)return this._ev(b);
 const col=maxW?'w':'b',mv=this._all(col,b,{},null);
-if(!mv.length)return this._chk(col,b)?(maxW?-50000-d:50000+d):0;
-mv.sort((a,x)=>(b[x.dr][x.dc]?1:0)-(b[a.dr][a.dc]?1:0));
+if(!mv.length)return this._chk(col,b)?(maxW?-50000-d*100:50000+d*100):0;
+const pv={P:1,N:3,B:3,R:5,Q:9,K:99};
+mv.sort((a,x)=>{
+const ca=b[a.dr][a.dc]?pv[b[a.dr][a.dc].t]*12-pv[b[a.sr][a.sc].t]:(a.promo?9:0);
+const cx=b[x.dr][x.dc]?pv[b[x.dr][x.dc].t]*12-pv[b[x.sr][x.sc].t]:(x.promo?9:0);
+return cx-ca;
+});
 if(maxW){let m=-Infinity;for(const x of mv){m=Math.max(m,this._ab(this._sim(b,x),d-1,al,be,0));al=Math.max(al,m);if(be<=al)break;}return m;}
 let m=Infinity;for(const x of mv){m=Math.min(m,this._ab(this._sim(b,x),d-1,al,be,1));be=Math.min(be,m);if(be<=al)break;}return m;
+}
+_omegaTrap(mv){
+if(this.hist.length>5)return null;
+const match=(sr,sc,dr,dc)=>mv.find(m=>m.sr===sr&&m.sc===sc&&m.dr===dr&&m.dc===dc);
+if(this.aiCol==='w'){
+if(this.hist.length===0){
+const w1=[[6,4,4,4],[6,3,4,3],[6,2,4,2],[7,6,5,5],[6,4,4,4],[7,1,5,2]][this.omegaStyle];
+return match(...w1)||null;
+}
+if(this.hist.length===2&&this.b[4][4]?.c==='w'&&this.b[3][4]?.c==='b'){
+const w2=[[7,3,3,7],[7,5,4,2],[7,6,5,5],[6,5,4,5],[7,3,5,5],[7,5,4,2]][this.omegaStyle];
+return match(...w2)||null;
+}
+}else{
+if(this.hist.length===1){
+const b1=[[1,4,3,4],[1,2,3,2],[1,3,3,3],[1,4,2,4],[0,1,2,2],[1,5,3,5]][this.omegaStyle];
+return match(...b1)||null;
+}
+if(this.hist.length===3){
+const b2=[[0,3,4,7],[0,5,3,2],[0,6,2,5],[0,3,3,0],[0,5,4,1],[0,1,2,2]][this.omegaStyle];
+return match(...b2)||null;
+}
+}
+return null;
 }
 _runBot(){
 const mv=this._all(this.aiCol,this.b,this.cas,this.ep);
 if(!mv.length){this.ai=false;this.turn=this.pCol;this._end();this._hud();return;}
 const lvl=this.bot.level,maxW=this.aiCol==='w';let ch=mv[Math.floor(Math.random()*mv.length)];
-if(lvl>=2){
+if(lvl===5){
+this._nodes=0;this._dl=Infinity;
+let scored=mv.map(m=>({m,v:this._ab(this._sim(this.b,m),1,-Infinity,Infinity,!maxW)}));
+scored.sort((a,x)=>maxW?(x.v-a.v):(a.v-x.v));
+ch=scored[0].m;let bestVal=scored[0].v;
+const deadline=performance.now()+420;
+for(let dp=3;dp<=4;dp++){
+if(Math.abs(bestVal)>40000)break;
+this._dl=deadline;
+try{
+const next=[];
+for(const item of scored){
+const v=this._ab(this._sim(this.b,item.m),dp-1,-Infinity,Infinity,!maxW);
+next.push({m:item.m,v});
+}
+next.sort((a,x)=>maxW?(x.v-a.v):(a.v-x.v));
+scored=next;ch=scored[0].m;bestVal=scored[0].v;
+}catch{break;}
+}
+if(Math.abs(bestVal)<140&&this.hist.length<=3){
+const trap=this._omegaTrap(mv);
+if(trap){const tv=scored.find(s=>s.m===trap);if(!tv||Math.abs(tv.v-bestVal)<90)ch=trap;}
+}
+}else if(lvl>=2){
+this._dl=Infinity;this._nodes=0;
 const dp=lvl===2?1:(lvl===3?2:3);let best=maxW?-Infinity:Infinity;
 mv.forEach(m=>{
 const v=this._ab(this._sim(this.b,m),dp-1,-Infinity,Infinity,!maxW)+(lvl===2?(Math.random()-.5)*65:0);
@@ -2557,7 +2619,7 @@ if((maxW&&v>best)||(!maxW&&v<best)){best=v;ch=m;}
 this._mv(ch);this.ai=false;this.turn=this.pCol;
 const qt=this.mainEl.querySelector('#c2Qt');
 if(qt){
-const lines=[`"${this.bot.quote}"`,'Interesante variante...','¡No bajes la guardia!','¡Buen movimiento!'];
+const lines=lvl===5?['5800 ELO: Mate calculado.','No hay escape para tu Rey.','Variante letal ejecutada.','Tu defensa acaba de colapsar.']:[`"${this.bot.quote}"`,'Interesante variante...','¡No bajes la guardia!','¡Buen movimiento!'];
 qt.textContent=this._chk(this.pCol,this.b)?'¡Jaque! Defiende a tu Rey.':lines[this.hist.length%lines.length];
 }
 this._draw();this._hist();this._caps();this._updEval();this._updClocks();
@@ -2565,7 +2627,7 @@ if(!this._all(this.pCol,this.b,this.cas,this.ep).length){
 this.over=true;this._snd('end');
 const mate=this._chk(this.pCol,this.b);
 this._recordRes(mate?'l':'d');
-this._ban(mate?'JAQUE MATE':'TABLAS',mate?`${this.bot.name} ganó la partida.`:'Empate por ahogado.');
+this._ban(mate?'JAQUE MATE':'TABLAS',mate?`${this.bot.name} (${this.bot.elo} ELO) ganó la partida.`:'Empate por ahogado.');
 }
 this._hud();
 }
