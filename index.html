@@ -64,6 +64,14 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 .rl-boost-gauge svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(135deg)}
 .rl-boost-num{font-size:1.58rem;font-weight:900;color:#fbbf24;text-shadow:0 0 12px rgba(251,191,36,.75);line-height:1;z-index:1;margin-top:-4px}
 .rl-boost-lbl{position:absolute;bottom:11px;font-size:.52rem;font-weight:800;letter-spacing:.12em;color:#fdba74;text-transform:uppercase}
+.rl-countdown{position:absolute;top:25%;left:50%;transform:translate(-50%,-50%);z-index:42;pointer-events:none;font-size:clamp(3.2rem,9vw,6.2rem);font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 0 28px rgba(0,240,255,.9),0 6px 22px rgba(0,0,0,.85);display:none;text-align:center;line-height:1}
+.rl-countdown.visible{display:block;animation:rlPop .42s ease-out}
+@keyframes rlPop{0%{transform:translate(-50%,-50%) scale(1.65);opacity:.15}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.rl-replay-badge{position:absolute;top:76px;left:50%;transform:translateX(-50%);z-index:38;padding:6px 15px;border-radius:999px;background:rgba(15,23,42,.9);border:1px solid rgba(239,68,68,.75);color:#fff;font-size:.82rem;font-weight:800;display:none;align-items:center;gap:9px;box-shadow:0 10px 25px rgba(0,0,0,.6);white-space:nowrap}
+.rl-replay-badge.visible{display:flex}
+.rl-replay-dot{width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 10px #ef4444;animation:rlBlink .9s infinite}
+@keyframes rlBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.rl-replay-skip{pointer-events:auto;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fde047;font-size:.72rem;font-weight:800;cursor:pointer}
 .game-banner{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);z-index:55;padding:20px 26px;border-radius:16px;background:rgba(11,15,25,.95);border:1px solid rgba(0,240,255,.45);text-align:center;box-shadow:0 24px 55px rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;gap:10px;min-width:250px}
 .game-banner.visible{display:flex}
 .game-banner h2{font-size:1.45rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -144,13 +152,13 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 .action-btn.pressed{transform:scale(.9);filter:brightness(1.35);border-color:#fff}
 .controls-hint-bar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);z-index:24;pointer-events:none;padding:3px 10px;border-radius:999px;background:rgba(11,15,25,.75);color:var(--muted);font-size:.66rem;white-space:nowrap}
 @media(max-width:960px){.chess2d-root{padding:58px 8px 138px;align-items:flex-start}.chess2d-layout{flex-direction:column}.chess2d-side{width:100%;max-width:455px}.chess-board-wrap{width:min(44vh,90vw,375px);height:min(44vh,90vw,375px)}}
-@media(max-width:720px){.t-btn span.hide-sm,.controls-hint-bar{display:none}.joystick-zone{width:100px;height:100px}.joystick-knob{width:38px;height:38px}.action-btn{width:50px;height:50px}.btn-primary-act{width:62px;height:62px}.rl-boost-gauge{right:14px;bottom:146px;width:76px;height:76px}.rl-boost-num{font-size:1.25rem}.rl-boost-lbl{bottom:8px;font-size:.46rem}.br-veh-btn{bottom:126px;right:12px;font-size:.74rem;padding:8px 12px}.gsnake-root,.ms-root{padding:54px 8px 130px;justify-content:flex-start}.gsnake-canvas{width:min(45vh,90vw,360px);height:calc(min(45vh,90vw,360px)*15/17)}.tetris-root{padding:56px 8px 134px;align-items:flex-start}.tetris-canvas{height:min(45vh,370px);width:calc(min(45vh,370px)/2)}.tetris-side{width:86px}}
+@media(max-width:720px){.t-btn span.hide-sm,.controls-hint-bar{display:none}.joystick-zone{width:100px;height:100px}.joystick-knob{width:38px;height:38px}.action-btn{width:50px;height:50px}.btn-primary-act{width:62px;height:62px}.rl-boost-gauge{right:14px;bottom:146px;width:76px;height:76px}.rl-boost-num{font-size:1.25rem}.rl-boost-lbl{bottom:8px;font-size:.46rem}.rl-replay-badge{top:72px;font-size:.72rem;padding:5px 11px}.br-veh-btn{bottom:126px;right:12px;font-size:.74rem;padding:8px 12px}.gsnake-root,.ms-root{padding:54px 8px 130px;justify-content:flex-start}.gsnake-canvas{width:min(45vh,90vw,360px);height:calc(min(45vh,90vw,360px)*15/17)}.tetris-root{padding:56px 8px 134px;align-items:flex-start}.tetris-canvas{height:min(45vh,370px);width:calc(min(45vh,370px)/2)}.tetris-side{width:86px}}
 </style>
 </head>
 <body>
 <header class="navbar"><div class="nav-inner"><div class="brand" id="logoBtn"><div class="brand-icon">N3</div><div><span class="brand-title">NEXUS 3D</span><span class="brand-sub">WebGL Arcade Hub</span></div></div><input type="text" id="searchInput" class="search-input" placeholder="Buscar juegos..." autocomplete="off" /><nav class="filter-pills" id="categoryFilters"><button class="filter-btn active" data-cat="Todos">Todos</button><button class="filter-btn" data-cat="Deportes">Deportes</button><button class="filter-btn" data-cat="Estrategia">Estrategia</button><button class="filter-btn" data-cat="Arcade">Arcade</button></nav></div></header>
 <main class="portal-container">
-<section class="hero-banner"><div><h1 class="hero-title">Tu plataforma gamer <span>3D &amp; Arcade</span> instantánea</h1><p class="hero-desc">Battle Royale 3D mundo abierto con salas (el anfitrión inicia la partida), casas, tiendas, torres gigantes, cofres con armas adentro, carros, helicópteros y aviones; Subway Runner 3D, Rocket League gigante con cámara Ball Cam, Ajedrez Chess.com, Buscaminas Pro, Snake 2D, Tetris Neon y Space Arena 3D.</p></div><div class="hero-stats"><div class="stat-chip"><div class="stat-val">34.2k</div><div class="stat-lbl">Jugadores</div></div><div class="stat-chip"><div class="stat-val">8</div><div class="stat-lbl">Juegos</div></div></div></section>
+<section class="hero-banner"><div><h1 class="hero-title">Tu plataforma gamer <span>3D &amp; Arcade</span> instantánea</h1><p class="hero-desc">Battle Royale 3D mundo abierto con salas (el anfitrión inicia la partida), casas, tiendas, torres gigantes, cofres con armas adentro, carros, helicópteros y aviones; Subway Runner 3D, Car Soccer 3D con Modo Solo y Online + repeticiones de goles, Ajedrez Chess.com, Buscaminas Pro, Snake 2D, Tetris Neon y Space Arena 3D.</p></div><div class="hero-stats"><div class="stat-chip"><div class="stat-val">34.2k</div><div class="stat-lbl">Jugadores</div></div><div class="stat-chip"><div class="stat-val">8</div><div class="stat-lbl">Juegos</div></div></div></section>
 <div class="section-head"><h2 class="section-title" id="sectionHeading">Catálogo Destacado</h2><span class="results-count" id="resultsCount">8 juegos</span></div>
 <section class="games-grid" id="gamesGrid"></section>
 </main>
@@ -178,7 +186,7 @@ document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<=280&
 const GAMES_CATALOG=[
 {id:'battle-royale',title:'Nexus Royale 3D',category:'Arcade',badge:'SALA 3D HD',players:'9.4k',bg:'linear-gradient(135deg,#1e1b4b,#0ea5e9)',icon:'🪂🚁',desc:'Battle Royale HD: todos inician sin armas; entra a casas, tiendas y torres gigantes para abrir cofres y armarte. Conduce carros, helicópteros y aviones.',labels:{accel:'Construir',jump:'Saltar',action:'Disparar'},hint:'WASD: Mover/Pilotar | E o F: Subir/Bajar vehículo | Espacio/Clic: Disparar | Shift: Muro/Bajar | Q: Saltar/Subir'},
 {id:'neon-runner',title:'Neon Runner 3D',category:'Arcade',badge:'3D PRO',players:'7.1k',bg:'linear-gradient(135deg,#0284c7,#7c3aed)',icon:'🛹🚆',desc:'Estilo Subway Surfers: 3 vías reales con trenes, rampas escalables, vagones en marcha, hoverboard protector, imán y monedas estrella.',labels:{accel:'Tabla',jump:'Saltar',action:'Deslizar'},hint:'A/D o Izq/Der: Carril | Espacio/W: Saltar | S/Enter: Rodar | Shift: Hoverboard'},
-{id:'car-soccer',title:'Car Soccer 3D',category:'Deportes',badge:'ROCKET PRO',players:'6.4k',bg:'linear-gradient(135deg,#0c4a6e,#ea580c)',icon:'🏎️⚽',desc:'Estadio gigante expandido estilo Rocket League al atardecer: cúpula con rascacielos, cámara Ball Cam inteligente que no atraviesa paredes, doble salto flip y bot atacante.',labels:{accel:'Acelerar',jump:'Saltar',action:'Nitro'},hint:'WASD/Flechas: Conducir (¡sube a las paredes!) | Espacio x2: Salto/Flip | E/F/Enter: Nitro | Shift: Acelerar'},
+{id:'car-soccer',title:'Car Soccer 3D',category:'Deportes',badge:'ONLINE + SOLO',players:'6.4k',bg:'linear-gradient(135deg,#0c4a6e,#ea580c)',icon:'🏎️⚽',desc:'Estadio gigante estilo Rocket League con Modo Solo y Modo Online (salas en vivo), repeticiones cinematográficas de goles, cuenta regresiva 3-2-1 y cámara anti-paredes.',labels:{accel:'Acelerar',jump:'Saltar',action:'Nitro'},hint:'WASD/Flechas: Conducir (¡sube a las paredes!) | Espacio x2: Salto/Flip | E/F/Enter: Nitro | Shift: Acelerar'},
 {id:'chess-2d',title:'Chess Arena 2D',category:'Estrategia',badge:'2D PRO',players:'4.1k',bg:'linear-gradient(135deg,#4d7c0f,#262421)',icon:'♔♟️',desc:'Ajedrez clásico estilo Chess.com con piezas Staunton SVG, coordenadas, 5 bots ilustrados (400–2400 ELO), enroque, al paso e historial.',labels:{accel:'Bots',jump:'Centro',action:'Elegir'},hint:'Clic/Toque en casillas o Joystick + Elegir | Shift: Cambiar Bot | Espacio: Centrar'},
 {id:'buscaminas',title:'Buscaminas Pro',category:'Estrategia',badge:'2D PRO',players:'2.9k',bg:'linear-gradient(135deg,#1e293b,#7f1d1d)',icon:'💣🚩',desc:'Campo minado clásico con casillas 3D biseladas, primer clic seguro, acorde rápido, banderas, 3 dificultades y récords por nivel.',labels:{accel:'Bandera',jump:'Modo',action:'Abrir'},hint:'Clic Izq/Acción: Abrir | Clic Der/Shift: Bandera | Joystick: Mover cursor'},
 {id:'google-snake',title:'Snake Pro 2D',category:'Arcade',badge:'2D GOOGLE',players:'3.9k',bg:'linear-gradient(135deg,#578a34,#aad751)',icon:'🐍🍎',desc:'La serpiente clásica estilo Google en 2D con movimiento fluido, ojos que siguen la manzana, lengua animada, cola afilada y partículas.',labels:{accel:'Color',jump:'Turbo',action:'Turbo'},hint:'WASD/Flechas/Joystick: Girar | Espacio/Botón: Turbo | Shift: Color'},
@@ -259,7 +267,8 @@ _ban(t,txt){document.getElementById('bannerTitle').textContent=t;document.getEle
 _loop(){let last=performance.now();const f=now=>{if(this.destroyed)return;this.animId=requestAnimationFrame(f);const dt=Math.min((now-last)/1000,.05);last=now;if(!this.first&&!this.over){this.t+=dt;this._hud();}const inp=controls.getState();if(this.cd>0)this.cd-=dt;if(this.cd<=0&&(Math.abs(inp.x)>.45||Math.abs(inp.y)>.45)){if(Math.abs(inp.x)>Math.abs(inp.y))this.cursor.c=Math.max(0,Math.min(this.cols-1,this.cursor.c+Math.sign(inp.x)));else this.cursor.r=Math.max(0,Math.min(this.rows-1,this.cursor.r-Math.sign(inp.y)));this.cd=.16;this._draw();}if(inp.justPressed.accel)this._flag(this.cursor.r,this.cursor.c);if(inp.justPressed.jump)this._togMode();if(inp.justPressed.action){if(this.flagMode)this._flag(this.cursor.r,this.cursor.c);else{this._rev(this.cursor.r,this.cursor.c);this._draw();this._hud();}}};this.animId=requestAnimationFrame(f);}
 destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);this.bannerEl.classList.remove('visible');if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);}
 }
-/* === FIN PARTE 1 DE 4 — PEGA/* === INICIO PARTE 2 DE 4 === */
+/* === FIN PARTE 1 DE 4 — PEGA LA PARTE 2 JUSTO DEBAJO === */
+ /* === INICIO PARTE 2 DE 4 === */
 /* 5. NEON RUNNER 3D */
 class NeonRunnerGame extends BaseGame3D{
 constructor(...a){super(...a);this.lanes=[-3.6,0,3.6];this.lane=1;this.prevL=1;this.tx=0;this.vy=0;this.py=0;this.gy=0;this.sl=0;this.rc=0;this.spd=24;this.sc=0;this.cn=0;this.mult=1;this.hb=2;this.hbt=0;this.mgt=0;this.mlt=0;this.inv=0;this.over=false;this.lcd=0;this.st=.35;this.trains=[];this.bars=[];this.coins=[];this.pus=[];this.parts=[];this.tCh=[];this.cCh=[];this.gant=[];this._scene();this._hud();this.startLoop();}
@@ -326,22 +335,143 @@ this.camera.position.x=MU.lerp(this.camera.position.x,this.pl.position.x*.55,1-M
 }
 }
 
-/* 6. CAR SOCCER 3D — ESTADIO ROCKET LEAGUE PRO (CAMPO EXPANDIDO + CÁMARA ANTI-PAREDES) */
+/* 6. CAR SOCCER 3D — ONLINE + SOLO + REPETICIÓN REALISTA + CUENTA REGRESIVA 3-2-1 */
 class CarSoccerGame extends BaseGame3D{
 constructor(...a){
 super(...a);
 this.fw=140;this.fl=204;this.R=14;this.wh=38;this.gw=26;this.gh=10.5;this.gd=12;
-this.sb=0;this.sr=0;this.mt=180;this.ot=false;this.ko=1.6;this.gc=0;this.over=false;
+this.inLobby=true;this.mode='solo';this.role='blue';this.roomId=null;this.isHost=false;this.hasPeer=false;
+this.pid='RL_'+Math.random().toString(36).slice(2,7);this.nick='Piloto_'+Math.floor(10+Math.random()*89);this.rivalNick='Bot Naranja';
+this.sb=0;this.sr=0;this.mt=180;this.ot=false;this.ko=3.5;this.gc=0;this.over=false;
+this.phase='lobby';this.matchClock=0;this.rec=[];this.repFrames=[];this.repTime=0;this.goalTime=0;this.repPost=0;this.repBoomDone=false;this.repSkipReq=false;
+this.goalTeam='blue';this.goalSpeed=0;this.lastTouchTeam='blue';this.lastTouchName='Tú';this._lastCd=null;this._netT=0;this.remoteCar=null;
 this.pads=[];this.parts=[];this.camDir=new V3(0,0,-1);
+this.rooms=new Map([['RL-104',{code:'RL-104',host:'RocketMX',players:1,real:false}],['RL-777',{code:'RL-777',host:'AeroFlip',players:1,real:false}]]);
+this.bc=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('nexus_carsoccer_v1'):null;
 this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.08;
-this._mkBoostGauge();this._scene();this._rst();this._hud();this.startLoop();
+this._mkUI();this._setupNet();this._scene();this._buildLobby();this._hud();this.startLoop();
 }
-_mkBoostGauge(){
-this.boostEl=document.createElement('div');this.boostEl.className='rl-boost-gauge';
+_mkUI(){
+this.boostEl=document.createElement('div');this.boostEl.className='rl-boost-gauge';this.boostEl.style.display='none';
 this.boostEl.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="9" stroke-dasharray="198 264" stroke-linecap="round"/><circle id="rlBoostArc" cx="50" cy="50" r="42" fill="none" stroke="#f59e0b" stroke-width="9" stroke-dasharray="0 264" stroke-linecap="round"/></svg><div class="rl-boost-num" id="rlBoostNum">63</div><div class="rl-boost-lbl">TURBO</div>`;
 this.stageEl.appendChild(this.boostEl);
-this.boostArc=this.boostEl.querySelector('#rlBoostArc');
-this.boostNum=this.boostEl.querySelector('#rlBoostNum');
+this.boostArc=this.boostEl.querySelector('#rlBoostArc');this.boostNum=this.boostEl.querySelector('#rlBoostNum');
+this.cdEl=document.createElement('div');this.cdEl.className='rl-countdown';this.stageEl.appendChild(this.cdEl);
+this.repEl=document.createElement('div');this.repEl.className='rl-replay-badge';
+this.repEl.innerHTML=`<span class="rl-replay-dot"></span><span id="rlRepTxt">REPETICIÓN</span><button class="rl-replay-skip" id="rlRepSkip" type="button">Saltar ⏭</button>`;
+this.stageEl.appendChild(this.repEl);
+this.repTxt=this.repEl.querySelector('#rlRepTxt');
+this.repEl.querySelector('#rlRepSkip').onclick=e=>{e.stopPropagation();if(this.phase==='replay')this.repSkipReq=true;};
+}
+_setupNet(){
+if(!this.bc)return;
+this.bc.onmessage=e=>{
+const d=e.data;if(!d||d.s===this.pid)return;
+if(d.t==='ad'){this.rooms.set(d.r.code,{...d.r,real:true});if(this.inLobby)this._renderRooms();}
+else if(d.t==='join'&&this.isHost&&d.c===this.roomId){
+this.hasPeer=true;this.rivalNick=d.nick||'Rival';
+this._ad();this._syncR();
+const w=this.lobbyEl?.querySelector('#rlWait');
+if(w)w.innerHTML=`<b style="color:#10b981">✅ ¡${this.rivalNick} conectado!</b> Pulsa <b>"¡Iniciar Partido!"</b> para jugar 1v1 en vivo.`;
+if(!this.inLobby)this.bc.postMessage({t:'start',c:this.roomId,s:this.pid,host:this.nick});
+}
+else if(d.t==='rsync'&&!this.isHost&&d.c===this.roomId&&this.inLobby){
+const w=this.lobbyEl?.querySelector('#rlWait');
+if(w)w.textContent=`⏳ Conectado con ${d.host}. Esperando a que inicie el partido...`;
+}
+else if(d.t==='start'&&!this.isHost&&d.c===this.roomId&&this.inLobby){
+this.rivalNick=d.host||'Anfitrión';this.hasPeer=true;this._startMatch('online','orange');
+}
+else if(d.t==='car'&&this.isHost&&this.hasPeer&&d.c===this.roomId&&!this.inLobby){
+this.remoteCar=d;
+}
+else if(d.t==='state'&&!this.isHost&&this.hasPeer&&d.c===this.roomId&&!this.inLobby){
+this.sb=d.sb;this.sr=d.sr;this.mt=d.mt;this.ot=d.ot;this.ko=d.ko;
+this.pCar.pos.set(d.px,d.py,d.pz);this.pCar.vel.set(d.pvx,d.pvy,d.pvz);
+this.pCar.forward.set(d.pfx,d.pfy,d.pfz);this.pCar.up.set(d.pux,d.puy,d.puz);
+this.pCar.body.rotation.x=d.pflipX;this.pCar.body.rotation.z=d.pflipZ;this.pCar.flame.visible=!!d.pfl;
+this._sync(this.pCar);
+this.ball.position.set(d.bx,d.by,d.bz);this.bv.set(d.bvx,d.bvy,d.bvz);
+this.ball.rotation.set(d.brx,d.bry,d.brz);
+if(d.phase==='goal_celeb'&&this.phase==='play'){
+this._triggerGoal(d.goalTeam,d.goalSpeed,d.scorer||'Rival',false);
+}else if(d.phase==='play'&&this.phase==='replay'){
+this._rst(false);
+}
+}
+else if(d.t==='over'&&!this.isHost&&this.hasPeer&&d.c===this.roomId&&!this.inLobby){
+this.sb=d.sb;this.sr=d.sr;this.over=true;
+const win=this.sr>this.sb;
+this.showBanner(win?'¡VICTORIA NARANJA!':'DERROTA',`Final: Azul ${this.sb} - ${this.sr} Naranja`);
+}
+};
+}
+_ad(){if(this.bc&&this.isHost&&this.roomId)this.bc.postMessage({t:'ad',s:this.pid,r:{code:this.roomId,host:this.nick,players:this.hasPeer?2:1}});}
+_syncR(){if(this.bc&&this.isHost&&this.roomId)this.bc.postMessage({t:'rsync',c:this.roomId,s:this.pid,host:this.nick});}
+_buildLobby(){
+this.lobbyEl=document.createElement('div');this.lobbyEl.className='br-lobby';
+this.lobbyEl.innerHTML=`<div class="br-box">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="font-size:1.25rem;color:#38bdf8">CAR SOCCER 3D — ESTADIO XL</h2><span class="elo-badge" style="background:rgba(249,115,22,.22);color:#fdba74">SOLO &amp; ONLINE</span></div>
+<div class="br-row"><input class="br-inp" id="rlNick" value="${this.nick}" maxlength="14" placeholder="Tu apodo"/><button class="br-btn gold" id="rlSoloBtn" style="flex:1">🎮 JUGAR MODO SOLO (vs Bot)</button></div>
+<div style="border-top:1px solid rgba(255,255,255,.1);padding-top:9px;display:flex;flex-direction:column;gap:8px" id="rlOnlineSec">
+<div style="font-size:.8rem;font-weight:800;color:#00f0ff">🌐 MODO ONLINE (1v1 en Vivo Multi-Pestaña o Salas)</div>
+<div class="br-row"><button class="br-btn" id="rlCreate">+ Crear Sala Online</button><input class="br-inp" id="rlCode" placeholder="Código (ej. RL-104)"/><button class="br-btn sec" id="rlJoin">Unirse</button></div>
+<div class="br-rooms" id="rlRooms"></div>
+<button class="br-btn sec" id="rlQuick">⚡ Partida Rápida Online</button>
+</div>
+<div id="rlRoomBox" style="display:none;background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.35);border-radius:11px;padding:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px"><span>Sala <b id="rlMyCode" style="color:#00f0ff"></b></span><div style="display:flex;gap:7px"><button class="br-btn sec" id="rlLeave">Salir</button><button class="br-btn gold" id="rlGo">¡Iniciar Partido!</button></div></div>
+<div id="rlWait" style="font-size:.77rem;color:#cbd5e1"></div>
+</div></div>`;
+this.stageEl.appendChild(this.lobbyEl);this._renderRooms();
+this.lobbyEl.querySelector('#rlNick').oninput=e=>{this.nick=e.target.value.trim()||'Piloto';};
+this.lobbyEl.querySelector('#rlSoloBtn').onclick=()=>{this.rivalNick='Bot Naranja';this.hasPeer=false;this._startMatch('solo','blue');};
+this.lobbyEl.querySelector('#rlCreate').onclick=()=>{
+this.isHost=true;this.hasPeer=false;this.roomId='RL-'+Math.floor(100+Math.random()*899);
+this.rooms.set(this.roomId,{code:this.roomId,host:this.nick,players:1,real:true});
+this.lobbyEl.querySelector('#rlOnlineSec').style.display='none';this.lobbyEl.querySelector('#rlSoloBtn').style.display='none';
+this.lobbyEl.querySelector('#rlRoomBox').style.display='block';this.lobbyEl.querySelector('#rlGo').style.display='inline-block';
+this.lobbyEl.querySelector('#rlMyCode').textContent=this.roomId;
+this.lobbyEl.querySelector('#rlWait').textContent='Abre otra pestaña y únete con este código para jugar 1v1 en vivo (o pulsa "¡Iniciar Partido!" para jugar vs Rival IA).';
+this._ad();if(this._adInt)clearInterval(this._adInt);
+this._adInt=setInterval(()=>{if(!this.destroyed&&this.inLobby&&this.isHost){this._ad();this._syncR();}},1000);
+};
+this.lobbyEl.querySelector('#rlJoin').onclick=()=>{const c=this.lobbyEl.querySelector('#rlCode').value.trim().toUpperCase();if(c)this._joinRoom(c);};
+this.lobbyEl.querySelector('#rlGo').onclick=()=>{
+if(!this.isHost)return;
+if(this.bc&&this.hasPeer){this.bc.postMessage({t:'start',c:this.roomId,s:this.pid,host:this.nick});setTimeout(()=>this.bc?.postMessage({t:'start',c:this.roomId,s:this.pid,host:this.nick}),120);}
+if(!this.hasPeer)this.rivalNick='OnlineBot_Pro';
+this._startMatch('online','blue');
+};
+this.lobbyEl.querySelector('#rlLeave').onclick=()=>this._leaveLobbyRoom();
+this.lobbyEl.querySelector('#rlQuick').onclick=()=>{this.roomId='RL-Q'+Math.floor(10+Math.random()*89);this.isHost=true;this.hasPeer=false;this.rivalNick='TurboMX_99';this._startMatch('online','blue');};
+}
+_leaveLobbyRoom(){
+if(this._adInt){clearInterval(this._adInt);this._adInt=null;}if(this._jnInt){clearInterval(this._jnInt);this._jnInt=null;}if(this._demoT){clearTimeout(this._demoT);this._demoT=null;}
+this.roomId=null;this.isHost=false;this.hasPeer=false;
+this.lobbyEl.querySelector('#rlOnlineSec').style.display='flex';this.lobbyEl.querySelector('#rlSoloBtn').style.display='inline-block';
+this.lobbyEl.querySelector('#rlRoomBox').style.display='none';
+}
+_renderRooms(){
+const l=this.lobbyEl?.querySelector('#rlRooms');if(!l)return;
+l.innerHTML=Array.from(this.rooms.values()).map(r=>`<div class="br-room-item"><span><b style="color:#00f0ff">${r.code}</b> · ${r.host} (${r.players}/2) ${r.real?'<b style="color:#10b981">[EN VIVO]</b>':'<b style="color:#facc15">[SALA]</b>'}</span><button class="br-btn" style="padding:4px 10px;font-size:.73rem" data-c="${r.code}">Unirse</button></div>`).join('');
+l.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>this._joinRoom(b.dataset.c));
+}
+_joinRoom(c){
+this.roomId=c;this.isHost=false;this.hasPeer=false;const rm=this.rooms.get(c);
+this.lobbyEl.querySelector('#rlOnlineSec').style.display='none';this.lobbyEl.querySelector('#rlSoloBtn').style.display='none';
+this.lobbyEl.querySelector('#rlRoomBox').style.display='block';this.lobbyEl.querySelector('#rlGo').style.display='none';
+this.lobbyEl.querySelector('#rlMyCode').textContent=c;
+this.lobbyEl.querySelector('#rlWait').textContent=`⏳ Conectando con sala ${c}... Esperando al anfitrión.`;
+const sj=()=>{if(this.bc&&this.inLobby&&!this.isHost)this.bc.postMessage({t:'join',c,nick:this.nick,s:this.pid});};
+sj();if(this._jnInt)clearInterval(this._jnInt);this._jnInt=setInterval(()=>{if(!this.destroyed&&this.inLobby&&!this.isHost)sj();else clearInterval(this._jnInt);},900);
+if(rm&&rm.real===false)this._demoT=setTimeout(()=>{if(!this.destroyed&&this.inLobby&&this.roomId===c){this.isHost=true;this.hasPeer=false;this.rivalNick=rm.host;this._startMatch('online','blue');}},1500);
+}
+_startMatch(mode,role){
+this.mode=mode;this.role=role;this.inLobby=false;
+if(this._adInt){clearInterval(this._adInt);this._adInt=null;}if(this._jnInt){clearInterval(this._jnInt);this._jnInt=null;}if(this._demoT){clearTimeout(this._demoT);this._demoT=null;}
+if(this.lobbyEl?.parentNode)this.lobbyEl.parentNode.removeChild(this.lobbyEl);
+this.boostEl.style.display='grid';this.sb=0;this.sr=0;this.mt=180;this.ot=false;this.over=false;this._rst(false);this._hud();
 }
 _turf(){
 const c=document.createElement('canvas');c.width=1024;c.height=2048;const x=c.getContext('2d'),sh=c.height/18;
@@ -354,8 +484,7 @@ for(let gx=c.width*.24;gx<=c.width*.76;gx+=32){x.beginPath();x.moveTo(gx,y0);x.l
 for(let gy=y0;gy<=y0+h;gy+=32){x.beginPath();x.moveTo(c.width*.24,gy);x.lineTo(c.width*.76,gy);x.stroke();}
 x.strokeStyle=col;x.lineWidth=8;x.strokeRect(c.width*.24,y0,c.width*.52,h);
 };
-drawBox(24,250,'rgba(249,115,22,0.85)');
-drawBox(c.height-274,250,'rgba(56,189,248,0.85)');
+drawBox(24,250,'rgba(249,115,22,0.85)');drawBox(c.height-274,250,'rgba(56,189,248,0.85)');
 x.strokeStyle='rgba(249,115,22,0.72)';x.lineWidth=10;x.strokeRect(24,24,c.width-48,c.height/2-24);
 x.strokeStyle='rgba(56,189,248,0.72)';x.lineWidth=10;x.strokeRect(24,c.height/2,c.width-48,c.height/2-24);
 x.strokeStyle='rgba(255,255,255,0.78)';x.lineWidth=8;
@@ -391,50 +520,36 @@ this.mk(new T.SphereGeometry(20,16,16),new MB({color:0xfef08a}),210,92,-250);
 this.mk(new T.SphereGeometry(36,16,16),new MB({color:0xf59e0b,transparent:true,opacity:.22}),210,92,-250);
 const bl=new T.PointLight(0x38bdf8,1.25,115);bl.position.set(0,22,this.fl/2-8);this.scene.add(bl);
 const ol=new T.PointLight(0xf97316,1.25,115);ol.position.set(0,22,-this.fl/2+8);this.scene.add(ol);
-
 this.mk(new T.PlaneGeometry(660,660),new MS({color:0x111827,roughness:.9}),0,-.3,0).rotation.x=-Math.PI/2;
 const bMat=new MS({map:this._bldTex(),roughness:.55});
 [[-128,-160,28,108,28],[-168,-52,30,132,30],[-140,88,26,90,26],[128,-166,32,124,30],[168,-26,28,98,28],[140,104,30,110,28],[-60,-198,34,118,30],[62,-202,30,138,28],[-52,198,30,96,28],[58,198,32,106,30]].forEach(([bx,bz,w,h,d])=>this.mk(new BX(w,h,d),bMat,bx,h/2-2,bz));
-
 const stM=new MS({color:0x1e293b,roughness:.85}),crM=new MB({color:0x94a3b8});
 [-1,1].forEach(sx=>{
-for(let tier=0;tier<3;tier++){
-const xPos=sx*(this.fw/2+11+tier*7.5),yPos=4+tier*6.5;
-this.mk(new BX(7.2,3.5,this.fl+26),stM,xPos,yPos,0);
-this.mk(new BX(2,1.2,this.fl+22),crM,xPos-sx*2,yPos+2.2,0);
-}
+for(let tier=0;tier<3;tier++){const xPos=sx*(this.fw/2+11+tier*7.5),yPos=4+tier*6.5;this.mk(new BX(7.2,3.5,this.fl+26),stM,xPos,yPos,0);this.mk(new BX(2,1.2,this.fl+22),crM,xPos-sx*2,yPos+2.2,0);}
 this.mk(new BX(.5,.5,this.fl+12),new MB({color:sx<0?0x38bdf8:0xf97316}),sx*(this.fw/2+4.5),14,0);
 });
 [-1,1].forEach(sz=>{for(let tier=0;tier<2;tier++)this.mk(new BX(this.fw+34,4,8),stM,0,7+tier*7,sz*(this.fl/2+18+tier*8));});
-
 const archM=new MS({color:0x334155,metalness:.7,roughness:.35});
 for(let z=-86;z<=86;z+=43){
 const arch=this.mk(new T.TorusGeometry(82,1.25,8,32,Math.PI),archM,0,22,z);arch.scale.set(1.02,.52,1);
 for(let a=.26;a<=Math.PI-.26;a+=.24)this.mk(new BX(1.3,.9,.9),new MB({color:0xfef9c3}),Math.cos(a)*83,22+Math.sin(a)*42.5,z);
 }
 const pCols=[0xef4444,0xfacc15,0x38bdf8,0x10b981,0xf97316];
-for(let i=-12;i<=12;i++){
-const px=i*5.8,py=58-Math.abs(i)*.55;
-this.mk(new BX(1.2,1.7,.12),new MB({color:pCols[Math.abs(i)%5]}),px,py,-43);
-this.mk(new BX(1.2,1.7,.12),new MB({color:pCols[(Math.abs(i)+2)%5]}),px,py,43);
-}
-
+for(let i=-12;i<=12;i++){const px=i*5.8,py=58-Math.abs(i)*.55;this.mk(new BX(1.2,1.7,.12),new MB({color:pCols[Math.abs(i)%5]}),px,py,-43);this.mk(new BX(1.2,1.7,.12),new MB({color:pCols[(Math.abs(i)+2)%5]}),px,py,43);}
 const fl=this.mk(new T.PlaneGeometry(this.fw,this.fl),new MS({map:this._turf(),roughness:.78}));
 fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;
 this._walls();this._goal(-1,0xf97316);this._goal(1,0x0ea5e9);
-
 [[-this.fw/2+8,-this.fl/2+11],[this.fw/2-8,-this.fl/2+11],[-this.fw/2+3,0],[this.fw/2-3,0],[-this.fw/2+8,this.fl/2-11],[this.fw/2-8,this.fl/2-11]].forEach(([x,z])=>this._pad(x,z,1));
 [[-28,-48],[28,-48],[0,-58],[-40,0],[40,0],[0,-26],[0,26],[-28,48],[28,48],[0,58],[-18,-76],[18,-76],[-18,76],[18,76]].forEach(([x,z])=>this._pad(x,z,0));
-
 this.br=2.7;this.ball=new T.Group();
 this.mk(new T.IcosahedronGeometry(this.br,2),new MS({color:0xe2e8f0,roughness:.24,metalness:.55}),0,0,0,this.ball).castShadow=true;
 this.mk(new T.IcosahedronGeometry(this.br*1.014,1),new MB({color:0x38bdf8,wireframe:true}),0,0,0,this.ball);
 this.scene.add(this.ball);this.bv=new V3();
 this.bsr=this.mk(new T.RingGeometry(2.2,2.85,32),new MB({color:0xffffff,side:T.DoubleSide,transparent:true,opacity:.48}),0,.06,0);this.bsr.rotation.x=-Math.PI/2;
-
 this.pCar=this._car(0xf8fafc,0x0284c7,0x38bdf8,0x10b981);
 this.aCar=this._car(0xf97316,0x9a3412,0xfb923c,0xfacc15);
 this.scene.add(this.pCar.mesh,this.aCar.mesh);
+this._rst(true);
 }
 _walls(){
 const hw=this.fw/2,hl=this.fl/2,R=this.R,ix=hw-R,iz=hl-R,rM=new MS({color:0x1b4332,roughness:.52,side:T.DoubleSide}),gM=new MS({color:0x93c5fd,emissive:0x0284c7,emissiveIntensity:.1,transparent:true,opacity:.13,roughness:.08,side:T.DoubleSide,depthWrite:false});
@@ -484,11 +599,14 @@ const wheels=[];
 const fl=new T.Group();[-.52,.52].forEach(fx=>this.mk(new T.ConeGeometry(.28,2.1,8),new MB({color:0xf97316,transparent:true,opacity:.9}),fx,.66,3.25,fl).rotation.x=Math.PI/2);fl.visible=false;body.add(fl);
 return{mesh:root,body,flame:fl,wheels,pos:new V3(),vel:new V3(),forward:new V3(0,0,-1),up:new V3(0,1,0),grounded:true,boost:63,canFlip:true,flipT:0,flipPitch:0,flipRoll:0};
 }
-_rst(){
-this.ko=1.6;this.ball.position.set(0,10,0);this.bv.set(0,0,0);
-this.pCar.pos.set(0,0,62);this.pCar.vel.set(0,0,0);this.pCar.forward.set(0,0,-1);this.pCar.up.set(0,1,0);this.pCar.grounded=true;this.pCar.boost=63;this.pCar.canFlip=true;this.pCar.flipT=0;this.pCar.body.rotation.set(0,0,0);
-this.aCar.pos.set(0,0,-62);this.aCar.vel.set(0,0,0);this.aCar.forward.set(0,0,1);this.aCar.up.set(0,1,0);this.aCar.grounded=true;this.aCar.boost=63;this.aCar.canFlip=true;this.aCar.flipT=0;this.aCar.body.rotation.set(0,0,0);
-this.camDir.set(0,0,-1);this._sync(this.pCar);this._sync(this.aCar);
+_rst(quiet=false){
+this.ko=3.5;this._lastCd=null;this.phase=this.inLobby?'lobby':'play';this.rec=[];this.repFrames=[];this.repBoomDone=false;this.repSkipReq=false;
+this.repEl.classList.remove('visible');if(quiet)this.cdEl.classList.remove('visible');
+this.ball.position.set(0,this.br,0);this.bv.set(0,0,0);this.ball.rotation.set(0,0,0);
+this.pCar.pos.set(0,0,62);this.pCar.vel.set(0,0,0);this.pCar.forward.set(0,0,-1);this.pCar.up.set(0,1,0);this.pCar.grounded=true;this.pCar.boost=63;this.pCar.canFlip=true;this.pCar.flipT=0;this.pCar.body.rotation.set(0,0,0);this.pCar.flame.visible=false;
+this.aCar.pos.set(0,0,-62);this.aCar.vel.set(0,0,0);this.aCar.forward.set(0,0,1);this.aCar.up.set(0,1,0);this.aCar.grounded=true;this.aCar.boost=63;this.aCar.canFlip=true;this.aCar.flipT=0;this.aCar.body.rotation.set(0,0,0);this.aCar.flame.visible=false;
+this.camDir.set(0,0,this.role==='orange'?1:-1);this._sync(this.pCar);this._sync(this.aCar);
+this.pads.forEach(pd=>{pd.cd=0;pd.orb.visible=true;});
 }
 _sync(car){
 car.mesh.position.copy(car.pos);
@@ -506,20 +624,11 @@ return s<=maxS;
 _clampCam(pt,mg=2.6){
 const hw=this.fw/2,hl=this.fl/2,R=this.R,ix=hw-R,iz=hl-R;
 const inGoal=Math.abs(pt.x)<this.gw/2-mg&&pt.y<this.gh-mg&&Math.abs(pt.z)>iz;
-if(inGoal){
-pt.y=MU.clamp(pt.y,1.35,this.gh-mg);
-pt.z=MU.clamp(pt.z,-(hl+this.gd-mg),hl+this.gd-mg);
-pt.x=MU.clamp(pt.x,-(this.gw/2-mg),this.gw/2-mg);
-return pt;
-}
+if(inGoal){pt.y=MU.clamp(pt.y,1.35,this.gh-mg);pt.z=MU.clamp(pt.z,-(hl+this.gd-mg),hl+this.gd-mg);pt.x=MU.clamp(pt.x,-(this.gw/2-mg),this.gw/2-mg);return pt;}
 pt.y=MU.clamp(pt.y,1.35,this.wh-mg);
 const dx=Math.max(0,Math.abs(pt.x)-ix),dz=Math.max(0,Math.abs(pt.z)-iz),s=Math.hypot(dx,dz);
 const maxS=pt.y<R?Math.max(0,Math.sqrt(Math.max(0,R*R-(R-pt.y)*(R-pt.y)))-mg):R-mg;
-if(s>maxS&&s>1e-4){
-const dirX=Math.sign(pt.x)*dx/s,dirZ=Math.sign(pt.z)*dz/s;
-pt.x=Math.sign(pt.x)*Math.min(Math.abs(pt.x),ix)+dirX*maxS;
-pt.z=Math.sign(pt.z)*Math.min(Math.abs(pt.z),iz)+dirZ*maxS;
-}
+if(s>maxS&&s>1e-4){const dirX=Math.sign(pt.x)*dx/s,dirZ=Math.sign(pt.z)*dz/s;pt.x=Math.sign(pt.x)*Math.min(Math.abs(pt.x),ix)+dirX*maxS;pt.z=Math.sign(pt.z)*Math.min(Math.abs(pt.z),iz)+dirZ*maxS;}
 return pt;
 }
 _constrain(car,dt){
@@ -556,13 +665,9 @@ car.vel.y-=26*dt;
 if(Math.abs(str)>.05)car.forward.applyAxisAngle(car.up,-str*2.1*dt).normalize();
 if(bst)car.vel.addScaledVector(car.forward,46*dt);
 if(jmp&&car.canFlip){
-car.canFlip=false;car.flipT=.36;
-const fDir=jy<-.2?-1:1;
-car.flipPitch=Math.abs(str)>.55?0:fDir;
-car.flipRoll=Math.abs(str)>.55?-Math.sign(str):0;
-car.vel.addScaledVector(car.forward,fDir*22);
-if(Math.abs(str)>.35)car.vel.addScaledVector(right,Math.sign(str)*16);
-car.vel.y=Math.max(car.vel.y,5.5);
+car.canFlip=false;car.flipT=.36;const fDir=jy<-.2?-1:1;
+car.flipPitch=Math.abs(str)>.55?0:fDir;car.flipRoll=Math.abs(str)>.55?-Math.sign(str):0;
+car.vel.addScaledVector(car.forward,fDir*22);if(Math.abs(str)>.35)car.vel.addScaledVector(right,Math.sign(str)*16);car.vel.y=Math.max(car.vel.y,5.5);
 }
 }
 if(car.flipT>0){car.flipT=Math.max(0,car.flipT-dt);const prog=1-(car.flipT/.36);car.body.rotation.x=car.flipPitch*prog*Math.PI*2;car.body.rotation.z=car.flipRoll*prog*Math.PI*2;}
@@ -570,125 +675,213 @@ else{car.body.rotation.x=0;car.body.rotation.z=0;}
 car.pos.addScaledVector(car.vel,dt);this._constrain(car,dt);this._sync(car);
 const spd=car.vel.dot(car.forward);car.wheels.forEach(w=>w.rotation.x-=spd*dt*1.3);
 }
-_gboom(pos,col){for(let i=0;i<42;i++)this.parts.push({mesh:this.mk(new T.OctahedronGeometry(.5,0),new MB({color:col}),pos.x,pos.y,pos.z),vel:new V3((Math.random()-.5)*2,Math.random()*1.5,(Math.random()-.5)*2).normalize().multiplyScalar(18+Math.random()*28),life:1.2});}
+_gboom(pos,col){for(let i=0;i<44;i++)this.parts.push({mesh:this.mk(new T.OctahedronGeometry(.55,0),new MB({color:col}),pos.x,pos.y,pos.z),vel:new V3((Math.random()-.5)*2,Math.random()*1.6,(Math.random()-.5)*2).normalize().multiplyScalar(18+Math.random()*30),life:1.25});}
+_snap(){
+this.rec.push({
+t:this.matchClock,
+bx:this.ball.position.x,by:this.ball.position.y,bz:this.ball.position.z,brx:this.ball.rotation.x,bry:this.ball.rotation.y,brz:this.ball.rotation.z,
+px:this.pCar.pos.x,py:this.pCar.pos.y,pz:this.pCar.pos.z,pqx:this.pCar.mesh.quaternion.x,pqy:this.pCar.mesh.quaternion.y,pqz:this.pCar.mesh.quaternion.z,pqw:this.pCar.mesh.quaternion.w,pfx:this.pCar.body.rotation.x,pfz:this.pCar.body.rotation.z,pfl:this.pCar.flame.visible?1:0,
+ax:this.aCar.pos.x,ay:this.aCar.pos.y,az:this.aCar.pos.z,aqx:this.aCar.mesh.quaternion.x,aqy:this.aCar.mesh.quaternion.y,aqz:this.aCar.mesh.quaternion.z,aqw:this.aCar.mesh.quaternion.w,afx:this.aCar.body.rotation.x,afz:this.aCar.body.rotation.z,afl:this.aCar.flame.visible?1:0
+});
+while(this.rec.length>2&&this.matchClock-this.rec[0].t>4.2)this.rec.shift();
+}
+_triggerGoal(team,spd,scorer,addScore=true){
+if(addScore){if(team==='blue')this.sb++;else this.sr++;}
+this.goalTeam=team;this.goalSpeed=spd;this.phase='goal_celeb';this.gc=1.45;this.repPost=.42;this.goalTime=this.matchClock;
+this.bv.multiplyScalar(.28);this._gboom(this.ball.position,team==='blue'?0x38bdf8:0xf97316);
+this.cdEl.style.fontSize='clamp(2.1rem,6vw,4.1rem)';
+this.cdEl.innerHTML=`¡GOLAZO ${team==='blue'?'AZUL':'NARANJA'}!<div style="font-size:.38em;color:#fde047;margin-top:6px">⚡ ${spd} km/h · ${scorer}</div>`;
+this.cdEl.style.color=team==='blue'?'#38bdf8':'#fb923c';
+this.cdEl.classList.remove('visible');void this.cdEl.offsetWidth;this.cdEl.classList.add('visible');
+this._hud();
+}
+_startReplay(){
+this.cdEl.classList.remove('visible');this.cdEl.style.fontSize='';
+if(this.rec.length<6){this._finishReplay();return;}
+this.phase='replay';this.repFrames=this.rec.slice();this.repTime=this.repFrames[0].t;this.repBoomDone=false;this.repSkipReq=false;
+this.repTxt.textContent=`REPETICIÓN · GOL ${this.goalTeam==='blue'?'AZUL':'NARANJA'} (${this.goalSpeed} km/h)`;
+this.repEl.classList.add('visible');
+}
+_finishReplay(){
+this.repEl.classList.remove('visible');
+if((this.ot&&this.sb!==this.sr)||this.sb>=5||this.sr>=5){
+this.over=true;
+if(this.bc&&this.isHost&&this.hasPeer)this.bc.postMessage({t:'over',c:this.roomId,s:this.pid,sb:this.sb,sr:this.sr});
+const myWin=this.role==='orange'?this.sr>this.sb:this.sb>this.sr;
+this.showBanner(myWin?'¡VICTORIA!':'DERROTA',`Final: Azul ${this.sb} - ${this.sr} Naranja`);
+return;
+}
+if(this.role!=='orange'||!this.hasPeer)this._rst(false);
+}
+_setCdText(txt,col){
+if(this._lastCd===txt)return;
+this._lastCd=txt;this.cdEl.style.fontSize='';this.cdEl.textContent=txt;this.cdEl.style.color=col;
+this.cdEl.classList.remove('visible');void this.cdEl.offsetWidth;this.cdEl.classList.add('visible');
+}
 _hud(){
+if(this.inLobby){this.hudPrimary.innerHTML=`<span style="color:#38bdf8">CAR SOCCER 3D</span>`;this.hudSecondary.textContent='Elige Modo Solo o Modo Online';return;}
 const m=Math.floor(Math.max(0,this.mt)/60),s=Math.floor(Math.max(0,this.mt)%60),ts=this.ot?'OT':`${m}:${String(s).padStart(2,'0')}`;
 this.hudPrimary.style.padding='0';this.hudPrimary.style.border='none';this.hudPrimary.style.background='transparent';
 this.hudPrimary.innerHTML=`<div class="rl-scoreboard"><span class="rl-sc-blue">${this.sb}</span><span class="rl-sc-time">${ts}</span><span class="rl-sc-orange">${this.sr}</span></div>`;
-this.hudSecondary.textContent=this.ko>0?`¡SAQUE EN ${Math.ceil(this.ko)}...!`:`Estadio XL · Ball Cam Anti-Paredes · Espacio x2: Flip`;
-const bVal=Math.round(this.pCar.boost);
+if(this.phase==='replay')this.hudSecondary.textContent=`REPETICIÓN DEL GOL · ${this.goalSpeed} km/h`;
+else if(this.phase==='goal_celeb')this.hudSecondary.textContent=`¡GOL ${this.goalTeam==='blue'?'AZUL':'NARANJA'}! · ${this.goalSpeed} km/h`;
+else if(this.ko>.5)this.hudSecondary.textContent=`PREPÁRATE PARA EL SAQUE (${this.mode==='online'?'ONLINE':'SOLO'})...`;
+else this.hudSecondary.textContent=`${this.mode==='online'?'🌐 Online vs '+this.rivalNick:'🎮 Solo vs Bot'} · Ball Cam Anti-Paredes`;
+const myCar=this.role==='orange'?this.aCar:this.pCar,bVal=Math.round(myCar.boost);
 if(this.boostNum)this.boostNum.textContent=bVal;
-if(this.boostArc){
-this.boostArc.setAttribute('stroke-dasharray',`${(bVal/100)*198} 264`);
-this.boostArc.setAttribute('stroke',bVal>75?'#f97316':(bVal>25?'#fbbf24':'#ef4444'));
-}
+if(this.boostArc){this.boostArc.setAttribute('stroke-dasharray',`${(bVal/100)*198} 264`);this.boostArc.setAttribute('stroke',bVal>75?'#f97316':(bVal>25?'#fbbf24':'#ef4444'));}
 }
 update(dt,inp){
-if(this.over)return;
 for(let i=this.parts.length-1;i>=0;i--){const pt=this.parts[i];pt.mesh.position.addScaledVector(pt.vel,dt);pt.vel.y-=18*dt;pt.life-=dt;pt.mesh.scale.setScalar(Math.max(.01,pt.life));if(pt.life<=0){this.scene.remove(pt.mesh);pt.mesh.geometry.dispose();pt.mesh.material.dispose();this.parts.splice(i,1);}}
+if(this.inLobby){const t=performance.now()*.00028;this.camera.position.set(Math.cos(t)*54,24,Math.sin(t)*74);this.camera.lookAt(0,5,0);return;}
+if(this.over)return;
+
+if(this.phase==='replay'){
+const lastT=this.repFrames[this.repFrames.length-1].t;
+const tToG=this.goalTime-this.repTime,slow=(tToG>-.18&&tToG<.75)?.42:.95;
+this.repTime+=dt*slow;
+if(!this.repBoomDone&&this.repTime>=this.goalTime){this.repBoomDone=true;this._gboom(this.ball.position,this.goalTeam==='blue'?0x38bdf8:0xf97316);}
+let idx=0;while(idx<this.repFrames.length-2&&this.repFrames[idx+1].t<this.repTime)idx++;
+const f0=this.repFrames[idx],f1=this.repFrames[Math.min(idx+1,this.repFrames.length-1)],span=Math.max(1e-4,f1.t-f0.t),al=MU.clamp((this.repTime-f0.t)/span,0,1);
+this.ball.position.set(MU.lerp(f0.bx,f1.bx,al),MU.lerp(f0.by,f1.by,al),MU.lerp(f0.bz,f1.bz,al));
+this.ball.rotation.set(MU.lerp(f0.brx,f1.brx,al),MU.lerp(f0.bry,f1.bry,al),MU.lerp(f0.brz,f1.brz,al));
+this.bsr.position.x=this.ball.position.x;this.bsr.position.z=this.ball.position.z;this.bsr.scale.setScalar(Math.max(.42,1-this.ball.position.y*.025));
+const q0=new T.Quaternion(f0.pqx,f0.pqy,f0.pqz,f0.pqw),q1=new T.Quaternion(f1.pqx,f1.pqy,f1.pqz,f1.pqw);
+this.pCar.mesh.position.set(MU.lerp(f0.px,f1.px,al),MU.lerp(f0.py,f1.py,al),MU.lerp(f0.pz,f1.pz,al));
+this.pCar.mesh.quaternion.copy(q0).slerp(q1,al);this.pCar.body.rotation.x=MU.lerp(f0.pfx,f1.pfx,al);this.pCar.body.rotation.z=MU.lerp(f0.pfz,f1.pfz,al);this.pCar.flame.visible=!!f0.pfl;
+const aq0=new T.Quaternion(f0.aqx,f0.aqy,f0.aqz,f0.aqw),aq1=new T.Quaternion(f1.aqx,f1.aqy,f1.aqz,f1.aqw);
+this.aCar.mesh.position.set(MU.lerp(f0.ax,f1.ax,al),MU.lerp(f0.ay,f1.ay,al),MU.lerp(f0.az,f1.az,al));
+this.aCar.mesh.quaternion.copy(aq0).slerp(aq1,al);this.aCar.body.rotation.x=MU.lerp(f0.afx,f1.afx,al);this.aCar.body.rotation.z=MU.lerp(f0.afz,f1.afz,al);this.aCar.flame.visible=!!f0.afl;
+
+const gz=this.goalTeam==='blue'?-this.fl/2:this.fl/2,gSign=Math.sign(gz),scPos=this.goalTeam==='blue'?this.pCar.mesh.position:this.aCar.mesh.position;
+const side=scPos.x>=0?-1:1;
+const shootCam=scPos.clone().add(new V3(side*10,6.5,gSign*-14));
+const goalCam=new V3(side*23,8.5,gz-gSign*32);
+const camBlend=MU.clamp((this.repTime-(this.goalTime-1.15))/1.1,0,1);
+const tgtCam=shootCam.lerp(goalCam,camBlend);this._clampCam(tgtCam,2.8);
+this.camera.position.lerp(tgtCam,1-Math.exp(-5.5*dt));this._clampCam(this.camera.position,2.8);
+this.camera.lookAt(this.ball.position.clone().lerp(scPos,0.2*(1-camBlend)));
+if((this.repSkipReq||(this.role!=='orange'&&this.repTime-this.repFrames[0].t>.65&&(inp.justPressed.jump||inp.justPressed.action)))||this.repTime>=lastT)this._finishReplay();
+this._hud();return;
+}
+
+if(this.phase==='goal_celeb'){
+const sDt=dt*.36;this.matchClock+=sDt;
+this.bv.y-=24*sDt;this.ball.position.addScaledVector(this.bv,sDt);
+if(this.ball.position.y<this.br){this.ball.position.y=this.br;this.bv.y=Math.abs(this.bv.y)>1?-this.bv.y*.65:0;}
+if(Math.abs(this.ball.position.z)>this.fl/2+this.gd-this.br){this.ball.position.z=Math.sign(this.ball.position.z)*(this.fl/2+this.gd-this.br);this.bv.z*=-.5;}
+if(Math.abs(this.ball.position.x)>this.gw/2-this.br){this.ball.position.x=Math.sign(this.ball.position.x)*(this.gw/2-this.br);this.bv.x*=-.5;}
+this.bsr.position.x=this.ball.position.x;this.bsr.position.z=this.ball.position.z;
+if(this.repPost>0){this.repPost-=dt;this._snap();}
+const myCar=this.role==='orange'?this.aCar:this.pCar,camP=this.ball.position.clone().lerp(myCar.pos,.35).add(new V3(12,7,-Math.sign(this.ball.position.z)*14));
+this._clampCam(camP,2.8);this.camera.position.lerp(camP,1-Math.exp(-4*dt));this._clampCam(this.camera.position,2.8);
+this.camera.lookAt(this.ball.position);
+this.gc-=dt;if(this.gc<=0)this._startReplay();
+return;
+}
+
+this.matchClock+=dt;
 this.pads.forEach(pad=>{
 if(pad.cd>0){pad.cd-=dt;if(pad.cd<=0)pad.orb.visible=true;}
-else{
-pad.orb.rotation.y+=dt*2.8;
-[this.pCar,this.aCar].forEach(car=>{
-if(pad.orb.visible&&Math.hypot(car.pos.x-pad.x,car.pos.z-pad.z)<(pad.big?3.4:2.5)&&car.pos.y<3.5){
-car.boost=Math.min(100,car.boost+(pad.big?100:18));pad.cd=pad.big?9:3.5;pad.orb.visible=false;
-}
+else{pad.orb.rotation.y+=dt*2.8;[this.pCar,this.aCar].forEach(car=>{if(pad.orb.visible&&Math.hypot(car.pos.x-pad.x,car.pos.z-pad.z)<(pad.big?3.4:2.5)&&car.pos.y<3.5){car.boost=Math.min(100,car.boost+(pad.big?100:18));pad.cd=pad.big?9:3.5;pad.orb.visible=false;}});}
 });
+
+if(this.ko>0){
+this.ko=Math.max(0,this.ko-dt);
+if(this.ko>2.5)this._setCdText('3','#38bdf8');
+else if(this.ko>1.5)this._setCdText('2','#facc15');
+else if(this.ko>.5)this._setCdText('1','#f97316');
+else if(this.ko>0)this._setCdText('¡YA!','#10b981');
+if(this.ko<=0){this._lastCd=null;this.cdEl.classList.remove('visible');}
+}else if(!this.ot){
+this.mt-=dt;
+if(this.mt<=0){this.mt=0;if(this.sb===this.sr)this.ot=true;else{this.over=true;if(this.bc&&this.isHost&&this.hasPeer)this.bc.postMessage({t:'over',c:this.roomId,s:this.pid,sb:this.sb,sr:this.sr});const myWin=this.role==='orange'?this.sr>this.sb:this.sb>this.sr;this.showBanner(myWin?'¡VICTORIA!':'DERROTA',`Final: Azul ${this.sb} - ${this.sr} Naranja`);return;}}
 }
-});
-if(this.gc>0){this.gc-=dt;if(this.gc<=0)this._rst();}
-else if(this.ko>0)this.ko-=dt;
-else if(!this.ot){this.mt-=dt;if(this.mt<=0){this.mt=0;if(this.sb===this.sr)this.ot=true;else{this.over=true;this.showBanner(this.sb>this.sr?'¡VICTORIA AZUL!':'DERROTA',`Final: Azul ${this.sb} - ${this.sr} Naranja`);return;}}}
 
-const p=this.pCar,ai=this.aCar;
-if(this.ko<=0){
-const thr=inp.accel?1:(Math.abs(inp.y)>.12?inp.y:0),bst=inp.action&&p.boost>1;
-if(bst){
-p.boost=Math.max(0,p.boost-30*dt);p.flame.visible=true;p.flame.scale.set(1,.85+Math.random()*.55,1);
-if(Math.random()<.55){const ep=p.pos.clone().addScaledVector(p.forward,-2.4).addScaledVector(p.up,.65);this.parts.push({mesh:this.mk(new T.SphereGeometry(.26,6,6),new MB({color:0xf97316}),ep.x,ep.y,ep.z),vel:p.forward.clone().multiplyScalar(-10),life:.28});}
-}else{p.boost=Math.min(100,p.boost+5.5*dt);p.flame.visible=false;}
-this._step(p,thr,inp.x,inp.justPressed.jump,bst,dt,inp.y);
+const p=this.pCar,ai=this.aCar,canMove=this.ko<=.5;
+const driveCar=(car,thr,str,jmp,bst,jy)=>{
+if(bst&&canMove){
+car.boost=Math.max(0,car.boost-30*dt);car.flame.visible=true;car.flame.scale.set(1,.85+Math.random()*.55,1);
+if(Math.random()<.5){const ep=car.pos.clone().addScaledVector(car.forward,-2.4).addScaledVector(car.up,.65);this.parts.push({mesh:this.mk(new T.SphereGeometry(.26,6,6),new MB({color:0xf97316}),ep.x,ep.y,ep.z),vel:car.forward.clone().multiplyScalar(-10),life:.28});}
+}else{car.boost=Math.min(100,car.boost+5.5*dt);car.flame.visible=false;}
+if(canMove)this._step(car,thr,str,jmp,bst,dt,jy);
+};
 
-const bPred=this.ball.position.clone().addScaledVector(this.bv,.24);
-const bToGoal=new V3(0,0,this.fl/2).sub(bPred);bToGoal.y=0;bToGoal.normalize();
-let tgt;
-if(ai.pos.z<this.ball.position.z+2){
-const dBall=Math.hypot(bPred.x-ai.pos.x,bPred.z-ai.pos.z);
-tgt=dBall<15?bPred.clone():bPred.clone().addScaledVector(bToGoal,-4.5);
+if(this.role==='orange'){
+const thr=inp.accel?1:(Math.abs(inp.y)>.12?inp.y:0),bst=inp.action&&ai.boost>1;
+driveCar(ai,thr,inp.x,inp.justPressed.jump,bst,inp.y);
+if(this.bc&&this.hasPeer){
+this._netT-=dt;if(this._netT<=0){this._netT=.025;this.bc.postMessage({t:'car',c:this.roomId,s:this.pid,px:ai.pos.x,py:ai.pos.y,pz:ai.pos.z,vx:ai.vel.x,vy:ai.vel.y,vz:ai.vel.z,fx:ai.forward.x,fy:ai.forward.y,fz:ai.forward.z,ux:ai.up.x,uy:ai.up.y,uz:ai.up.z,flx:ai.body.rotation.x,flz:ai.body.rotation.z,fl:ai.flame.visible?1:0});}
+}
 }else{
-if(this.ball.position.z<-this.fl/2+40)tgt=new V3(bPred.x*.75,0,Math.max(-this.fl/2+5,bPred.z-7));
-else tgt=new V3(MU.clamp(bPred.x+(ai.pos.x>=bPred.x?16:-16),-this.fw/2+10,this.fw/2-10),0,Math.max(-this.fl/2+12,bPred.z-18));
+const thr=inp.accel?1:(Math.abs(inp.y)>.12?inp.y:0),bst=inp.action&&p.boost>1;
+driveCar(p,thr,inp.x,inp.justPressed.jump,bst,inp.y);
+if(this.mode==='online'&&this.hasPeer&&this.remoteCar){
+const r=this.remoteCar;
+ai.pos.set(r.px,r.py,r.pz);ai.vel.set(r.vx,r.vy,r.vz);ai.forward.set(r.fx,r.fy,r.fz);ai.up.set(r.ux,r.uy,r.uz);
+ai.body.rotation.x=r.flx;ai.body.rotation.z=r.flz;ai.flame.visible=!!r.fl;this._sync(ai);
+}else if(canMove){
+const bPred=this.ball.position.clone().addScaledVector(this.bv,.24),bToGoal=new V3(0,0,this.fl/2).sub(bPred);bToGoal.y=0;bToGoal.normalize();
+let tgt;
+if(ai.pos.z<this.ball.position.z+2){const dBall=Math.hypot(bPred.x-ai.pos.x,bPred.z-ai.pos.z);tgt=dBall<15?bPred.clone():bPred.clone().addScaledVector(bToGoal,-4.5);}
+else{if(this.ball.position.z<-this.fl/2+40)tgt=new V3(bPred.x*.75,0,Math.max(-this.fl/2+5,bPred.z-7));else tgt=new V3(MU.clamp(bPred.x+(ai.pos.x>=bPred.x?16:-16),-this.fw/2+10,this.fw/2-10),0,Math.max(-this.fl/2+12,bPred.z-18));}
+const toT=tgt.sub(ai.pos);toT.y=0;const distT=toT.length(),dirT=distT>.01?toT.divideScalar(distT):ai.forward.clone();
+const aiR=new V3().crossVectors(ai.forward,ai.up).normalize(),fDot=ai.forward.dot(dirT),rDot=aiR.dot(dirT);
+const aiStr=fDot<0?Math.sign(rDot||1):MU.clamp(rDot*2.5,-1,1),aiThr=(fDot<-.55&&distT<12)?-.7:1,aiBst=fDot>.85&&distT>14&&ai.boost>12;
+const dToBall=ai.pos.distanceTo(this.ball.position),aiJmp=dToBall<11&&this.ball.position.y>2.4&&this.ball.position.y<11&&fDot>.72&&ai.grounded;
+driveCar(ai,aiThr,aiStr,aiJmp,aiBst,1);
 }
-const toT=tgt.sub(ai.pos);toT.y=0;
-const distT=toT.length(),dirT=distT>.01?toT.divideScalar(distT):ai.forward.clone();
-const aiR=new V3().crossVectors(ai.forward,ai.up).normalize();
-const fDot=ai.forward.dot(dirT),rDot=aiR.dot(dirT);
-const aiStr=fDot<0?Math.sign(rDot||1):MU.clamp(rDot*2.5,-1,1);
-const aiThr=(fDot<-.55&&distT<12)?-.7:1;
-const aiBst=fDot>.85&&distT>14&&ai.boost>12;
-if(aiBst){ai.boost=Math.max(0,ai.boost-26*dt);ai.flame.visible=true;}else{ai.boost=Math.min(100,ai.boost+12*dt);ai.flame.visible=false;}
-const dToBall=ai.pos.distanceTo(this.ball.position);
-const aiJmp=dToBall<11&&this.ball.position.y>2.4&&this.ball.position.y<11&&fDot>.72&&ai.grounded;
-this._step(ai,aiThr,aiStr,aiJmp,aiBst,dt,1);
 }
 
-this.bv.y-=24*dt;this.ball.position.addScaledVector(this.bv,dt);
+if(this.role!=='orange'){
+if(canMove){this.bv.y-=24*dt;this.ball.position.addScaledVector(this.bv,dt);}
 this.ball.rotation.x+=this.bv.z*dt*.22;this.ball.rotation.z-=this.bv.x*dt*.22;
 const hw=this.fw/2,hl=this.fl/2,br=this.br,inG=Math.abs(this.ball.position.x)<this.gw/2-.7&&this.ball.position.y<this.gh-.7;
 if(this.ball.position.y<br){this.ball.position.y=br;this.bv.y=Math.abs(this.bv.y)>2?-this.bv.y*.78:0;this.bv.x*=Math.pow(.78,dt);this.bv.z*=Math.pow(.78,dt);}
 if(Math.abs(this.ball.position.x)>hw-br){this.ball.position.x=Math.sign(this.ball.position.x)*(hw-br);this.bv.x=-this.bv.x*.84;}
 if(Math.abs(this.ball.position.z)>hl-br){
-if(inG&&this.gc<=0){
-if(this.ball.position.z<0){this.sb++;this.hudSecondary.textContent='¡GOLAZO DEL EQUIPO AZUL!';this._gboom(this.ball.position,0x38bdf8);}
-else{this.sr++;this.hudSecondary.textContent='¡GOL DEL EQUIPO NARANJA!';this._gboom(this.ball.position,0xf97316);}
-this.gc=1.9;this.bv.multiplyScalar(.22);
-if(this.ot||this.sb>=5||this.sr>=5){this.over=true;this.showBanner(this.sb>this.sr?'¡VICTORIA AZUL!':'DERROTA',`Final: Azul ${this.sb} - ${this.sr} Naranja`);}
+if(inG&&this.phase==='play'){
+const team=this.ball.position.z<0?'blue':'orange',spd=Math.max(28,Math.round(this.bv.length()*3.6));
+const scorer=this.lastTouchTeam===team?this.lastTouchName:(team==='blue'?this.nick:this.rivalNick);
+this._triggerGoal(team,spd,scorer,true);
+if(this.bc&&this.isHost&&this.hasPeer)this.bc.postMessage({t:'state',c:this.roomId,s:this.pid,sb:this.sb,sr:this.sr,mt:this.mt,ot:this.ot,ko:this.ko,phase:'goal_celeb',goalTeam:team,goalSpeed:spd,scorer,px:p.pos.x,py:p.pos.y,pz:p.pos.z,pvx:p.vel.x,pvy:p.vel.y,pvz:p.vel.z,pfx:p.forward.x,pfy:p.forward.y,pfz:p.forward.z,pux:p.up.x,puy:p.up.y,puz:p.up.z,pflipX:p.body.rotation.x,pflipZ:p.body.rotation.z,pfl:p.flame.visible?1:0,bx:this.ball.position.x,by:this.ball.position.y,bz:this.ball.position.z,bvx:this.bv.x,bvy:this.bv.y,bvz:this.bv.z,brx:this.ball.rotation.x,bry:this.ball.rotation.y,brz:this.ball.rotation.z});
+return;
 }else if(!inG){this.ball.position.z=Math.sign(this.ball.position.z)*(hl-br);this.bv.z=-this.bv.z*.84;}
 }
 if(this.ball.position.y>this.wh-br){this.ball.position.y=this.wh-br;this.bv.y=-Math.abs(this.bv.y)*.72;}
-this.bsr.position.x=this.ball.position.x;this.bsr.position.z=this.ball.position.z;this.bsr.scale.setScalar(Math.max(.42,1-this.ball.position.y*.025));
-
-[p,ai].forEach(car=>{
+[p,ai].forEach((car,idx)=>{
 const cc=car.pos.clone().addScaledVector(car.up,.95),diff=new V3().subVectors(this.ball.position,cc),d=diff.length();
-if(d<br+2.15&&d>.001){const n=diff.divideScalar(d);this.ball.position.copy(cc).addScaledVector(n,br+2.15);this.bv.copy(n).multiplyScalar(Math.max(19,car.vel.length()*1.48)).addScaledVector(car.vel,.6);this.bv.y=Math.max(this.bv.y,7.2+car.vel.length()*.25);}
+if(d<br+2.15&&d>.001){const n=diff.divideScalar(d);this.ball.position.copy(cc).addScaledVector(n,br+2.15);this.bv.copy(n).multiplyScalar(Math.max(19,car.vel.length()*1.48)).addScaledVector(car.vel,.6);this.bv.y=Math.max(this.bv.y,7.2+car.vel.length()*.25);this.lastTouchTeam=idx===0?'blue':'orange';this.lastTouchName=idx===0?this.nick:this.rivalNick;}
 });
 const cd=new V3().subVectors(p.pos,ai.pos),cdLen=cd.length();
 if(cdLen<3.6&&cdLen>.01){const cn=cd.divideScalar(cdLen),ov=3.6-cdLen;p.pos.addScaledVector(cn,ov*.5);ai.pos.addScaledVector(cn,-ov*.5);p.vel.addScaledVector(cn,8);ai.vel.addScaledVector(cn,-8);}
+if(this.bc&&this.isHost&&this.hasPeer){
+this._netT-=dt;if(this._netT<=0){this._netT=.025;this.bc.postMessage({t:'state',c:this.roomId,s:this.pid,sb:this.sb,sr:this.sr,mt:this.mt,ot:this.ot,ko:this.ko,phase:this.phase,px:p.pos.x,py:p.pos.y,pz:p.pos.z,pvx:p.vel.x,pvy:p.vel.y,pvz:p.vel.z,pfx:p.forward.x,pfy:p.forward.y,pfz:p.forward.z,pux:p.up.x,puy:p.up.y,puz:p.up.z,pflipX:p.body.rotation.x,pflipZ:p.body.rotation.z,pfl:p.flame.visible?1:0,bx:this.ball.position.x,by:this.ball.position.y,bz:this.ball.position.z,bvx:this.bv.x,bvy:this.bv.y,bvz:this.bv.z,brx:this.ball.rotation.x,bry:this.ball.rotation.y,brz:this.ball.rotation.z});}
+}
+}
+this.bsr.position.x=this.ball.position.x;this.bsr.position.z=this.ball.position.z;this.bsr.scale.setScalar(Math.max(.42,1-this.ball.position.y*.025));
+this._snap();
 
-const toB=new V3(this.ball.position.x-p.pos.x,0,this.ball.position.z-p.pos.z);
-if(toB.lengthSq()>.36)toB.normalize();else toB.set(p.forward.x,0,p.forward.z).normalize();
+const myCar=this.role==='orange'?ai:p;
+const toB=new V3(this.ball.position.x-myCar.pos.x,0,this.ball.position.z-myCar.pos.z);
+if(toB.lengthSq()>.36)toB.normalize();else toB.set(myCar.forward.x,0,myCar.forward.z).normalize();
 const curA=Math.atan2(this.camDir.x,this.camDir.z),tgtA=Math.atan2(toB.x,toB.z);
 let dfA=tgtA-curA;while(dfA>Math.PI)dfA-=Math.PI*2;while(dfA<-Math.PI)dfA+=Math.PI*2;
-const nA=curA+dfA*(1-Math.exp(-9.5*dt));
-this.camDir.set(Math.sin(nA),0,Math.cos(nA));
-
-const carFocus=new V3(p.pos.x,p.pos.y+1.85,p.pos.z);
-const hDist=Math.max(8,Math.hypot(this.ball.position.x-p.pos.x,this.ball.position.z-p.pos.z));
-const camH=4.8+MU.clamp((this.ball.position.y-p.pos.y)*.06,0,2.4);
-const desired=new V3(carFocus.x-this.camDir.x*15.5,carFocus.y+camH,carFocus.z-this.camDir.z*15.5);
-const origin=this._clampCam(carFocus.clone(),2.6);
-let lo=0,hi=1;
-for(let k=0;k<10;k++){
-const mid=(lo+hi)*.5;
-const probe=new V3().lerpVectors(origin,desired,mid);
-if(this._isCamSafe(probe,2.6))lo=mid;else hi=mid;
-}
-const camPos=new V3().lerpVectors(origin,desired,lo);
-if(lo<.65)camPos.y+=(.65-lo)*4.5;
-this._clampCam(camPos,2.6);
-if(camPos.distanceTo(carFocus)<3.4){
-camPos.y=Math.max(camPos.y,carFocus.y+3.2);
-this._clampCam(camPos,2.6);
-}
+const nA=curA+dfA*(1-Math.exp(-9.5*dt));this.camDir.set(Math.sin(nA),0,Math.cos(nA));
+const carFocus=new V3(myCar.pos.x,myCar.pos.y+1.85,myCar.pos.z),hDist=Math.max(8,Math.hypot(this.ball.position.x-myCar.pos.x,this.ball.position.z-myCar.pos.z)),camH=4.8+MU.clamp((this.ball.position.y-myCar.pos.y)*.06,0,2.4);
+const desired=new V3(carFocus.x-this.camDir.x*15.5,carFocus.y+camH,carFocus.z-this.camDir.z*15.5),origin=this._clampCam(carFocus.clone(),2.6);
+let lo=0,hi=1;for(let k=0;k<10;k++){const mid=(lo+hi)*.5,probe=new V3().lerpVectors(origin,desired,mid);if(this._isCamSafe(probe,2.6))lo=mid;else hi=mid;}
+const camPos=new V3().lerpVectors(origin,desired,lo);if(lo<.65)camPos.y+=(.65-lo)*4.5;
+this._clampCam(camPos,2.6);if(camPos.distanceTo(carFocus)<3.4){camPos.y=Math.max(camPos.y,carFocus.y+3.2);this._clampCam(camPos,2.6);}
 this.camera.position.copy(camPos);
 const lookY=carFocus.y+MU.clamp((this.ball.position.y-carFocus.y)*(22/hDist),-1.5,18)-.35;
 this.camera.lookAt(carFocus.x+this.camDir.x*22,lookY,carFocus.z+this.camDir.z*22);
-
-if(this.gc<=0)this._hud();
+this._hud();
 }
 destroy(){
-if(this.boostEl?.parentNode)this.boostEl.parentNode.removeChild(this.boostEl);
+if(this._adInt)clearInterval(this._adInt);if(this._jnInt)clearInterval(this._jnInt);if(this._demoT)clearTimeout(this._demoT);
+if(this.bc)this.bc.close();
+[this.boostEl,this.cdEl,this.repEl,this.lobbyEl].forEach(el=>{if(el?.parentNode)el.parentNode.removeChild(el);});
 this.hudPrimary.style.padding='';this.hudPrimary.style.border='';this.hudPrimary.style.background='';
 super.destroy();
 }
