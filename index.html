@@ -22,13 +22,31 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 .filter-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--glass);background:rgba(255,255,255,.04);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer}
 .filter-btn.active{color:#070a12;border-color:transparent;background:linear-gradient(135deg,var(--cyan),#60a5fa)}
 .portal-container{max-width:1380px;margin:0 auto;padding:20px 18px 54px}
-.hero-banner{border-radius:20px;padding:24px;margin-bottom:24px;background:linear-gradient(125deg,rgba(16,24,46,.92),rgba(28,19,53,.88));border:1px solid rgba(0,240,255,.2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.hero-title{font-size:clamp(1.45rem,2.8vw,2.2rem);font-weight:900;line-height:1.15;margin-bottom:6px}
-.hero-title span{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero-desc{color:var(--muted);font-size:.88rem;line-height:1.5;max-width:650px}
-.hero-stats{display:flex;gap:10px}
-.stat-chip{background:rgba(255,255,255,.05);border:1px solid var(--glass);padding:10px 15px;border-radius:13px;min-width:110px;text-align:center}
-.stat-val{font-size:1.25rem;font-weight:800}.stat-lbl{font-size:.7rem;color:var(--muted)}
+.hero-banner{position:relative;overflow:hidden;border-radius:24px;padding:28px 34px;margin-bottom:26px;background:radial-gradient(circle at 82% 48%,rgba(0,240,255,.15),transparent 48%),radial-gradient(circle at 14% 18%,rgba(168,85,247,.18),transparent 52%),linear-gradient(130deg,rgba(13,19,36,.96),rgba(24,17,50,.94));border:1px solid rgba(0,240,255,.24);box-shadow:0 24px 60px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:28px}
+.hero-banner::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 75% 50%,#000 20%,transparent 85%);pointer-events:none}
+.hero-content{position:relative;z-index:2;flex:1 1 460px;max-width:650px;display:flex;flex-direction:column;gap:14px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(0,240,255,.09);border:1px solid rgba(0,240,255,.32);color:var(--cyan);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:heroPulse 1.6s infinite}
+@keyframes heroPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.hero-title{font-size:clamp(1.65rem,3.1vw,2.5rem);font-weight:900;line-height:1.12;letter-spacing:-.02em;color:#fff}
+.hero-title span{background:linear-gradient(90deg,var(--cyan),#60a5fa,var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{color:#cbd5e1;font-size:.94rem;line-height:1.58;max-width:560px}
+.hero-features{display:flex;flex-wrap:wrap;gap:8px}
+.hero-feat{padding:5px 11px;border-radius:9px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);color:#e2e8f0;font-size:.75rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.hero-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px}
+.hero-cta{padding:11px 22px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--cyan),#3b82f6 55%,var(--purple));color:#060911;font-size:.9rem;font-weight:900;cursor:pointer;box-shadow:0 10px 26px -6px rgba(0,240,255,.45);transition:transform .18s,box-shadow .18s}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -6px rgba(0,240,255,.65)}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat-chip{background:rgba(255,255,255,.045);border:1px solid var(--glass);padding:8px 14px;border-radius:12px;min-width:96px;text-align:center;backdrop-filter:blur(6px)}
+.stat-val{font-size:1.15rem;font-weight:900;color:#fff;line-height:1.1}.stat-lbl{font-size:.66rem;color:var(--muted);font-weight:600;margin-top:2px}
+.hero-visual{position:relative;z-index:2;flex:0 0 auto;width:clamp(220px,25vw,310px);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.hero-aura{position:absolute;width:90%;height:90%;border-radius:50%;background:radial-gradient(circle,rgba(0,240,255,.28),rgba(168,85,247,.18) 55%,transparent 75%);filter:blur(24px);z-index:0}
+.floating-pad-wrap{position:relative;z-index:1;width:100%;animation:floatPad 4.2s ease-in-out infinite;filter:drop-shadow(0 18px 28px rgba(0,0,0,.65))}
+.floating-pad-svg{width:100%;height:auto;display:block}
+.pad-shadow{width:62%;height:14px;margin-top:2px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,240,255,.38),rgba(168,85,247,.14) 55%,transparent 75%);filter:blur(5px);animation:floatShadow 4.2s ease-in-out infinite}
+@keyframes floatPad{0%,100%{transform:translateY(0px) rotate(-2deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes floatShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.8);opacity:.45}}
+@media(max-width:860px){.hero-banner{flex-direction:column;text-align:center;padding:24px 18px;gap:18px}.hero-content{align-items:center}.hero-kicker{align-self:center}.hero-features,.hero-bottom{justify-content:center}.hero-visual{width:min(235px,68vw)}}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .section-title{font-size:1.12rem;font-weight:800;border-left:4px solid var(--cyan);padding-left:10px}
 .results-count{font-size:.82rem;color:var(--muted)}
@@ -160,7 +178,83 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 <body>
 <header class="navbar"><div class="nav-inner"><div class="brand" id="logoBtn"><div class="brand-icon">N3</div><div><span class="brand-title">NEXUS 3D</span><span class="brand-sub">WebGL Arcade Hub</span></div></div><input type="text" id="searchInput" class="search-input" placeholder="Buscar juegos..." autocomplete="off" /><nav class="filter-pills" id="categoryFilters"><button class="filter-btn active" data-cat="Todos">Todos</button><button class="filter-btn" data-cat="Deportes">Deportes</button><button class="filter-btn" data-cat="Estrategia">Estrategia</button><button class="filter-btn" data-cat="Arcade">Arcade</button></nav></div></header>
 <main class="portal-container">
-<section class="hero-banner"><div><h1 class="hero-title">Tu plataforma gamer <span>3D &amp; Arcade</span> instantánea</h1><p class="hero-desc">Battle Royale 3D mundo abierto con Online real P2P (juega con amigos desde otros celulares/PCs), Car Soccer 3D con Modo Solo y Online real + repeticiones de goles + cuenta regresiva 3-2-1, Subway Runner 3D, Ajedrez Chess.com, Buscaminas Pro, Snake 2D, Tetris Neon y Space Arena 3D.</p></div><div class="hero-stats"><div class="stat-chip"><div class="stat-val">34.2k</div><div class="stat-lbl">Jugadores</div></div><div class="stat-chip"><div class="stat-val">8</div><div class="stat-lbl">Juegos</div></div></div></section>
+<section class="hero-banner">
+<div class="hero-content">
+<div class="hero-kicker"><span class="hero-dot"></span> NEXUS ENGINE · JUEGA AL INSTANTE</div>
+<h1 class="hero-title">Tu plataforma gamer <span>3D &amp; Arcade</span> sin descargas</h1>
+<p class="hero-desc">Sumérgete en partidas Battle Royale de mundo abierto, fútbol en estadios 3D con repeticiones, carreras infinitas y clásicos de estrategia con multijugador P2P en vivo directo desde tu navegador.</p>
+<div class="hero-features">
+<span class="hero-feat">🌐 Online P2P Real</span>
+<span class="hero-feat">⚡ Gráficos WebGL 3D</span>
+<span class="hero-feat">📱 Táctil y Teclado</span>
+<span class="hero-feat">🚀 Carga Instantánea</span>
+</div>
+<div class="hero-bottom">
+<button class="hero-cta" type="button" onclick="document.querySelector('[data-id=battle-royale]')?.click()">▶ Jugar Destacado</button>
+<div class="hero-stats">
+<div class="stat-chip"><div class="stat-val">34.2k</div><div class="stat-lbl">Jugadores</div></div>
+<div class="stat-chip"><div class="stat-val">8</div><div class="stat-lbl">Juegos</div></div>
+<div class="stat-chip"><div class="stat-val">0 MB</div><div class="stat-lbl">Instalación</div></div>
+</div>
+</div>
+</div>
+<div class="hero-visual" aria-hidden="true">
+<div class="hero-aura"></div>
+<div class="floating-pad-wrap">
+<svg class="floating-pad-svg" viewBox="0 0 340 235" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="padBody" x1="50" y1="30" x2="290" y2="210" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#273454"/>
+<stop offset="50%" stop-color="#141c30"/>
+<stop offset="100%" stop-color="#0a0f1d"/>
+</linearGradient>
+<linearGradient id="padRim" x1="25" y1="40" x2="315" y2="200" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#00f0ff"/>
+<stop offset="50%" stop-color="#60a5fa"/>
+<stop offset="100%" stop-color="#a855f7"/>
+</linearGradient>
+<linearGradient id="padTrigger" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#334155"/>
+<stop offset="100%" stop-color="#0f172a"/>
+</linearGradient>
+<radialGradient id="stickCap" cx="35%" cy="30%" r="70%">
+<stop offset="0%" stop-color="#475569"/>
+<stop offset="100%" stop-color="#0f172a"/>
+</radialGradient>
+</defs>
+<circle cx="34" cy="48" r="4" fill="#00f0ff" opacity="0.8"/>
+<circle cx="308" cy="44" r="5" fill="#a855f7" opacity="0.8"/>
+<circle cx="295" cy="185" r="3" fill="#00f0ff" opacity="0.65"/>
+<path d="M46 184 L52 178 L58 184 L52 190 Z" fill="#a855f7" opacity="0.7"/>
+<path d="M62 50 C74 34, 114 34, 126 48 L120 62 L62 62 Z" fill="url(#padTrigger)" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M214 48 C226 34, 266 34, 278 50 L278 62 L220 62 Z" fill="url(#padTrigger)" stroke="#a855f7" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M66 56 C92 48, 122 54, 138 56 L202 56 C218 54, 248 48, 274 56 C306 66, 326 116, 320 166 C316 196, 294 212, 270 206 C250 201, 238 176, 224 156 C214 144, 198 142, 170 142 C142 142, 126 144, 116 156 C102 176, 90 201, 70 206 C46 212, 24 196, 20 166 C14 116, 34 66, 66 56 Z" fill="url(#padBody)" stroke="url(#padRim)" stroke-width="3.2"/>
+<path d="M72 62 C98 55, 124 60, 140 62 L200 62 C216 60, 242 55, 268 62" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+<path d="M132 62 L208 62 L198 102 C196 108, 190 112, 182 112 L158 112 C150 112, 144 108, 142 102 Z" fill="#090e1c" stroke="url(#padRim)" stroke-width="2.2"/>
+<path d="M148 76 L192 76" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<text x="170" y="99" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="900" font-family="Inter,Segoe UI,sans-serif" letter-spacing="1.5">N3</text>
+<circle cx="88" cy="106" r="30" fill="#0b1120" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+<path d="M80 82 H96 V98 H112 V114 H96 V130 H80 V114 H64 V98 H80 Z" fill="#1e293b" stroke="#00f0ff" stroke-opacity="0.7" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="88" cy="106" r="4.5" fill="#00f0ff" opacity="0.65"/>
+<circle cx="252" cy="106" r="30" fill="#0b1120" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+<circle cx="252" cy="85" r="8.5" fill="#1e293b" stroke="#facc15" stroke-width="2.4"/>
+<circle cx="273" cy="106" r="8.5" fill="#1e293b" stroke="#ef4444" stroke-width="2.4"/>
+<circle cx="252" cy="127" r="8.5" fill="#1e293b" stroke="#10b981" stroke-width="2.4"/>
+<circle cx="231" cy="106" r="8.5" fill="#1e293b" stroke="#00f0ff" stroke-width="2.4"/>
+<circle cx="128" cy="144" r="24" fill="#070b15" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="2"/>
+<circle cx="128" cy="144" r="16.5" fill="url(#stickCap)" stroke="#00f0ff" stroke-width="2.2"/>
+<circle cx="128" cy="144" r="7" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+<circle cx="212" cy="144" r="24" fill="#070b15" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2"/>
+<circle cx="212" cy="144" r="16.5" fill="url(#stickCap)" stroke="#a855f7" stroke-width="2.2"/>
+<circle cx="212" cy="144" r="7" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+<rect x="135" y="122" width="14" height="5" rx="2.5" fill="#475569"/>
+<rect x="191" y="122" width="14" height="5" rx="2.5" fill="#475569"/>
+<circle cx="170" cy="126" r="6" fill="#00f0ff" opacity="0.85"/>
+</svg>
+</div>
+<div class="pad-shadow"></div>
+</div>
+</section>
 <div class="section-head"><h2 class="section-title" id="sectionHeading">Catálogo Destacado</h2><span class="results-count" id="resultsCount">8 juegos</span></div>
 <section class="games-grid" id="gamesGrid"></section>
 </main>
@@ -343,8 +437,6 @@ _loop(){let last=performance.now();const f=now=>{if(this.destroyed)return;this.a
 destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);this.bannerEl.classList.remove('visible');if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);}
 }
 /* === FIN PARTE 1 DE 4 — PEGA LA PARTE 2 JUSTO DEBAJO === */
- /* === INICIO PARTE 2 DE 4 === */
-/* 5. NEON RUNNER 3D */
  /* === INICIO PARTE 2 DE 4 === */
 /* 5. NEON RUNNER 3D — EDICIÓN PRO CON TEXTURAS HD Y GRÁFICOS AVANZADOS */
 class NeonRunnerGame extends BaseGame3D{
