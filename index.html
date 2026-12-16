@@ -2511,13 +2511,54 @@ if(this.net)this.net.destroy();super.destroy();
 }
 
 /* 8. SNAKE PRO 2D */
+/* 8. SNAKE PRO 2D */
 class GoogleSnake2DGame{
-constructor(st,hp,hs,bn){this.stageEl=st;this.hudPrimary=hp;this.hudSecondary=hs;this.bannerEl=bn;this.destroyed=false;this.animId=null;this.cols=17;this.rows=15;this.cell=32;this.skins=[{n:'Azul Google',b:'#4e7cf6',d:'#365fd9'},{n:'Esmeralda',b:'#10b981',d:'#047857'},{n:'Morado Neón',b:'#a855f7',d:'#7e22ce'}];this.si=0;this.best=0;this._dom();this._rst();this._loop();}
-_dom(){this.root=document.createElement('div');this.root.className='gsnake-root';this.root.innerHTML=`<div class="gsnake-frame"><div class="gsnake-topbar"><div style="display:flex;gap:14px"><span>🍎 <span id="gsS">0</span></span><span>🏆 <span id="gsB">0</span></span></div><button class="gsnake-skin-btn" id="gsK">Color: Azul Google</button></div><canvas class="gsnake-canvas" id="gsC" width="${this.cols*this.cell}" height="${this.rows*this.cell}"></canvas></div>`;this.stageEl.insertBefore(this.root,this.stageEl.firstChild);this.ctx=this.root.querySelector('#gsC').getContext('2d');this.root.querySelector('#gsK').onclick=()=>this._skin();}
+constructor(st,hp,hs,bn){
+this.stageEl=st;this.hudPrimary=hp;this.hudSecondary=hs;this.bannerEl=bn;this.destroyed=false;this.animId=null;
+this.cols=17;this.rows=15;this.cell=32;
+this.skins=[{n:'Azul Google',b:'#4e7cf6',d:'#365fd9'},{n:'Esmeralda',b:'#10b981',d:'#047857'},{n:'Morado Neón',b:'#a855f7',d:'#7e22ce'}];
+this.si=0;this.best=0;
+this._joyEl=document.getElementById('virtualJoystick');
+if(this._joyEl)this._joyEl.style.display='none';
+this._dom();this._bindSwipe();this._rst();this._loop();
+}
+_dom(){
+this.root=document.createElement('div');this.root.className='gsnake-root';this.root.style.touchAction='none';
+this.root.innerHTML=`<div class="gsnake-frame"><div class="gsnake-topbar"><div style="display:flex;gap:14px"><span>🍎 <span id="gsS">0</span></span><span>🏆 <span id="gsB">0</span></span></div><button class="gsnake-skin-btn" id="gsK">Color: Azul Google</button></div><canvas class="gsnake-canvas" id="gsC" width="${this.cols*this.cell}" height="${this.rows*this.cell}"></canvas></div>`;
+this.stageEl.insertBefore(this.root,this.stageEl.firstChild);
+this.ctx=this.root.querySelector('#gsC').getContext('2d');
+this.root.querySelector('#gsK').onclick=()=>this._skin();
+}
+_bindSwipe(){
+this._sw={id:null,sx:0,sy:0};
+this._onPD=e=>{
+if(e.target.closest('button,.game-banner'))return;
+if(this._sw.id!==null)return;
+this._sw.id=e.pointerId;this._sw.sx=e.clientX;this._sw.sy=e.clientY;
+};
+this._onPM=e=>{
+if(this._sw.id!==e.pointerId||this.over)return;
+const dx=e.clientX-this._sw.sx,dy=e.clientY-this._sw.sy;
+if(Math.hypot(dx,dy)<20)return;
+const nd=Math.abs(dx)>Math.abs(dy)?{x:dx>0?1:-1,y:0}:{x:0,y:dy>0?1:-1};
+this._queueDir(nd);
+this._sw.sx=e.clientX;this._sw.sy=e.clientY;
+};
+this._onPU=e=>{if(this._sw.id===e.pointerId)this._sw.id=null;};
+this.stageEl.addEventListener('pointerdown',this._onPD);
+window.addEventListener('pointermove',this._onPM);
+window.addEventListener('pointerup',this._onPU);
+window.addEventListener('pointercancel',this._onPU);
+}
+_queueDir(nd){
+if(!nd)return;
+const ld=this.tq.length?this.tq[this.tq.length-1]:this.dir;
+if((nd.x!==ld.x||nd.y!==ld.y)&&(nd.x!==-ld.x||nd.y!==-ld.y)&&this.tq.length<2)this.tq.push(nd);
+}
 _skin(){this.si=(this.si+1)%this.skins.length;this.root.querySelector('#gsK').textContent=`Color: ${this.skins[this.si].n}`;}
 _rst(){this.bannerEl.classList.remove('visible');this.sn=[{x:4,y:7},{x:3,y:7},{x:2,y:7},{x:1,y:7}];this.psn=this.sn.map(p=>({...p}));this.dir={x:1,y:0};this.tq=[];this.mp=1;this.sc=0;this.over=false;this.ep=0;this.tt=0;this.pts=[];this._app();this._hud();}
 _app(){let x,y;do{x=Math.floor(Math.random()*this.cols);y=Math.floor(Math.random()*this.rows);}while(this.sn.some(s=>s.x===x&&s.y===y));this.apple={x,y};}
-_hud(){this.root.querySelector('#gsS').textContent=this.sc;this.root.querySelector('#gsB').textContent=this.best;this.hudPrimary.innerHTML=`<span>🍎 <b style="color:#f87171">${this.sc}</b></span> <span>🏆 <b style="color:#facc15">${this.best}</b></span>`;this.hudSecondary.textContent='Joystick / Flechas para girar · Turbo con Botón · Shift: Color';}
+_hud(){this.root.querySelector('#gsS').textContent=this.sc;this.root.querySelector('#gsB').textContent=this.best;this.hudPrimary.innerHTML=`<span>🍎 <b style="color:#f87171">${this.sc}</b></span> <span>🏆 <b style="color:#facc15">${this.best}</b></span>`;this.hudSecondary.textContent='Desliza el dedo / Flechas para girar · Turbo con Botón · Shift: Color';}
 _step(){if(this.tq.length)this.dir=this.tq.shift();this.psn=this.sn.map(p=>({...p}));const nx=this.sn[0].x+this.dir.x,ny=this.sn[0].y+this.dir.y,hw=nx<0||nx>=this.cols||ny<0||ny>=this.rows,ate=nx===this.apple.x&&ny===this.apple.y,hs=(ate?this.sn:this.sn.slice(0,-1)).some(s=>s.x===nx&&s.y===ny);if(hw||hs){this.over=true;document.getElementById('bannerTitle').textContent='¡CHOCASTE!';document.getElementById('bannerText').textContent=`Manzanas: ${this.sc} · Récord: ${this.best}`;const b=document.getElementById('bannerBtn');b.textContent='Jugar de nuevo';b.onclick=()=>this._rst();this.bannerEl.classList.add('visible');return;}this.sn.unshift({x:nx,y:ny});if(ate){this.sc++;if(this.sc>this.best)this.best=this.sc;this.ep=1;for(let i=0;i<12;i++){const a=Math.random()*Math.PI*2,sp=60+Math.random()*110;this.pts.push({x:(nx+.5)*this.cell,y:(ny+.5)*this.cell,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:i%3?'#ef4444':'#22c55e',l:.45});}this._app();this.psn.push({...this.psn[this.psn.length-1]});this._hud();}else this.sn.pop();}
 _draw(now,dt){
 const ctx=this.ctx,sz=this.cell;for(let r=0;r<this.rows;r++)for(let c=0;c<this.cols;c++){ctx.fillStyle=(r+c)%2?'#a2d149':'#aad751';ctx.fillRect(c*sz,r*sz,sz,sz);}
@@ -2536,8 +2577,17 @@ if(mo>.1){ctx.fillStyle='#991b1b';ctx.beginPath();ctx.arc(sz*.34,0,sz*.16*mo,-Ma
 ctx.restore();
 for(let i=this.pts.length-1;i>=0;i--){const pt=this.pts[i];pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=260*dt;pt.l-=dt;ctx.fillStyle=pt.c;ctx.beginPath();ctx.arc(pt.x,pt.y,4,0,Math.PI*2);ctx.fill();if(pt.l<=0)this.pts.splice(i,1);}
 }
-_loop(){let last=performance.now();const f=now=>{if(this.destroyed)return;this.animId=requestAnimationFrame(f);const dt=Math.min((now-last)/1000,.05);last=now;this.tt+=dt;if(this.ep>0)this.ep=Math.max(0,this.ep-dt*4);const inp=controls.getState();if(inp.justPressed.accel)this._skin();if(!this.over){const ld=this.tq.length?this.tq[this.tq.length-1]:this.dir;let nd=null;if(Math.abs(inp.x)>Math.abs(inp.y)&&Math.abs(inp.x)>.42)nd={x:Math.sign(inp.x),y:0};else if(Math.abs(inp.y)>Math.abs(inp.x)&&Math.abs(inp.y)>.42)nd={x:0,y:-Math.sign(inp.y)};if(nd&&(nd.x!==ld.x||nd.y!==ld.y)&&(nd.x!==-ld.x||nd.y!==-ld.y)&&this.tq.length<2)this.tq.push(nd);const dur=(inp.jump||inp.action)?.068:Math.max(.085,.135-this.sc*.0012);this.mp+=dt/dur;while(this.mp>=1&&!this.over){this.mp-=1;this._step();}}this._draw(now,dt);};this.animId=requestAnimationFrame(f);}
-destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);this.bannerEl.classList.remove('visible');if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);}
+_loop(){let last=performance.now();const f=now=>{if(this.destroyed)return;this.animId=requestAnimationFrame(f);const dt=Math.min((now-last)/1000,.05);last=now;this.tt+=dt;if(this.ep>0)this.ep=Math.max(0,this.ep-dt*4);const inp=controls.getState();if(inp.justPressed.accel)this._skin();if(!this.over){let nd=null;if(Math.abs(inp.x)>Math.abs(inp.y)&&Math.abs(inp.x)>.42)nd={x:Math.sign(inp.x),y:0};else if(Math.abs(inp.y)>Math.abs(inp.x)&&Math.abs(inp.y)>.42)nd={x:0,y:-Math.sign(inp.y)};this._queueDir(nd);const dur=(inp.jump||inp.action)?.068:Math.max(.085,.135-this.sc*.0012);this.mp+=dt/dur;while(this.mp>=1&&!this.over){this.mp-=1;this._step();}}this._draw(now,dt);};this.animId=requestAnimationFrame(f);}
+destroy(){
+this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);
+if(this._joyEl)this._joyEl.style.display='';
+if(this.stageEl)this.stageEl.removeEventListener('pointerdown',this._onPD);
+window.removeEventListener('pointermove',this._onPM);
+window.removeEventListener('pointerup',this._onPU);
+window.removeEventListener('pointercancel',this._onPU);
+this.bannerEl.classList.remove('visible');
+if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);
+}
 }
 /* === FIN PARTE 3 DE 4 — PEGA LA PARTE 4 JUSTO DEBAJO === */
 /* === FIN PARTE 3 DE 4 — PEGA LA PARTE 4 JUSTO DEBAJO === */
