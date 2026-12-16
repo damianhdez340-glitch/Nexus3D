@@ -10,41 +10,92 @@
 :root{--bg:#0b0f19;--card:rgba(20,28,48,.82);--glass:rgba(255,255,255,.09);--cyan:#00f0ff;--purple:#a855f7;--green:#10b981;--txt:#f1f5f9;--muted:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;min-height:100%;background:var(--bg);color:var(--txt);font-family:'Inter','Segoe UI',system-ui,sans-serif;overflow-x:hidden;touch-action:manipulation;background-image:radial-gradient(circle at 12% 15%,rgba(0,240,255,.09),transparent 40%),radial-gradient(circle at 88% 20%,rgba(168,85,247,.11),transparent 45%)}
-button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
-.navbar{position:sticky;top:0;z-index:50;background:rgba(11,15,25,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--glass);padding:12px 18px}
-.nav-inner{max-width:1380px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
-.brand-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;font-weight:900;color:#070a12;font-size:1.1rem}
+button,.game-card,.c-sq,.bot-card,.ms-cell,.nx-fav-btn,.nx-spot-thumb,.nx-recent-pill{touch-action:manipulation}
+.navbar{position:sticky;top:0;z-index:50;background:rgba(8,12,24,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08);padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none}
+.brand-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;font-weight:900;color:#050814;font-size:1.08rem;box-shadow:0 0 20px rgba(0,240,255,.35)}
 .brand-title{font-size:1.25rem;font-weight:900;letter-spacing:.06em;background:linear-gradient(90deg,#fff 20%,var(--cyan) 65%,var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1.05}
-.brand-sub{font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:700}
-.search-input{flex:1 1 220px;max-width:340px;padding:9px 15px;border-radius:999px;border:1px solid var(--glass);background:rgba(255,255,255,.05);color:var(--txt);font-size:.88rem;outline:none}
+.brand-sub{font-size:.62rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:700}
+.nx-search-wrap{position:relative;flex:1 1 240px;max-width:360px;display:flex;align-items:center}
+.nx-search-ico{position:absolute;left:13px;font-size:.85rem;color:var(--muted);pointer-events:none}
+.search-input{width:100%;padding:9px 56px 9px 36px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--txt);font-size:.86rem;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.search-input:focus{border-color:rgba(0,240,255,.6);background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(0,240,255,.12)}
+.nx-search-kbd{position:absolute;right:12px;font-size:.66rem;font-weight:800;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:2px 6px;border-radius:6px;pointer-events:none}
+.nx-search-clear{position:absolute;right:10px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:.7rem;font-weight:800;cursor:pointer;display:none;place-items:center}
+.nx-search-clear.vis{display:grid}
+.nx-nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nx-live-pill{display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;font-size:.74rem;font-weight:800;white-space:nowrap}
+.nx-live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;animation:nxPulse 1.6s infinite}
+@keyframes nxPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
 .filter-pills{display:flex;gap:7px;flex-wrap:wrap}
-.filter-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--glass);background:rgba(255,255,255,.04);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer}
-.filter-btn.active{color:#070a12;border-color:transparent;background:linear-gradient(135deg,var(--cyan),#60a5fa)}
-.portal-container{max-width:1380px;margin:0 auto;padding:20px 18px 54px}
-.hero-banner{border-radius:20px;padding:24px;margin-bottom:24px;background:linear-gradient(125deg,rgba(16,24,46,.92),rgba(28,19,53,.88));border:1px solid rgba(0,240,255,.2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.hero-title{font-size:clamp(1.45rem,2.8vw,2.2rem);font-weight:900;line-height:1.15;margin-bottom:6px}
+.filter-btn{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--muted);font-size:.8rem;font-weight:700;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:5px}
+.filter-btn:hover{color:#fff;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.filter-btn.active{color:#050814;border-color:transparent;background:linear-gradient(135deg,var(--cyan),#60a5fa);box-shadow:0 6px 18px -6px rgba(0,240,255,.55)}
+.filter-btn span.cnt{font-size:.68rem;opacity:.78;font-weight:800}
+.portal-container{max-width:1400px;margin:0 auto;padding:22px 20px 64px}
+.nx-hero{position:relative;border-radius:22px;padding:24px;margin-bottom:26px;background:linear-gradient(135deg,rgba(14,21,42,.95),rgba(23,16,48,.92));border:1px solid rgba(0,240,255,.22);box-shadow:0 24px 60px -24px rgba(0,0,0,.85);overflow:hidden;display:grid;grid-template-columns:1.25fr .95fr;gap:22px;align-items:center}
+.nx-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at 70% 30%,#000 10%,transparent 75%);pointer-events:none}
+.nx-hero-glow{position:absolute;width:360px;height:360px;border-radius:50%;right:-60px;top:-90px;filter:blur(70px);opacity:.32;pointer-events:none;transition:background .4s}
+.nx-hero-info{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.nx-spot-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nx-badge-hot{padding:4px 10px;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.45);color:#fde047;font-size:.69rem;font-weight:900;letter-spacing:.06em}
+.nx-badge-tech{padding:4px 10px;border-radius:999px;background:rgba(0,240,255,.14);border:1px solid rgba(0,240,255,.4);color:var(--cyan);font-size:.69rem;font-weight:800}
+.hero-title{font-size:clamp(1.6rem,3vw,2.45rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;color:#fff}
 .hero-title span{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero-desc{color:var(--muted);font-size:.88rem;line-height:1.5;max-width:650px}
-.hero-stats{display:flex;gap:10px}
-.stat-chip{background:rgba(255,255,255,.05);border:1px solid var(--glass);padding:10px 15px;border-radius:13px;min-width:110px;text-align:center}
-.stat-val{font-size:1.25rem;font-weight:800}.stat-lbl{font-size:.7rem;color:var(--muted)}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.section-title{font-size:1.12rem;font-weight:800;border-left:4px solid var(--cyan);padding-left:10px}
-.results-count{font-size:.82rem;color:var(--muted)}
-.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
-.game-card{border-radius:16px;background:var(--card);border:1px solid var(--glass);overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,border-color .22s;cursor:pointer}
-.game-card:hover{transform:translateY(-5px);border-color:rgba(0,240,255,.5);box-shadow:0 16px 32px -12px rgba(0,240,255,.28)}
-.card-thumb{position:relative;height:155px;display:grid;place-items:center;border-bottom:1px solid var(--glass);overflow:hidden}
-.thumb-art{font-size:3.2rem;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));z-index:1}
-.tag-3d{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:7px;background:rgba(11,15,25,.85);border:1px solid rgba(0,240,255,.45);color:var(--cyan);font-size:.68rem;font-weight:800;z-index:2}
-.tag-cat{position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:7px;background:rgba(168,85,247,.32);border:1px solid rgba(168,85,247,.45);color:#e9d5ff;font-size:.68rem;font-weight:700;z-index:2}
-.card-body{padding:14px 15px 15px;display:flex;flex-direction:column;flex:1;gap:7px}
+.hero-desc{color:#cbd5e1;font-size:.9rem;line-height:1.52;max-width:580px}
+.nx-hero-tags{display:flex;gap:8px;flex-wrap:wrap}
+.nx-chip{padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);font-size:.74rem;color:#e2e8f0;font-weight:700}
+.nx-hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.nx-cta-main{padding:12px 24px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--cyan),#3b82f6 55%,var(--purple));color:#050814;font-size:.92rem;font-weight:900;cursor:pointer;box-shadow:0 12px 28px -8px rgba(0,240,255,.55);transition:transform .16s,filter .16s}
+.nx-cta-main:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.nx-cta-sec{padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .16s}
+.nx-cta-sec:hover{background:rgba(255,255,255,.12)}
+.nx-hero-stage{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px}
+.nx-spot-card{position:relative;height:200px;border-radius:16px;border:1px solid rgba(255,255,255,.16);overflow:hidden;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 40px rgba(0,0,0,.35);transition:transform .22s}
+.nx-spot-card:hover{transform:scale(1.015)}
+.nx-spot-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:24px 24px;transform:perspective(280px) rotateX(52deg) translateY(38px);opacity:.45}
+.nx-spot-art{font-size:4.4rem;z-index:2;filter:drop-shadow(0 14px 26px rgba(0,0,0,.65));animation:nxFloat 3.4s ease-in-out infinite}
+@keyframes nxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.nx-spot-meta{position:absolute;bottom:10px;left:12px;right:12px;z-index:3;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:800;color:#fff;background:rgba(7,10,20,.68);backdrop-filter:blur(8px);padding:6px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+.nx-spot-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nx-spot-thumb{padding:7px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--muted);font-size:.72rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .16s;overflow:hidden}
+.nx-spot-thumb:hover{background:rgba(255,255,255,.1);color:#fff}
+.nx-spot-thumb.active{background:rgba(0,240,255,.15);border-color:rgba(0,240,255,.55);color:#fff}
+.nx-spot-thumb span.t-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-recent{margin-bottom:22px;display:none;flex-direction:column;gap:10px}
+.nx-recent.vis{display:flex}
+.nx-recent-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.nx-recent-pill{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:8px 13px;border-radius:12px;background:rgba(17,24,39,.85);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;transition:border-color .16s,transform .16s}
+.nx-recent-pill:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.section-title{font-size:1.15rem;font-weight:900;border-left:4px solid var(--cyan);padding-left:11px;display:flex;align-items:center;gap:8px}
+.results-count{font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:4px 11px;border-radius:999px;font-weight:700}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px}
+.game-card{--acc:#00f0ff;position:relative;border-radius:18px;background:linear-gradient(180deg,rgba(22,30,52,.92),rgba(13,18,32,.96));border:1px solid rgba(255,255,255,.1);overflow:hidden;display:flex;flex-direction:column;transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s;cursor:pointer}
+.game-card:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 20px 38px -14px rgba(0,0,0,.85),0 0 24px -8px var(--acc)}
+.card-thumb{position:relative;height:168px;display:grid;place-items:center;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
+.card-thumb::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 50% 45%,rgba(255,255,255,.22),transparent 62%),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:100% 100%,22px 22px,22px 22px;opacity:.65}
+.card-thumb::after{content:'';position:absolute;inset:auto 0 0 0;height:52px;background:linear-gradient(to top,rgba(13,18,32,.92),transparent)}
+.thumb-art{font-size:3.5rem;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6));z-index:2;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.game-card:hover .thumb-art{transform:scale(1.12) translateY(-3px)}
+.tag-3d{position:absolute;top:11px;left:11px;padding:4px 9px;border-radius:8px;background:rgba(7,10,20,.82);backdrop-filter:blur(6px);border:1px solid rgba(0,240,255,.45);color:var(--cyan);font-size:.66rem;font-weight:900;letter-spacing:.04em;z-index:3;display:inline-flex;align-items:center;gap:5px}
+.tag-3d.online{border-color:rgba(16,185,129,.55);color:#6ee7b7}
+.tag-cat{position:absolute;bottom:10px;left:11px;padding:3px 9px;border-radius:7px;background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;font-size:.66rem;font-weight:700;z-index:3}
+.nx-fav-btn{position:absolute;top:10px;right:10px;z-index:4;width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(7,10,20,.72);backdrop-filter:blur(6px);color:#cbd5e1;font-size:.95rem;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.nx-fav-btn:hover{transform:scale(1.1);background:rgba(7,10,20,.92);color:#fff}
+.nx-fav-btn.active{color:#fb7185;border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.18)}
+.nx-rating-tag{position:absolute;bottom:10px;right:11px;z-index:3;padding:3px 8px;border-radius:7px;background:rgba(7,10,20,.82);border:1px solid rgba(250,204,21,.35);color:#fde047;font-size:.67rem;font-weight:800}
+.card-body{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1;gap:8px}
 .card-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card-title{font-size:1.04rem;font-weight:800;color:#fff}
-.players-count{font-size:.7rem;color:var(--green);font-weight:700;background:rgba(16,185,129,.14);padding:2px 7px;border-radius:99px}
-.card-desc{font-size:.81rem;color:var(--muted);line-height:1.42;flex:1}
-.play-btn{margin-top:4px;width:100%;padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#070a12;font-size:.86rem;font-weight:800;cursor:pointer}
+.card-title{font-size:1.06rem;font-weight:900;color:#fff;letter-spacing:-.01em}
+.players-count{font-size:.7rem;color:#6ee7b7;font-weight:800;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.25);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.card-desc{font-size:.8rem;color:var(--muted);line-height:1.45;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nx-meta-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.nx-meta-tag{font-size:.68rem;font-weight:700;color:#cbd5e1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:3px 8px;border-radius:6px}
+.play-btn{margin-top:4px;width:100%;padding:10px 14px;border-radius:11px;border:none;background:linear-gradient(135deg,var(--cyan),#3b82f6 55%,var(--purple));color:#050814;font-size:.86rem;font-weight:900;cursor:pointer;position:relative;overflow:hidden;transition:filter .18s,transform .15s}
+.play-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.nx-footer{margin-top:42px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.76rem}
 .theater-overlay{position:fixed;inset:0;z-index:100;background:#060911;display:none;flex-direction:column;overflow:hidden}
 .theater-overlay.active{display:flex}
 .theater-topbar{height:52px;padding:0 12px;background:rgba(11,15,25,.95);border-bottom:1px solid var(--glass);display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:40;flex-shrink:0}
@@ -153,17 +204,85 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 .btn-secondary-act{border-color:rgba(168,85,247,.55)}.btn-tertiary-act{border-color:rgba(16,185,129,.55)}
 .action-btn.pressed{transform:scale(.9);filter:brightness(1.35);border-color:#fff}
 .controls-hint-bar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);z-index:24;pointer-events:none;padding:3px 10px;border-radius:999px;background:rgba(11,15,25,.75);color:var(--muted);font-size:.66rem;white-space:nowrap}
-@media(max-width:960px){.chess2d-root{padding:58px 8px 138px;align-items:flex-start}.chess2d-layout{flex-direction:column}.chess2d-side{width:100%;max-width:455px}.chess-board-wrap{width:min(44vh,90vw,375px);height:min(44vh,90vw,375px)}}
-@media(max-width:720px){.t-btn span.hide-sm,.controls-hint-bar{display:none}.joystick-zone{width:100px;height:100px}.joystick-knob{width:38px;height:38px}.action-btn{width:50px;height:50px}.btn-primary-act{width:62px;height:62px}.rl-boost-gauge{right:14px;bottom:146px;width:76px;height:76px}.rl-boost-num{font-size:1.25rem}.rl-boost-lbl{bottom:8px;font-size:.46rem}.rl-replay-badge{top:72px;font-size:.72rem;padding:5px 11px}.br-veh-btn{bottom:126px;right:12px;font-size:.74rem;padding:8px 12px}.gsnake-root,.ms-root{padding:54px 8px 130px;justify-content:flex-start}.gsnake-canvas{width:min(45vh,90vw,360px);height:calc(min(45vh,90vw,360px)*15/17)}.tetris-root{padding:56px 8px 134px;align-items:flex-start}.tetris-canvas{height:min(45vh,370px);width:calc(min(45vh,370px)/2)}.tetris-side{width:86px}}
+@media(max-width:960px){.nx-hero{grid-template-columns:1fr;padding:18px}.nx-spot-card{height:165px}.chess2d-root{padding:58px 8px 138px;align-items:flex-start}.chess2d-layout{flex-direction:column}.chess2d-side{width:100%;max-width:455px}.chess-board-wrap{width:min(44vh,90vw,375px);height:min(44vh,90vw,375px)}}
+@media(max-width:720px){.navbar{padding:10px 12px}.nx-live-pill,.nx-search-kbd{display:none}.portal-container{padding:14px 12px 48px}.nx-spot-thumbs{grid-template-columns:repeat(2,1fr)}.games-grid{grid-template-columns:1fr}.t-btn span.hide-sm,.controls-hint-bar{display:none}.joystick-zone{width:100px;height:100px}.joystick-knob{width:38px;height:38px}.action-btn{width:50px;height:50px}.btn-primary-act{width:62px;height:62px}.rl-boost-gauge{right:14px;bottom:146px;width:76px;height:76px}.rl-boost-num{font-size:1.25rem}.rl-boost-lbl{bottom:8px;font-size:.46rem}.rl-replay-badge{top:72px;font-size:.72rem;padding:5px 11px}.br-veh-btn{bottom:126px;right:12px;font-size:.74rem;padding:8px 12px}.gsnake-root,.ms-root{padding:54px 8px 130px;justify-content:flex-start}.gsnake-canvas{width:min(45vh,90vw,360px);height:calc(min(45vh,90vw,360px)*15/17)}.tetris-root{padding:56px 8px 134px;align-items:flex-start}.tetris-canvas{height:min(45vh,370px);width:calc(min(45vh,370px)/2)}.tetris-side{width:86px}}
 </style>
 </head>
 <body>
-<header class="navbar"><div class="nav-inner"><div class="brand" id="logoBtn"><div class="brand-icon">N3</div><div><span class="brand-title">NEXUS 3D</span><span class="brand-sub">WebGL Arcade Hub</span></div></div><input type="text" id="searchInput" class="search-input" placeholder="Buscar juegos..." autocomplete="off" /><nav class="filter-pills" id="categoryFilters"><button class="filter-btn active" data-cat="Todos">Todos</button><button class="filter-btn" data-cat="Deportes">Deportes</button><button class="filter-btn" data-cat="Estrategia">Estrategia</button><button class="filter-btn" data-cat="Arcade">Arcade</button></nav></div></header>
+<header class="navbar">
+<div class="nav-inner">
+<div class="brand" id="logoBtn">
+<div class="brand-icon">N3</div>
+<div><span class="brand-title">NEXUS 3D</span><span class="brand-sub">Pro Gaming Hub</span></div>
+</div>
+<div class="nx-search-wrap">
+<span class="nx-search-ico">🔍</span>
+<input type="text" id="searchInput" class="search-input" placeholder="Buscar juego, modo o género..." autocomplete="off" />
+<span class="nx-search-kbd" id="searchKbd">/</span>
+<button class="nx-search-clear" id="searchClear" type="button" title="Limpiar búsqueda">✕</button>
+</div>
+<div class="nx-nav-right">
+<div class="nx-live-pill"><span class="nx-live-dot"></span>34.2k en línea</div>
+<nav class="filter-pills" id="categoryFilters">
+<button class="filter-btn active" data-cat="Todos">Todos</button>
+<button class="filter-btn" data-cat="Online">🌐 Online P2P</button>
+<button class="filter-btn" data-cat="Arcade">Arcade</button>
+<button class="filter-btn" data-cat="Estrategia">Estrategia</button>
+<button class="filter-btn" data-cat="Deportes">Deportes</button>
+<button class="filter-btn" data-cat="Favoritos">♥ Favoritos</button>
+</nav>
+</div>
+</div>
+</header>
+
 <main class="portal-container">
-<section class="hero-banner"><div><h1 class="hero-title">Tu plataforma gamer <span>3D &amp; Arcade</span> instantánea</h1><p class="hero-desc">Battle Royale 3D mundo abierto con Online real P2P (juega con amigos desde otros celulares/PCs), Car Soccer 3D con Modo Solo y Online real + repeticiones de goles + cuenta regresiva 3-2-1, Subway Runner 3D, Ajedrez Chess.com, Buscaminas Pro, Snake 2D, Tetris Neon y Space Arena 3D.</p></div><div class="hero-stats"><div class="stat-chip"><div class="stat-val">34.2k</div><div class="stat-lbl">Jugadores</div></div><div class="stat-chip"><div class="stat-val">8</div><div class="stat-lbl">Juegos</div></div></div></section>
-<div class="section-head"><h2 class="section-title" id="sectionHeading">Catálogo Destacado</h2><span class="results-count" id="resultsCount">8 juegos</span></div>
+<section class="nx-hero" id="heroSpotlight">
+<div class="nx-hero-glow" id="spotGlow"></div>
+<div class="nx-hero-info">
+<div class="nx-spot-badges">
+<span class="nx-badge-hot">🔥 DESTACADO DEL DÍA</span>
+<span class="nx-badge-tech" id="spotBadge">ONLINE P2P</span>
+</div>
+<h1 class="hero-title" id="spotTitle"><span>Nexus Royale 3D</span></h1>
+<p class="hero-desc" id="spotDesc"></p>
+<div class="nx-hero-tags" id="spotTags"></div>
+<div class="nx-hero-actions">
+<button class="nx-cta-main" id="spotPlayBtn" type="button">▶ Jugar Ahora</button>
+<button class="nx-cta-sec" id="spotNextBtn" type="button">↻ Siguiente destacado</button>
+</div>
+</div>
+<div class="nx-hero-stage">
+<div class="nx-spot-card" id="spotCard">
+<div class="nx-spot-grid"></div>
+<span class="nx-spot-art" id="spotArt">🪂🚁</span>
+<div class="nx-spot-meta">
+<span id="spotMetaLeft">● 9.4k jugando</span>
+<span style="color:#fde047" id="spotMetaRight">★ 4.9 · Instantáneo</span>
+</div>
+</div>
+<div class="nx-spot-thumbs" id="spotThumbs"></div>
+</div>
+</section>
+
+<section class="nx-recent" id="recentSection">
+<div class="section-head" style="margin-bottom:4px">
+<h2 class="section-title" style="font-size:1rem">Jugados Recientemente</h2>
+</div>
+<div class="nx-recent-row" id="recentRow"></div>
+</section>
+
+<div class="section-head">
+<h2 class="section-title" id="sectionHeading">Catálogo Completo</h2>
+<span class="results-count" id="resultsCount">8 juegos</span>
+</div>
 <section class="games-grid" id="gamesGrid"></section>
+
+<footer class="nx-footer">
+<span><b>NEXUS 3D</b> · Plataforma WebGL &amp; Arcade Instantánea</span>
+<span>Compatible con Teclado, Mouse, Joystick Táctil y Multijugador P2P</span>
+</footer>
 </main>
+
 <div class="theater-overlay" id="theaterOverlay">
 <div class="theater-topbar"><div style="display:flex;align-items:center;gap:10px;min-width:0"><button class="t-btn t-btn-back" id="btnBackMenu">← Volver</button><span class="theater-game-title" id="theaterTitle">Juego</span></div><div class="theater-actions"><button class="t-btn" id="btnRestartGame">↻ <span class="hide-sm">Reiniciar</span></button><button class="t-btn" id="btnFullscreen">⛶ <span class="hide-sm">Pantalla completa</span></button></div></div>
 <div class="game-stage" id="gameStage">
@@ -341,10 +460,7 @@ _hud(){const l=this.tot-this.flags,bst=this.best[this.diff]!==null?`${this.best[
 _ban(t,txt){document.getElementById('bannerTitle').textContent=t;document.getElementById('bannerText').textContent=txt;const b=document.getElementById('bannerBtn');b.textContent='Nueva Partida';b.onclick=()=>this._reset();this.bannerEl.classList.add('visible');}
 _loop(){let last=performance.now();const f=now=>{if(this.destroyed)return;this.animId=requestAnimationFrame(f);const dt=Math.min((now-last)/1000,.05);last=now;if(!this.first&&!this.over){this.t+=dt;this._hud();}const inp=controls.getState();if(this.cd>0)this.cd-=dt;if(this.cd<=0&&(Math.abs(inp.x)>.45||Math.abs(inp.y)>.45)){if(Math.abs(inp.x)>Math.abs(inp.y))this.cursor.c=Math.max(0,Math.min(this.cols-1,this.cursor.c+Math.sign(inp.x)));else this.cursor.r=Math.max(0,Math.min(this.rows-1,this.cursor.r-Math.sign(inp.y)));this.cd=.16;this._draw();}if(inp.justPressed.accel)this._flag(this.cursor.r,this.cursor.c);if(inp.justPressed.jump)this._togMode();if(inp.justPressed.action){if(this.flagMode)this._flag(this.cursor.r,this.cursor.c);else{this._rev(this.cursor.r,this.cursor.c);this._draw();this._hud();}}};this.animId=requestAnimationFrame(f);}
 destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);this.bannerEl.classList.remove('visible');if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);}
-}
-/* === FIN PARTE 1 DE 4 — PEGA LA PARTE 2 JUSTO DEBAJO === */
- /* === INICIO PARTE 2 DE 4 === */
-/* 5. NEON RUNNER 3D */
+}l
  /* === INICIO PARTE 2 DE 4 === */
 /* 5. NEON RUNNER 3D — EDICIÓN PRO CON TEXTURAS HD Y GRÁFICOS AVANZADOS */
 class NeonRunnerGame extends BaseGame3D{
@@ -2127,7 +2243,6 @@ destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.an
 }
 /* === FIN PARTE 3 DE 4 — PEGA LA PARTE 4 JUSTO DEBAJO === */
  /* === INICIO PARTE 4 DE 4 === */
-/* 9. CHESS ARENA 2D */
 /* === INICIO PARTE 4 DE 4 === */
 /* 9. CHESS ARENA 2D — ESTILO CHESS.COM PRO CON DASHBOARD */
 const CHESS_BOTS=[
@@ -2726,16 +2841,114 @@ _dmg(a){this.hp-=a;this.inv=.75;this._boom(this.ship.position,0xef4444,14);if(th
 }
 
 /* 12. CONTROLADOR DEL PORTAL */
-const grid=document.getElementById('gamesGrid'),srch=document.getElementById('searchInput'),cats=document.getElementById('categoryFilters'),cnt=document.getElementById('resultsCount'),head=document.getElementById('sectionHeading'),th=document.getElementById('theaterOverlay'),tTitle=document.getElementById('theaterTitle'),stage=document.getElementById('gameStage'),hp=document.getElementById('hudPrimary'),hs=document.getElementById('hudSecondary'),ban=document.getElementById('gameBanner'),hint=document.getElementById('controlsHintBar');
-let curCat='Todos',curQ='',actId=null,actInst=null;
+const PORTAL_META={
+'battle-royale':{acc:'#00f0ff',rating:'4.9',mode:'🌐 Online 1–16',ctrl:'📱 Táctil & PC'},
+'neon-runner':{acc:'#a855f7',rating:'4.8',mode:'⚡ 1 Jugador 3D',ctrl:'📱 Táctil & PC'},
+'car-soccer':{acc:'#f97316',rating:'4.9',mode:'🌐 1v1 Online / Bot',ctrl:'🏎️ 3D Físicas'},
+'chess-2d':{acc:'#81b64c',rating:'4.9',mode:'🤖 8 Bots (250–5800)',ctrl:'♟️ Chess Pro'},
+'buscaminas':{acc:'#ef4444',rating:'4.7',mode:'🧠 3 Niveles',ctrl:'🚩 Récords'},
+'google-snake':{acc:'#84cc16',rating:'4.8',mode:'🐍 Clásico 2D',ctrl:'🎨 3 Colores'},
+'tetris-neon':{acc:'#38bdf8',rating:'4.8',mode:'🧱 Hold & Ghost',ctrl:'⚡ Arcade'},
+'space-arena':{acc:'#ec4899',rating:'4.7',mode:'🚀 Oleadas 3D',ctrl:'🛸 Combate'}
+};
+const SPOT_IDS=['battle-royale','car-soccer','neon-runner','chess-2d'];
+
+const grid=document.getElementById('gamesGrid'),srch=document.getElementById('searchInput'),srchClr=document.getElementById('searchClear'),srchKbd=document.getElementById('searchKbd'),cats=document.getElementById('categoryFilters'),cnt=document.getElementById('resultsCount'),head=document.getElementById('sectionHeading'),th=document.getElementById('theaterOverlay'),tTitle=document.getElementById('theaterTitle'),stage=document.getElementById('gameStage'),hp=document.getElementById('hudPrimary'),hs=document.getElementById('hudSecondary'),ban=document.getElementById('gameBanner'),hint=document.getElementById('controlsHintBar');
+const spotHero=document.getElementById('heroSpotlight'),spotGlow=document.getElementById('spotGlow'),spotBadge=document.getElementById('spotBadge'),spotTitle=document.getElementById('spotTitle'),spotDesc=document.getElementById('spotDesc'),spotTags=document.getElementById('spotTags'),spotCard=document.getElementById('spotCard'),spotArt=document.getElementById('spotArt'),spotMetaL=document.getElementById('spotMetaLeft'),spotMetaR=document.getElementById('spotMetaRight'),spotThumbs=document.getElementById('spotThumbs'),spotPlay=document.getElementById('spotPlayBtn'),spotNext=document.getElementById('spotNextBtn');
+const recSec=document.getElementById('recentSection'),recRow=document.getElementById('recentRow');
+
+let curCat='Todos',curQ='',actId=null,actInst=null,spotIdx=0,spotPaused=false;
+let favs=[];try{favs=JSON.parse(localStorage.getItem('nexus_favs')||'[]');}catch{favs=[];}
+let recents=[];try{recents=JSON.parse(localStorage.getItem('nexus_recent')||'[]');}catch{recents=[];}
+
+function saveFavs(){try{localStorage.setItem('nexus_favs',JSON.stringify(favs));}catch{}}
+function saveRecent(id){
+recents=[id,...recents.filter(x=>x!==id)].slice(0,5);
+try{localStorage.setItem('nexus_recent',JSON.stringify(recents));}catch{}
+renderRecent();
+}
+function renderRecent(){
+const items=recents.map(id=>GAMES_CATALOG.find(g=>g.id===id)).filter(Boolean);
+recSec.classList.toggle('vis',items.length>0);
+recRow.innerHTML=items.map(g=>`<button class="nx-recent-pill" data-id="${g.id}" type="button"><span style="font-size:1.2rem">${g.icon}</span><span>${g.title}</span><span style="color:var(--cyan);font-size:.74rem">▶</span></button>`).join('');
+recRow.querySelectorAll('.nx-recent-pill').forEach(b=>b.onclick=()=>openGame(b.dataset.id));
+}
+function updateFilterCounts(){
+const counts={
+Todos:GAMES_CATALOG.length,
+Online:GAMES_CATALOG.filter(g=>g.badge.includes('ONLINE')).length,
+Arcade:GAMES_CATALOG.filter(g=>g.category==='Arcade').length,
+Estrategia:GAMES_CATALOG.filter(g=>g.category==='Estrategia').length,
+Deportes:GAMES_CATALOG.filter(g=>g.category==='Deportes').length,
+Favoritos:favs.length
+};
+cats.querySelectorAll('.filter-btn').forEach(b=>{
+const cat=b.dataset.cat,lbl={Todos:'Todos',Online:'🌐 Online P2P',Arcade:'Arcade',Estrategia:'Estrategia',Deportes:'Deportes',Favoritos:'♥ Favoritos'}[cat]||cat;
+b.innerHTML=`${lbl} <span class="cnt">${counts[cat]??0}</span>`;
+});
+}
+function renderSpotlight(){
+const id=SPOT_IDS[spotIdx%SPOT_IDS.length],g=GAMES_CATALOG.find(x=>x.id===id)||GAMES_CATALOG[0],m=PORTAL_META[g.id]||{acc:'#00f0ff',rating:'4.8',mode:'WebGL',ctrl:'Instantáneo'};
+spotGlow.style.background=m.acc;
+spotBadge.textContent=g.badge;
+spotTitle.innerHTML=`<span>${g.title}</span>`;
+spotDesc.textContent=g.desc;
+spotTags.innerHTML=`<span class="nx-chip">${m.mode}</span><span class="nx-chip">${m.ctrl}</span><span class="nx-chip">★ ${m.rating}</span>`;
+spotCard.style.background=g.bg;
+spotArt.textContent=g.icon;
+spotMetaL.textContent=`● ${g.players} jugando ahora`;
+spotMetaR.textContent=`★ ${m.rating} · ${g.category}`;
+spotPlay.onclick=()=>openGame(g.id);
+spotCard.onclick=()=>openGame(g.id);
+spotThumbs.innerHTML=SPOT_IDS.map((sid,i)=>{
+const sg=GAMES_CATALOG.find(x=>x.id===sid);
+return`<button class="nx-spot-thumb ${i===spotIdx?'active':''}" data-si="${i}" type="button"><span>${sg.icon}</span><span class="t-nm">${sg.title}</span></button>`;
+}).join('');
+spotThumbs.querySelectorAll('.nx-spot-thumb').forEach(b=>b.onclick=()=>{spotIdx=+b.dataset.si;renderSpotlight();});
+}
+spotNext.onclick=()=>{spotIdx=(spotIdx+1)%SPOT_IDS.length;renderSpotlight();};
+spotHero.onmouseenter=()=>spotPaused=true;
+spotHero.onmouseleave=()=>spotPaused=false;
+setInterval(()=>{if(!actId&&!spotPaused){spotIdx=(spotIdx+1)%SPOT_IDS.length;renderSpotlight();}},7000);
 
 function renderCatalog(){
-const q=curQ.trim().toLowerCase(),fl=GAMES_CATALOG.filter(g=>(curCat==='Todos'||g.category===curCat)&&(!q||g.title.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q)));
-head.textContent=curCat==='Todos'?'Catálogo Destacado':`Categoría: ${curCat}`;
+updateFilterCounts();
+const q=curQ.trim().toLowerCase(),fl=GAMES_CATALOG.filter(g=>{
+const matchCat=curCat==='Todos'||(curCat==='Online'&&g.badge.includes('ONLINE'))||(curCat==='Favoritos'&&favs.includes(g.id))||g.category===curCat;
+const matchQ=!q||g.title.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q)||g.category.toLowerCase().includes(q)||g.badge.toLowerCase().includes(q);
+return matchCat&&matchQ;
+});
+const titles={Todos:'Catálogo Completo',Online:'Multijugador Online P2P',Favoritos:'Tus Favoritos'};
+head.textContent=titles[curCat]||`Categoría: ${curCat}`;
 cnt.textContent=`${fl.length} ${fl.length===1?'juego':'juegos'}`;
-if(!fl.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:50px"><h3>Sin resultados</h3></div>`;return;}
-grid.innerHTML=fl.map(g=>`<article class="game-card" data-id="${g.id}"><div class="card-thumb" style="background:${g.bg}"><span class="thumb-art">${g.icon}</span><span class="tag-3d">${g.badge}</span><span class="tag-cat">${g.category}</span></div><div class="card-body"><div class="card-title-row"><h3 class="card-title">${g.title}</h3><span class="players-count">● ${g.players}</span></div><p class="card-desc">${g.desc}</p><button class="play-btn" type="button">▶ Jugar Ahora</button></div></article>`).join('');
+if(!fl.length){
+grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:54px 20px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.12);border-radius:18px"><h3 style="margin-bottom:6px">No encontramos juegos aquí</h3><p style="color:var(--muted);font-size:.86rem">Prueba otro filtro o limpia la búsqueda.</p></div>`;
+return;
+}
+grid.innerHTML=fl.map(g=>{
+const m=PORTAL_META[g.id]||{acc:'#00f0ff',rating:'4.8',mode:'WebGL',ctrl:'Instantáneo'},isFav=favs.includes(g.id),isOn=g.badge.includes('ONLINE');
+return`<article class="game-card" data-id="${g.id}" style="--acc:${m.acc}">
+<div class="card-thumb" style="background:${g.bg}">
+<span class="thumb-art">${g.icon}</span>
+<span class="tag-3d ${isOn?'online':''}">${isOn?'<span class="nx-live-dot"></span>':''}${g.badge}</span>
+<button class="nx-fav-btn ${isFav?'active':''}" data-fav="${g.id}" type="button" title="Favorito">${isFav?'♥':'♡'}</button>
+<span class="tag-cat">${g.category}</span>
+<span class="nx-rating-tag">★ ${m.rating}</span>
+</div>
+<div class="card-body">
+<div class="card-title-row"><h3 class="card-title">${g.title}</h3><span class="players-count">● ${g.players}</span></div>
+<p class="card-desc">${g.desc}</p>
+<div class="nx-meta-row"><span class="nx-meta-tag">${m.mode}</span><span class="nx-meta-tag">${m.ctrl}</span></div>
+<button class="play-btn" type="button">▶ Jugar Ahora</button>
+</div>
+</article>`;
+}).join('');
 grid.querySelectorAll('.game-card').forEach(c=>c.onclick=()=>openGame(c.dataset.id));
+grid.querySelectorAll('.nx-fav-btn').forEach(b=>b.onclick=e=>{
+e.stopPropagation();const id=b.dataset.fav;
+if(favs.includes(id))favs=favs.filter(x=>x!==id);else favs.push(id);
+saveFavs();renderCatalog();
+});
 }
 function instantiateGame(id){
 if(actInst){actInst.destroy();actInst=null;}controls.reset();
@@ -2751,16 +2964,23 @@ else if(id==='google-snake')actInst=new GoogleSnake2DGame(...args);
 else if(id==='tetris-neon')actInst=new TetrisGame(...args);
 else if(id==='space-arena')actInst=new SpaceArenaGame(...args);
 }
-function openGame(id){actId=id;th.classList.add('active');document.body.style.overflow='hidden';requestAnimationFrame(()=>instantiateGame(id));}
+function openGame(id){actId=id;saveRecent(id);th.classList.add('active');document.body.style.overflow='hidden';requestAnimationFrame(()=>instantiateGame(id));}
 function closeGame(){if(actInst){actInst.destroy();actInst=null;}actId=null;controls.setLabels({accel:'Acelerar',jump:'Saltar',action:'Acción'},null);controls.reset();th.classList.remove('active');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
 function restartActiveGame(){if(actId)instantiateGame(actId);}
-srch.oninput=e=>{curQ=e.target.value;renderCatalog();};
+
+function syncSearchUI(){const has=srch.value.length>0;srchClr.classList.toggle('vis',has);srchKbd.style.display=has?'none':'block';}
+srch.oninput=e=>{curQ=e.target.value;syncSearchUI();renderCatalog();};
+srchClr.onclick=()=>{curQ='';srch.value='';syncSearchUI();renderCatalog();srch.focus();};
+window.addEventListener('keydown',e=>{
+if(actId||document.activeElement?.tagName==='INPUT')return;
+if(e.key==='/'){e.preventDefault();srch.focus();}
+});
 cats.onclick=e=>{const b=e.target.closest('.filter-btn');if(!b)return;cats.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');curCat=b.dataset.cat;renderCatalog();};
-document.getElementById('logoBtn').onclick=()=>{curCat='Todos';curQ='';srch.value='';cats.querySelectorAll('.filter-btn').forEach(x=>x.classList.toggle('active',x.dataset.cat==='Todos'));renderCatalog();};
+document.getElementById('logoBtn').onclick=()=>{curCat='Todos';curQ='';srch.value='';syncSearchUI();cats.querySelectorAll('.filter-btn').forEach(x=>x.classList.toggle('active',x.dataset.cat==='Todos'));renderCatalog();};
 document.getElementById('btnBackMenu').onclick=closeGame;
 document.getElementById('btnRestartGame').onclick=restartActiveGame;
 document.getElementById('btnFullscreen').onclick=()=>{if(!document.fullscreenElement)th.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{});};
-renderCatalog();
+renderSpotlight();renderRecent();renderCatalog();
 })();
 </script>
 </body>
