@@ -1,4 +1,4 @@
-<!-- === INICIO PARTE 1 DE 5 === -->
+<!-- === INICIO PARTE 1 DE 6 === -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -212,7 +212,7 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 <div class="nav-inner">
 <div class="brand" id="logoBtn"><div class="brand-icon">N3</div><div><span class="brand-title">NEXUS 3D</span><span class="brand-sub">WebGL &amp; P2P Arcade</span></div></div>
 <div class="nav-right">
-<div class="search-wrap"><input type="text" id="searchInput" class="search-input" placeholder="Buscar entre 10 juegos..." autocomplete="off" /></div>
+<div class="search-wrap"><input type="text" id="searchInput" class="search-input" placeholder="Buscar entre 12 juegos..." autocomplete="off" /></div>
 <nav class="filter-pills" id="categoryFilters"><button class="filter-btn active" data-cat="Todos">Todos</button><button class="filter-btn" data-cat="Deportes">Deportes</button><button class="filter-btn" data-cat="Estrategia">Estrategia</button><button class="filter-btn" data-cat="Arcade">Arcade</button></nav>
 <button class="nx-profile-pill" id="nxProfileBtn" type="button" title="Cambiar apodo"><span class="nx-lv-badge" id="nxLvBadge">NV 1</span><span id="nxNickLbl">Jugador</span></button>
 <button class="nx-mute-btn" id="nxMuteBtn" type="button" title="Silenciar / Activar sonido">🔊</button>
@@ -224,7 +224,7 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 <div class="hero-content">
 <div class="hero-kicker"><span class="hero-dot"></span> NEXUS ENGINE 2.0 · ONLINE P2P + 3D</div>
 <h1 class="hero-title">Tu plataforma gamer <span>3D &amp; Arcade</span> en vivo</h1>
-<p class="hero-desc">Juega al instante sin descargas: Battle Royale 3D en mundo abierto, fútbol con carros y repeticiones online 1v1, Geometry Dash con 19 niveles, Temple Run 3D, ajedrez hasta 5800 ELO y clásicos arcade.</p>
+<p class="hero-desc">Juega al instante sin descargas: Battle Royale 3D en mundo abierto, fútbol con carros online 1v1, Jetpack Joyride, Mi Pou Virtual, Geometry Dash, Temple Run 3D, ajedrez hasta 5800 ELO y clásicos arcade.</p>
 <div class="hero-features">
 <span class="hero-feat">🌐 Online P2P con Amigos</span>
 <span class="hero-feat">⚡ Gráficos 3D WebGL</span>
@@ -235,7 +235,7 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 <button class="hero-cta" id="heroFeaturedBtn" type="button">▶ Jugar Destacado</button>
 <button class="hero-cta-sec" id="heroRandomBtn" type="button">🎲 Juego Sorpresa</button>
 <div class="hero-stats">
-<div class="stat-chip"><div class="stat-val" id="statGamesVal">10</div><div class="stat-lbl">Juegos</div></div>
+<div class="stat-chip"><div class="stat-val" id="statGamesVal">12</div><div class="stat-lbl">Juegos</div></div>
 <div class="stat-chip"><div class="stat-val" id="statXpVal">0</div><div class="stat-lbl">Tu XP</div></div>
 <div class="stat-chip"><div class="stat-val">0 MB</div><div class="stat-lbl">Instalación</div></div>
 </div>
@@ -273,7 +273,7 @@ button,.game-card,.c-sq,.bot-card,.ms-cell{touch-action:manipulation}
 <div class="pad-shadow"></div>
 </div>
 </section>
-<div class="section-head"><h2 class="section-title" id="sectionHeading">Catálogo Destacado</h2><span class="results-count" id="resultsCount">10 juegos</span></div>
+<div class="section-head"><h2 class="section-title" id="sectionHeading">Catálogo Destacado</h2><span class="results-count" id="resultsCount">12 juegos</span></div>
 <section class="games-grid" id="gamesGrid"></section>
 <footer class="portal-footer">
 <span>⚡ <b>NEXUS 3D</b> — Portal Gamer WebGL &amp; Arcade P2P</span>
@@ -362,11 +362,13 @@ NexusFX.syncUI();NexusProfile.render();
 const GAMES_CATALOG=[
 {id:'battle-royale',title:'Nexus Royale 3D',category:'Arcade',badge:'ONLINE P2P',players:'9.4k',rating:'4.9',bg:'linear-gradient(135deg,#1e1b4b,#0ea5e9)',icon:'🪂🚁',desc:'Battle Royale HD con Online P2P por código: salta del autobús de batalla, abre cofres en torres y casas, construye muros y pilota carros, helicópteros y aviones.',labels:{accel:'Construir',jump:'Saltar',action:'Disparar'},hint:'WASD: Mover/Pilotar | E o F: Subir/Bajar vehículo | Espacio/Clic: Disparar | Shift: Muro/Bajar | Q: Saltar/Subir'},
 {id:'car-soccer',title:'Car Soccer 3D',category:'Deportes',badge:'ONLINE P2P',players:'8.2k',rating:'4.9',bg:'linear-gradient(135deg,#0c4a6e,#ea580c)',icon:'🏎️⚽',desc:'Estadio gigante estilo Rocket League con Modo Solo y Online 1v1 real por internet: sube por las paredes, haz flips aéreos, demoliciones y mira repeticiones de gol.',labels:{accel:'Acelerar',jump:'Saltar',action:'Nitro'},hint:'WASD/Flechas: Conducir (¡sube a las paredes!) | Espacio x2: Salto/Flip | E/F/Enter: Nitro | Shift: Acelerar | Q: Cámara'},
+{id:'jetpack-joyride',title:'Jetpack Joyride 2D',category:'Arcade',badge:'2D ACCIÓN',players:'8.9k',rating:'4.9',bg:'linear-gradient(135deg,#0f172a,#f97316)',icon:'🚀⚡',desc:'Sobrevuela un laboratorio secreto con jetpack ametralladora: esquiva rayos láser y misiles teledirigidos, recoge monedas, pilota el Robot Titán y el Traje Gravedad.',labels:{accel:'Tienda',jump:'Volar',action:'Volar'},hint:'Mantén Espacio / W / Clic / Toque en pantalla para volar | Suelta para caer | Tienda de Jetpacks y Gadgets'},
+{id:'pou-pet',title:'Mi Pou Virtual',category:'Arcade',badge:'MASCOTA 2D',players:'9.1k',rating:'4.9',bg:'linear-gradient(135deg,#78350f,#facc15)',icon:'🥔🫧',desc:'Cuida a tu propia mascota Pou: dale de comer en la cocina, báñalo con jabón y ducha, juega 2 minijuegos para ganar monedas, vístele en la tienda y apaga la luz para dormir.',labels:{accel:'Cuarto',jump:'Saltar',action:'Acción'},hint:'Arrastra comida, jabón y ducha | En Minijuegos usa A/D, Flechas o Arrastra el dedo | Todo se guarda automáticamente'},
 {id:'neon-runner',title:'Neon Runner 3D',category:'Arcade',badge:'3D PRO',players:'7.1k',rating:'4.8',bg:'linear-gradient(135deg,#0284c7,#7c3aed)',icon:'🛹🚆',desc:'Estilo Subway Surfers en ciudad cyberpunk: 3 vías con trenes en marcha, rampas escalables, hoverboard protector, súper botas, imán y récord guardado.',labels:{accel:'Tabla',jump:'Saltar',action:'Deslizar'},hint:'Deslizar o A/D: Carril | Espacio/W: Saltar | S/Enter: Rodar | Doble toque/Shift: Hoverboard'},
 {id:'temple-run',title:'Temple Run 3D',category:'Arcade',badge:'3D PRO',players:'8.6k',rating:'4.9',bg:'linear-gradient(135deg,#78350f,#15803d)',icon:'🗿🔥',desc:'Escapa de los monos demoníacos por un templo antiguo: giros reales de 90°, bifurcaciones en T, abismos, puentes rotos, raíces y escudo del ídolo.',labels:{accel:'Escudo',jump:'Saltar',action:'Deslizar'},hint:'A/D o Deslizar Izq/Der: Carril y Girar en esquinas | W/Espacio/Arriba: Saltar | S/Abajo: Deslizar | Shift/Doble toque: Escudo'},
 {id:'geometry-dash',title:'Geometry Dash 2D',category:'Arcade',badge:'19 NIVELES',players:'8.7k',rating:'4.9',bg:'linear-gradient(135deg,#0284c7,#10b981)',icon:'🟦🔺',desc:'Salta, vuela en nave, cambia gravedad y supera 19 niveles épicos con música sincronizada, portales de 4 modos y garaje para personalizar tu cubo y nave.',labels:{accel:'Niveles',jump:'Saltar',action:'Saltar'},hint:'Espacio / W / Flecha Arriba / Clic o Toque: Saltar y volar | Shift: Menú de niveles'},
 {id:'chess-2d',title:'Chess Arena 2D',category:'Estrategia',badge:'HASTA 5800 ELO',players:'4.6k',rating:'4.8',bg:'linear-gradient(135deg,#4d7c0f,#262421)',icon:'♔♟️',desc:'Ajedrez estilo Chess.com con piezas Staunton SVG, barra de evaluación en vivo, reloj, pistas, 8 bots ilustrados (250 a 5800 ELO) y historial de victorias.',labels:{accel:'Bots',jump:'Centro',action:'Elegir'},hint:'Clic/Toque en casillas o Joystick + Elegir | Shift: Cambiar Bot | Espacio: Centrar'},
-{id:'buscaminas',title:'Buscaminas Pro',category:'Estrategia',badge:'2D PRO',players:'3.2k',rating:'4.7',bg:'linear-gradient(135deg,#1e293b,#7f1d1d)',icon:'💣🚩',desc:'Campo minado neón con casillas 3D táctiles, primer clic seguro, acorde rápido, banderas con clic derecho o mantener presionado en celular y récords guardados.',labels:{accel:'Bandera',jump:'Modo',action:'Abrir'},hint:'Clic Izq: Abrir | Clic Der o Mantener en móvil: Bandera | Clic en número: Acorde'},
+{id:'buscaminas',title:'Buscaminas Pro',category:'Estrategia',badge:'2D PRO',players:'3.2k',rating:'4.7',bg:'linear-gradient(135deg,#1e293b,#7f1d1d)',icon:'💣🚩',desc:'Campo minado neón con casillas 3D táctiles, primer clic seguro, acorde rápido, banderas con clic derecho o mantener presionado en celular y récords guardados.',labels:{accel:'Bandera',jump:'Modo',action:'Abrir'},hint:'Clic Izq: Abrir | Clic Der o Mantener en móvil: Bandera 🚩 | Clic en número: Acorde'},
 {id:'google-snake',title:'Snake Pro 2D',category:'Arcade',badge:'2D FLUIDO',players:'4.3k',rating:'4.8',bg:'linear-gradient(135deg,#578a34,#aad751)',icon:'🐍🍎',desc:'La serpiente clásica con movimiento ultra fluido, ojos que siguen la fruta, manzanas doradas bonus, combos, skins, partículas y récord persistente.',labels:{accel:'Color',jump:'Turbo',action:'Turbo'},hint:'Deslizar / WASD / Flechas: Girar | Espacio/Botón: Turbo | Shift: Color'},
 {id:'tetris-neon',title:'Tetris Neon',category:'Estrategia',badge:'ARCADE PRO',players:'3.5k',rating:'4.8',bg:'linear-gradient(135deg,#171236,#0f172a)',icon:'🧱✨',desc:'El clásico rompecabezas neón con sombra fantasma, pieza guardada (Hold), combos, caída instantánea, sonidos retro y tabla de récord.',labels:{accel:'Guardar',jump:'Caer',action:'Rotar'},hint:'Izq/Der: Mover | Abajo: Bajar | W/Enter: Rotar | Espacio: Caer | Shift: Guardar'},
 {id:'space-arena',title:'3D Space Arena',category:'Arcade',badge:'3D COMBATE',players:'2.8k',rating:'4.7',bg:'linear-gradient(135deg,#050816,#581c87)',icon:'🚀🛸',desc:'Combate espacial 3D en arena de asteroides y ovnis con jefes de oleada, mejoras de doble láser, escudo recargable y turbo dash.',labels:{accel:'Impulso',jump:'Dash',action:'Disparar'},hint:'WASD/Flechas: Pilotar | Espacio/Enter: Disparar | Shift: Impulso | Q: Dash'}
@@ -617,7 +619,7 @@ this.animId=requestAnimationFrame(f);
 }
 destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);this.bannerEl.classList.remove('visible');if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);}
 }
-/* === FIN PARTE 1 DE 5 — PEGA LA PARTE 2 JUSTO DEBAJO === */
+/* === FIN PARTE 1 DE 6 — PEGA LA PARTE 2 JUSTO DEBAJO === */
 /* === INICIO PARTE 2 DE 5 === */
 const NR_SKINS=[
 {n:'Cyber Azul',j:0x0284c7,p:0x1e3a8a,neon:0x00f0ff,acc:0xef4444},
