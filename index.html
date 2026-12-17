@@ -620,7 +620,10 @@ this.animId=requestAnimationFrame(f);
 destroy(){this.destroyed=true;if(this.animId!==null)cancelAnimationFrame(this.animId);this.bannerEl.classList.remove('visible');if(this.root?.parentNode)this.root.parentNode.removeChild(this.root);}
 }
 /* === FIN PARTE 1 DE 6 — PEGA LA PARTE 2 JUSTO DEBAJO === */
-/* === INICIO PARTE 2 DE 5 === */
+
+
+
+/* === INICIO PARTE 2 DE 6 === */
 const NR_SKINS=[
 {n:'Cyber Azul',j:0x0284c7,p:0x1e3a8a,neon:0x00f0ff,acc:0xef4444},
 {n:'Samurai Carmesí',j:0xb91c1c,p:0x111827,neon:0xfacc15,acc:0xf97316},
@@ -641,7 +644,13 @@ try{this.best=Math.max(0,parseInt(localStorage.getItem('nexus_nr_best')||'0',10)
 try{this.skinIdx=Math.max(0,parseInt(localStorage.getItem('nexus_nr_skin')||'0',10)||0)%NR_SKINS.length;}catch{this.skinIdx=0;}
 this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.18;
 this._joyEl=document.getElementById('virtualJoystick');if(this._joyEl)this._joyEl.style.display='none';
-this._mkUI();this._bindSwipe();this._mkTextures();this._scene();this._applySkin();this._hud();this.startLoop();
+this._mkUI();this._bindSwipe();this._mkTextures();this._scene();this._applySkin();this._initBgm();this._hud();this.startLoop();
+}
+_initBgm(){
+this._wasMuted=typeof NexusFX!=='undefined'&&NexusFX.isMuted();
+this._bgm=new Audio('musica/subway.mp3');
+this._bgm.loop=true;this._bgm.volume=0.48;
+if(!this._wasMuted)this._bgm.play().catch(()=>{});
 }
 _g(k,fn){return this.geoCache[k]||(this.geoCache[k]=fn());}
 _mkUI(){
@@ -671,6 +680,7 @@ _bindSwipe(){
 this._sw={id:null,sx:0,sy:0,done:false,lastTap:0,jl:0,jr:0,ju:0,jd:0,hb:0};
 const el=this.stageEl;
 this._onPD=e=>{
+if(this._bgm&&this._bgm.paused&&!(typeof NexusFX!=='undefined'&&NexusFX.isMuted()))this._bgm.play().catch(()=>{});
 if(e.target.closest('button,.game-banner'))return;
 if(this._sw.id!==null)return;
 this._sw.id=e.pointerId;this._sw.sx=e.clientX;this._sw.sy=e.clientY;this._sw.done=false;
@@ -1162,6 +1172,11 @@ this.hudPrimary.innerHTML=`<span style="color:#facc15">x${m} ★</span> <span>${
 this.hudSecondary.textContent=bg.length?bg.join(' · '):`Tablas: ${this.hb} (Doble toque / Shift) · ¡Desliza para esquivar y subir trenes!`;
 }
 update(dt,inp){
+if(this._bgm){
+const m=typeof NexusFX!=='undefined'&&NexusFX.isMuted();
+if(m!==this._wasMuted){this._wasMuted=m;if(m)this._bgm.pause();else this._bgm.play().catch(()=>{});}
+else if(!m&&this._bgm.paused&&(inp.justPressed.jump||inp.justPressed.action||inp.justPressed.accel||Math.abs(inp.x)>.5))this._bgm.play().catch(()=>{});
+}
 if(this.shake>0)this.shake=Math.max(0,this.shake-dt);
 if(this.comboT>0){this.comboT-=dt;if(this.comboT<=0)this.combo=0;}
 for(let i=this.parts.length-1;i>=0;i--){
@@ -1341,6 +1356,7 @@ this._hud();
 }
 destroy(){
 clearTimeout(this._tTimer);
+if(this._bgm){try{this._bgm.pause();this._bgm.currentTime=0;this._bgm.src='';}catch{}this._bgm=null;}
 if(this._joyEl)this._joyEl.style.display='';
 if(this.stageEl)this.stageEl.removeEventListener('pointerdown',this._onPD);
 window.removeEventListener('pointermove',this._onPM);
@@ -2508,6 +2524,7 @@ this.hudPrimary.style.padding='';this.hudPrimary.style.border='';this.hudPrimary
 super.destroy();
 }
 }
+/* === FIN PARTE 2 DE 6 — PEGA LA PARTE 3 JUSTO DEBAJO === */
 
 
 
